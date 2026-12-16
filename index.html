@@ -145,7 +145,7 @@ h1,h2,h3,.btn,figcaption b{text-wrap:balance}p,li,dd,blockquote{text-wrap:pretty
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:700 16px Nunito,sans-serif;padding:9px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .chip.on{background:var(--deep);color:var(--onbtn);border-color:var(--deep)}
-.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}@media(max-width:860px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}@media(max-width:1100px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tcard{margin:0;background:var(--card);border-radius:24px;padding:14px;border:2px solid var(--line);cursor:pointer;transition:transform .25s,box-shadow .25s}
 .tcard:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px -18px rgba(74,47,55,.45)}
 .tcard[hidden]{display:none}
@@ -164,8 +164,6 @@ h1,h2,h3,.btn,figcaption b{text-wrap:balance}p,li,dd,blockquote{text-wrap:pretty
 .b1 .tpl .r{fill:var(--c);stroke:none}.b1 .tpl>g{filter:url(#anh)}.b1 .tpl .ln,.b1 .tpl .k{opacity:.6}.b1 .tpl .fr{stroke:var(--line)}
 .b3 .tpl .r{fill:var(--c)}.b3 .tpl>g{filter:url(#vai)}
 @media(max-width:700px){.bastrip{grid-template-columns:1fr}.arr{transform:rotate(90deg);justify-self:center}.ba{max-width:300px;justify-self:center}}
-.fsteps{list-style:none;padding:0;margin:14px 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.fsteps li{background:var(--blush);border-radius:20px;padding:14px 16px}.fsteps b{display:block;font:800 18px "Baloo 2",sans-serif;color:var(--deep)}
 
 /* workshop */
 .wsband{background:var(--ws)}
@@ -217,8 +215,8 @@ footer a{color:inherit}
 /* hiệu ứng khi cuộn */
 .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.lv,.step,.vcard,.soonlist a{transition:transform .25s,box-shadow .25s}
-.lv:hover,.step:hover,.vcard:hover,.soonlist a:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px -18px rgba(74,47,55,.45)}
+.lv,.step,.vcard,.sv{transition:transform .25s,box-shadow .25s}
+.lv:hover,.step:hover,.vcard:hover,.sv:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px -18px rgba(74,47,55,.45)}
 .doo{animation:bob 5s ease-in-out infinite}.doo:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
 @keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
 .photo>img:first-child{transition:transform .6s}.photo:hover>img:first-child{transform:rotate(0) scale(1.02)}
@@ -236,9 +234,17 @@ footer a{color:inherit}
 .vcard:hover{transform:translateY(-2px)}
 .vcard .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:800 22px "Baloo 2";color:#fff}
 .vcard p{margin:0;color:var(--soft);font-size:15px}
-.soonlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
-.soonlist a{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:24px;padding:18px 20px;border:2px dashed var(--deep)}
-.soonlist p{margin:0;font-size:15px;color:var(--soft)}.soonlist .more{display:inline-block;margin-top:10px;font-weight:800;color:var(--deep)}
+.svh{margin:44px 0 0;font-size:clamp(24px,2.6vw,32px)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:26px}
+.sv{background:var(--card);border-radius:28px;padding:22px 24px;border:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.sv-ws{border-top:8px solid var(--mint2)}.sv-b2b{border-top:8px solid var(--peach)}
+.svil{width:150px;height:auto;align-self:flex-start;margin-bottom:6px}
+.svtag{display:inline-block;width:max-content;font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;background:var(--butter);color:#4A2F37}
+.sv h3{margin:4px 0 0}.sv p{margin:0;color:var(--soft)}
+.sv ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.sv li{background:var(--bg);border-radius:14px;padding:8px 12px;font-size:15px}.sv li b{display:block;font-size:13px;color:var(--deep)}
+.svcta{text-align:center;margin:22px 0 0;max-width:none}
+.ic2{width:52px;height:52px;display:block;margin-bottom:10px;border-radius:14px}
 .zi{width:26px;height:26px;flex:none;margin-right:8px;margin-left:-8px;border-radius:7px;box-shadow:0 0 0 2px #fff}
 .fab{position:fixed;right:16px;bottom:16px;z-index:25;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
 
@@ -246,6 +252,7 @@ footer a{color:inherit}
 </head>
 <body data-v="d">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="yt" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#FF0000"/><path d="M19 15.5v17l14-8.5z" fill="#fff"/></symbol><symbol id="tt" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111"/><path d="M27.5 10h4.6c.4 3.3 2.6 5.7 5.9 6v4.6c-2.2 0-4.2-.7-5.9-1.8v9.7c0 5.5-4.4 9.5-9.6 9.5-5.3 0-9.5-4.2-9.5-9.5 0-5.5 4.6-9.8 10.2-9.4v4.8c-.3-.1-.7-.1-1-.1-2.6 0-4.6 2.1-4.6 4.7 0 2.6 2.1 4.7 4.6 4.7 2.7 0 5.3-1.9 5.3-5.5z" fill="#25F4EE" transform="translate(-1 -1)"/><path d="M27.5 10h4.6c.4 3.3 2.6 5.7 5.9 6v4.6c-2.2 0-4.2-.7-5.9-1.8v9.7c0 5.5-4.4 9.5-9.6 9.5-5.3 0-9.5-4.2-9.5-9.5 0-5.5 4.6-9.8 10.2-9.4v4.8c-.3-.1-.7-.1-1-.1-2.6 0-4.6 2.1-4.6 4.7 0 2.6 2.1 4.7 4.6 4.7 2.7 0 5.3-1.9 5.3-5.5z" fill="#FE2C55" transform="translate(1 1)"/><path d="M27.5 10h4.6c.4 3.3 2.6 5.7 5.9 6v4.6c-2.2 0-4.2-.7-5.9-1.8v9.7c0 5.5-4.4 9.5-9.6 9.5-5.3 0-9.5-4.2-9.5-9.5 0-5.5 4.6-9.8 10.2-9.4v4.8c-.3-.1-.7-.1-1-.1-2.6 0-4.6 2.1-4.6 4.7 0 2.6 2.1 4.7 4.6 4.7 2.7 0 5.3-1.9 5.3-5.5z" fill="#fff"/></symbol><symbol id="fb" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1877F2"/><path d="M26.5 40V26h4.6l.7-5.4h-5.3v-3.4c0-1.6.4-2.6 2.7-2.6H32v-4.8c-.5-.1-2.2-.2-4.1-.2-4.1 0-6.9 2.5-6.9 7v4h-4.6V26H21v14z" fill="#fff"/></symbol>
  <symbol id="zl" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0068FF"/><path d="M24 9c-9.4 0-17 6.3-17 14.2 0 4.6 2.6 8.7 6.6 11.3l-1.4 5.3 6-3.1c1.8.5 3.7.7 5.8.7 9.4 0 17-6.3 17-14.2S33.4 9 24 9z" fill="#fff"/><text x="24" y="27.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11.5" fill="#0068FF">Zalo</text></symbol>
  <symbol id="hoa" viewBox="0 0 40 40"><g fill="#FFFFFF" stroke="#4A2F37" stroke-width="1.6"><circle cx="20" cy="9" r="7"/><circle cx="30.5" cy="16.5" r="7"/><circle cx="26.5" cy="29" r="7"/><circle cx="13.5" cy="29" r="7"/><circle cx="9.5" cy="16.5" r="7"/></g><circle cx="20" cy="20" r="5.5" fill="#FFD97A" stroke="#4A2F37" stroke-width="1.6"/></symbol>
  <symbol id="hoa2" viewBox="0 0 40 40"><g fill="#FF8FA3" stroke="#4A2F37" stroke-width="1.6"><circle cx="20" cy="9" r="7"/><circle cx="30.5" cy="16.5" r="7"/><circle cx="26.5" cy="29" r="7"/><circle cx="13.5" cy="29" r="7"/><circle cx="9.5" cy="16.5" r="7"/></g><circle cx="20" cy="20" r="5.5" fill="#FFF8EE" stroke="#4A2F37" stroke-width="1.6"/></symbol>
@@ -281,7 +288,7 @@ footer a{color:inherit}
    <div class="facts"><div><b>5 cấp độ</b>từ 30 phút đến vài tuần</div><div><b>0 kim chỉ</b>chỉ cần dụng cụ ấn vải</div><div><b>Ảnh thật</b>tranh do Vi tự làm</div></div>
   </div>
   <div class="photo">
-   <img src="img/nguoi-tuyet.jpg" alt="Tranh vải người tuyết Giáng sinh do Vi làm, khung trắng khổ A4">
+   <img fetchpriority="high" src="img/nguoi-tuyet.jpg" alt="Tranh vải người tuyết Giáng sinh do Vi làm, khung trắng khổ A4">
    <img class="chibi" src="img/chibi-vi.jpg" alt="">
    <div class="stamp"><b>Ảnh thật</b>Người tuyết khổ A4, Vi làm trong khoảng 4 giờ</div>
   </div>
@@ -334,7 +341,7 @@ footer a{color:inherit}
 
 <section class="band" id="nguoi-tuyet">
  <div class="wrap feat">
-  <img src="img/nguoi-tuyet-ke-sach.jpg" alt="Tranh người tuyết đặt trên bàn trước kệ sách">
+  <img loading="lazy" decoding="async" src="img/nguoi-tuyet-ke-sach.jpg" alt="Tranh người tuyết đặt trên bàn trước kệ sách">
   <div>
    <h2>Kit người tuyết Giáng sinh</h2>
    <p class="lead">Cấp 3, khổ A4, khoảng 45 mảng. Bầu trời xanh ghép từ ô vải, khăn len đỏ, cây thông nhỏ và bông tuyết đính tay.</p>
@@ -353,7 +360,7 @@ footer a{color:inherit}
   <h2>Thư viện mẫu &amp; kit từ ảnh của bạn</h2>
   <p class="lead">Mỗi bức Kinusaiga bắt đầu từ một bản vẽ khe: nét liền, mảng khép kín, càng ít mảng càng dễ làm. Chọn một mẫu bạn thích, hoặc gửi ảnh để Vi vẽ riêng cho bạn.</p>
   <div class="libbar"><div class="chips" role="group" aria-label="Lọc mẫu"><button type="button" class="chip on" data-f="all">Tất cả</button><button type="button" class="chip" data-f="de">Dễ làm</button><button type="button" class="chip" data-f="qua">Quà tặng</button><button type="button" class="chip" data-f="tet">Mùa lễ Tết</button><button type="button" class="chip" data-f="canh">Phong cảnh</button></div><button type="button" class="btn sec" id="mixbtn" aria-pressed="false">Xem bản phối vải</button></div>
-  <div class="lib" id="lib"><figure class="tcard" data-tag="de" data-t="meo"><figcaption><b>Mèo con quàng khăn</b><span>Cấp 1 · khoảng 12 mảng · Dễ làm</span></figcaption></figure><figure class="tcard" data-tag="qua" data-t="tim"><figcaption><b>Trái tim quà cưới</b><span>Cấp 1 · khoảng 16 mảng · Quà tặng</span></figcaption></figure><figure class="tcard" data-tag="tet" data-t="mai"><figcaption><b>Cành mai ngày Tết</b><span>Cấp 2 · khoảng 31 mảng · Mùa lễ Tết</span></figcaption></figure><figure class="tcard" data-tag="canh" data-t="koi"><figcaption><b>Cá koi bơi giữa sóng</b><span>Cấp 2 · khoảng 18 mảng · Phong cảnh</span></figcaption></figure><figure class="tcard" data-tag="canh" data-t="fuji"><figcaption><b>Núi Phú Sĩ và mặt trời</b><span>Cấp 2 · khoảng 16 mảng · Phong cảnh</span></figcaption></figure><figure class="tcard" data-tag="tet" data-t="tuyet"><figcaption><b>Người tuyết đón Giáng sinh</b><span>Cấp 3 · khoảng 16 mảng · Mùa lễ Tết</span></figcaption></figure></div>
+  <div class="lib" id="lib"><figure class="tcard" data-tag="de" data-t="meo"><figcaption><b>Mèo con quàng khăn</b><span>Cấp 1 · khoảng 12 mảng · Dễ làm</span></figcaption></figure><figure class="tcard" data-tag="de" data-t="cho"><figcaption><b>Chó con quàng khăn</b><span>Cấp 1 · khoảng 16 mảng · Dễ làm</span></figcaption></figure><figure class="tcard" data-tag="tet" data-t="canhcut"><figcaption><b>Chim cánh cụt đội mũ len</b><span>Cấp 2 · khoảng 20 mảng · Mùa lễ Tết</span></figcaption></figure><figure class="tcard" data-tag="qua" data-t="tim"><figcaption><b>Trái tim quà cưới</b><span>Cấp 1 · khoảng 16 mảng · Quà tặng</span></figcaption></figure><figure class="tcard" data-tag="tet" data-t="mai"><figcaption><b>Cành mai ngày Tết</b><span>Cấp 2 · khoảng 31 mảng · Mùa lễ Tết</span></figcaption></figure><figure class="tcard" data-tag="canh" data-t="koi"><figcaption><b>Cá koi bơi giữa sóng</b><span>Cấp 2 · khoảng 18 mảng · Phong cảnh</span></figcaption></figure><figure class="tcard" data-tag="canh" data-t="fuji"><figcaption><b>Núi Phú Sĩ và mặt trời</b><span>Cấp 2 · khoảng 16 mảng · Phong cảnh</span></figcaption></figure><figure class="tcard" data-tag="tet" data-t="tuyet"><figcaption><b>Người tuyết đón Giáng sinh</b><span>Cấp 3 · khoảng 16 mảng · Mùa lễ Tết</span></figcaption></figure></div>
   <p class="note" style="margin-top:12px">Di chuột hoặc chạm vào mẫu để xem phối vải. Mẫu minh hoạ do Cùng Vi vẽ, Vi sẽ thêm mẫu mới dần dần.</p>
   <div class="fromphoto">
    <h3>Kit từ ảnh của bạn: gửi một tấm ảnh, Vi biến thành nét vẽ đơn giản</h3>
@@ -370,20 +377,26 @@ footer a{color:inherit}
   <h2>Xem Vi làm tranh</h2>
   <p class="lead">Video hướng dẫn từng bước, mẹo phối vải và những bức tranh mới, đăng đều trên các kênh của Cùng Vi.</p>
   <div class="videos">
-   <a class="vcard" href="https://www.youtube.com/@cungvidiy" target="_blank" rel="noopener"><span class="ic" style="background:#E5484D">▶</span><h3 style="margin:0">YouTube @cungvidiy</h3><p>Video hướng dẫn chi tiết cho từng mẫu kit.</p></a>
-   <a class="vcard" href="https://www.facebook.com/profile.php?id=61597487587784" target="_blank" rel="noopener"><span class="ic" style="background:#3B82F6">f</span><h3 style="margin:0">Facebook Cùng Vi</h3><p>Tin mới, mẫu mới và góc khoe thành quả.</p></a>
-   <a class="vcard" href="https://www.tiktok.com/@cungvidiy" target="_blank" rel="noopener"><span class="ic" style="background:#111">♪</span><h3 style="margin:0">TikTok @cungvidiy</h3><p>Video ngắn mỗi ngày: mẹo nhỏ và khoảnh khắc làm tranh.</p></a>
+   <a class="vcard" href="https://www.youtube.com/@cungvidiy" target="_blank" rel="noopener"><svg class="ic2" viewBox="0 0 48 48" aria-hidden="true"><use href="#yt"/></svg><h3 style="margin:0">YouTube @cungvidiy</h3><p>Video hướng dẫn chi tiết cho từng mẫu kit.</p></a>
+   <a class="vcard" href="https://www.facebook.com/profile.php?id=61597487587784" target="_blank" rel="noopener"><svg class="ic2" viewBox="0 0 48 48" aria-hidden="true"><use href="#fb"/></svg><h3 style="margin:0">Facebook Cùng Vi</h3><p>Tin mới, mẫu mới và góc khoe thành quả.</p></a>
+   <a class="vcard" href="https://www.tiktok.com/@cungvidiy" target="_blank" rel="noopener"><svg class="ic2" viewBox="0 0 48 48" aria-hidden="true"><use href="#tt"/></svg><h3 style="margin:0">TikTok @cungvidiy</h3><p>Video ngắn mỗi ngày: mẹo nhỏ và khoảnh khắc làm tranh.</p></a>
   </div>
-  <div class="soonlist">
-   <a href="https://zalo.me/0976976804" target="_blank" rel="noopener"><h3>Workshop online</h3><p>Lớp làm tranh cùng Vi qua video call. Sắp mở, bấm để nhắn Zalo đăng ký nhận tin sớm.</p><span class="more">Nhắn Zalo cho Vi →</span></a>
-   <a href="https://zalo.me/0976976804" target="_blank" rel="noopener"><h3>Quà tặng doanh nghiệp</h3><p>Quà Tết, 8/3, 20/10 có dấu ấn riêng. Bấm để nhắn Zalo trao đổi.</p><span class="more">Nhắn Zalo cho Vi →</span></a>
+  <h3 class="svh">Ngoài bộ kit, Vi sắp có thêm</h3>
+  <div class="svc" id="dich-vu">
+   <article class="sv sv-ws"><svg class="svil" viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="10" width="116" height="74" rx="8" fill="#FFF8EE" stroke="#3A2A2F" stroke-width="3"/><rect x="32" y="20" width="44" height="54" rx="4" fill="#FFE3E8" stroke="#3A2A2F" stroke-width="2.5"/><circle cx="54" cy="40" r="9" fill="#FFD9B8" stroke="#3A2A2F" stroke-width="2.5"/><path d="M42 74 Q54 54 66 74Z" fill="#FF8FA3" stroke="#3A2A2F" stroke-width="2.5"/><rect x="84" y="20" width="44" height="54" rx="4" fill="#D6E9FB" stroke="#3A2A2F" stroke-width="2.5"/><g fill="#FF8FA3" stroke="#3A2A2F" stroke-width="2"><circle cx="106" cy="38" r="6"/><circle cx="115" cy="45" r="6"/><circle cx="111" cy="55" r="6"/><circle cx="101" cy="55" r="6"/><circle cx="97" cy="45" r="6"/></g><circle cx="106" cy="47" r="4" fill="#FFD97A" stroke="#3A2A2F" stroke-width="2"/><path d="M8 90 H152 L140 100 H20Z" fill="#E9D3B8" stroke="#3A2A2F" stroke-width="3" stroke-linejoin="round"/></svg><span class="svtag">Sắp mở · đang nhận danh sách chờ</span><h3>Workshop online cùng Vi</h3>
+    <p>Lớp nhỏ qua video call, Vi làm mẫu và chỉ từng bước. Kit được gửi tới nhà trước buổi học.</p>
+    <ul><li><b>Phù hợp</b>Người mới, nhóm bạn, mẹ và bé cùng làm</li><li><b>Thời lượng</b>Khoảng 90 phút mỗi buổi</li><li><b>Bạn làm được</b>Một bức hoa nhỏ 10×10 cm (kit cấp 1)</li></ul></article>
+   <article class="sv sv-b2b"><svg class="svil" viewBox="0 0 160 110" aria-hidden="true"><rect x="30" y="44" width="70" height="56" rx="4" fill="#FF8FA3" stroke="#3A2A2F" stroke-width="3"/><rect x="24" y="32" width="82" height="16" rx="4" fill="#D6336C" stroke="#3A2A2F" stroke-width="3"/><rect x="59" y="32" width="12" height="68" fill="#FFD97A" stroke="#3A2A2F" stroke-width="2.5"/><path d="M65 32 C50 10 34 22 46 32Z M65 32 C80 10 96 22 84 32Z" fill="#FFD97A" stroke="#3A2A2F" stroke-width="2.5"/><rect x="104" y="38" width="44" height="58" rx="6" fill="#FFF8EE" stroke="#3A2A2F" stroke-width="3" transform="rotate(8 126 67)"/><circle cx="127" cy="58" r="9" fill="#D6E9FB" stroke="#3A2A2F" stroke-width="2.5"/><path d="M114 78 H140 M116 86 H136" stroke="#3A2A2F" stroke-width="2.5" stroke-linecap="round" transform="rotate(8 126 67)"/></svg><span class="svtag">Nhận đặt theo dịp</span><h3>Quà tặng doanh nghiệp</h3>
+    <p>Món quà tự tay làm, để người nhận nhớ lâu hơn một giỏ quà thông thường.</p>
+    <ul><li><b>Dịp tặng</b>Tết, 8/3, 20/10, sinh nhật công ty, tri ân khách hàng</li><li><b>Dấu ấn riêng</b>Thiệp, hộp in logo hoặc lời chúc, mẫu theo màu thương hiệu</li><li><b>Gắn kết</b>Buổi làm tranh chung cho nhân viên</li></ul></article>
   </div>
+  <p class="svcta"><a class="btn pri" href="https://zalo.me/0976976804" target="_blank" rel="noopener"><svg class="zi" aria-hidden="true"><use href="#zl"/></svg>Hỏi Vi về workshop hoặc quà tặng</a></p>
  </div>
 </section>
 
 <section class="band" id="cau-chuyen">
  <div class="wrap story">
-  <img src="img/chibi-vi.jpg" alt="Nhân vật chibi Vi cầm bông hoa">
+  <img loading="lazy" decoding="async" src="img/chibi-vi.jpg" alt="Nhân vật chibi Vi cầm bông hoa">
   <div>
    <h2>Câu chuyện của Vi</h2>
    <div class="belief"><small>Điều Vi tin</small><p>Biến những món đồ bình thường thành phiên bản đặc biệt, cùng Vi</p></div>
@@ -402,7 +415,7 @@ footer a{color:inherit}
  <div class="wrap">
   <h2>Thành quả của bạn</h2>
   <p class="lead">Làm xong rồi? Gửi ảnh cho Vi để được lên góc này.</p>
-  <div class="gal"><div><img src="img/nguoi-tuyet.jpg" alt="Tranh người tuyết"></div><div>Ảnh của bạn sẽ ở đây</div><div>Ảnh của bạn sẽ ở đây</div><div>Ảnh của bạn sẽ ở đây</div></div>
+  <div class="gal"><div><img loading="lazy" decoding="async" src="img/nguoi-tuyet.jpg" alt="Tranh người tuyết"></div><div>Ảnh của bạn sẽ ở đây</div><div>Ảnh của bạn sẽ ở đây</div><div>Ảnh của bạn sẽ ở đây</div></div>
  </div>
 </section>
 
@@ -453,6 +466,8 @@ const TP={
 hoa:rays(100,100,4,[S,M],.785)+R('M96 120 Q92 160 100 200 L108 200 Q100 160 104 120Z','#7BB88F')+R('M98 170 Q70 150 52 160 Q72 182 98 178Z','#CDEFE3')+R('M104 160 Q130 136 150 146 Q132 170 104 168Z','#CDEFE3')+pet(100,86,24,26,P,B),
 bonmua:R('M0 0H100V100H0Z',S)+R('M100 0H200V100H100Z','#FFF1C7')+R('M0 100H100V200H0Z','#FFD9B8')+R('M100 100H200V200H100Z',X)+pet(50,50,12,13,P,B)+C(150,50,22,'#FFB34D')+R('M30 170 Q30 120 80 120 Q80 170 30 170Z','#E8875A')+R('M110 170 Q150 150 190 172 V200 H110Z',W)+C(150,140,16,W)+C(126,122,3,W)+C(178,118,3,W),
 chandung:R('M0 0H200V200H0Z',X)+R('M40 200 Q30 90 100 50 Q170 90 160 200Z',N)+R('M40 200 Q50 160 100 158 Q150 160 160 200Z','#FFF1C7')+R('M88 140 L112 140 L114 162 L86 162Z','#FFE3D0')+E(100,108,36,42,'#FFE3D0')+R('M62 104 Q64 62 100 60 Q138 62 138 104 Q120 80 100 92 Q84 80 62 104Z',N)+R('M126 60 L150 48 L148 76Z',H)+R('M126 60 L150 72 L134 82Z',H)+C(130,66,6,P)+D(86,112,4.5)+D(114,112,4.5)+C(78,126,6,S)+C(122,126,6,S)+'<path class="ln" d="M92 132 Q100 140 108 132"/>',
+cho:rays(100,120,8,[X,'#FFF1C7'],.2)+R('M0 150 Q100 128 200 150 V200 H0Z','#CDEFE3')+E(100,170,46,36,'#E8B27A')+R('M58 66 Q36 70 38 118 Q52 124 64 104Z','#8A5A44')+R('M142 66 Q164 70 162 118 Q148 124 136 104Z','#8A5A44')+E(100,96,44,40,'#E8B27A')+E(100,112,22,16,'#FFF1C7')+R('M60 132 Q100 150 140 132 L142 146 Q100 164 58 146Z',H)+R('M112 146 L130 144 L134 178 L116 180Z',H)+E(100,104,7,5,I)+D(84,90,4.5)+D(116,90,4.5)+'<path class="ln" d="M100 109 Q92 120 86 116 M100 109 Q108 120 114 116"/>'+R('M96 118 Q100 128 104 118Z',P),
+canhcut:R('M0 0H200V200H0Z',X)+R('M0 160 Q100 140 200 162 V200 H0Z',W)+C(30,40,4,W)+C(170,30,5,W)+C(160,90,3,W)+C(40,110,3,W)+E(100,130,50,56,'#3A4A6B')+E(100,138,34,42,W)+R('M52 120 Q32 150 46 168 Q56 150 62 136Z','#3A4A6B')+R('M148 120 Q168 150 154 168 Q144 150 138 136Z','#3A4A6B')+R('M56 86 Q100 30 144 86Z',H)+R('M54 84 L146 84 L146 96 L54 96Z','#FFF1C7')+C(100,36,10,'#FFF1C7')+D(86,106,4.5)+D(114,106,4.5)+R('M94 114 L106 114 L100 124Z','#FFB34D')+C(80,118,5,S)+C(120,118,5,S)+R('M78 182 Q86 174 96 182Z','#FFB34D')+R('M104 182 Q114 174 122 182Z','#FFB34D'),
 meo:R('M0 0H200V200H0Z',X)+R('M0 118 Q100 88 200 118 V200 H0Z',S)+R('M0 160 Q100 136 200 164 V200 H0Z',P)+E(100,172,50,42,'#FFF1C7')+R('M60 84 L66 38 L96 66Z',B)+R('M140 84 L134 38 L104 66Z',B)+R('M70 72 L72 52 L86 66Z','#FFB3C1')+R('M130 72 L128 52 L114 66Z','#FFB3C1')+E(100,100,48,40,B)+R('M56 130 Q100 150 144 130 L146 146 Q100 166 54 146Z',H)+R('M112 146 L132 142 L138 184 L118 188Z',H)+D(82,96,5)+D(118,96,5)+R('M94 108 L106 108 L100 115Z',P)+'<path class="ln" d="M100 115 Q94 124 86 120 M100 115 Q106 124 114 120"/>',
 tim:rays(100,104,12,[M,S],.13)+R('M100 74 C86 46 42 48 42 88 C42 120 76 140 100 164Z',P)+R('M100 74 C114 46 158 48 158 88 C158 120 124 140 100 164Z',H)+R('M52 120 Q100 136 148 120 L140 136 Q100 150 60 136Z',B)+R('M64 72 C70 62 82 62 86 70 C78 70 70 74 64 80Z',S),
 mai:R('M0 0H200V200H0Z',M)+C(156,48,30,S)+R('M0 150 Q60 120 120 160 T200 150 V200 H0Z','#FFF1C7')+R('M6 196 Q60 150 112 124 Q150 104 186 56 L194 62 Q160 114 118 134 Q70 158 16 200Z',N)+R('M112 124 Q118 96 100 80 L106 76 Q126 96 120 124Z',N)+pet(112,126,11,12,B,H)+pet(62,160,10,11,B,H,.4)+pet(102,80,8,9,B,H,.2)+pet(170,82,9,10,B,H,.6)+E(150,104,6,8,X2)+E(40,178,5,7,X2),
@@ -466,7 +481,7 @@ $('#mixbtn').onclick=e=>{const on=lib.classList.toggle('mix');e.currentTarget.se
 lib.querySelectorAll('.tcard').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('mix1')));
 
 /* hiện dần khi cuộn */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const els=document.querySelectorAll('.band h2,.band .lead,.step,.lv,.feat>img,.feat>div,.panel,.vcard,.soonlist a,.story>img,.belief,.gal>div,details,.diag,.tcard,.fromphoto');els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%5)*70+'ms'});const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const els=document.querySelectorAll('.band h2,.band .lead,.step,.lv,.feat>img,.feat>div,.panel,.vcard,.sv,.story>img,.belief,.gal>div,details,.diag,.tcard,.fromphoto');els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%5)*70+'ms'});const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
 /* phương án màu: xem thử bằng #phuong-an-a / b / c / d trên đường dẫn */
 const setV=()=>{const m=location.hash.match(/^#phuong-an-([abcd])$/);if(m)document.body.dataset.v=m[1]};
 addEventListener('hashchange',setV);setV();
