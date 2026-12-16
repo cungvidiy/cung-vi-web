@@ -507,7 +507,7 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>pick(c.dataset.f));p
 {const sub=document.getElementById('subnav'),sl=sub.querySelector('.subl'),ml=document.querySelector('.links .hasub');
 sl.innerHTML=[...document.querySelectorAll('.chip')].map(c=>`<button type="button" data-f="${c.dataset.f}"><img src="${c.querySelector('img').getAttribute('src')}" alt="" width="36" height="36">${c.querySelector('b').textContent}</button>`).join('');
 const open=v=>{sub.hidden=!v;ml.setAttribute('aria-expanded',v);sl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===document.querySelector('.chip.on').dataset.f))};
-ml.addEventListener('click',e=>{e.preventDefault();open(sub.hidden)});ml.addEventListener('mouseenter',()=>open(true));
+ml.addEventListener('click',e=>{e.preventDefault();open(true)});document.addEventListener('click',e=>{if(!e.target.closest('nav'))open(false)});ml.addEventListener('mouseenter',()=>open(true));
 document.querySelector('nav').addEventListener('mouseleave',()=>open(false));
 sl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.f);open(false);document.querySelector('.libbar').scrollIntoView({block:'start'})});}
 $('#mixbtn').onclick=e=>{const on=lib.classList.toggle('mix');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Xem bản vẽ khe':'Xem bản phối vải'};
