@@ -82,7 +82,14 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 .links a{flex:none;text-decoration:none;padding:10px 9px;border-radius:999px;font-weight:800;font-size:17.5px}
 .links a:hover{background:var(--blush)}
 .navzalo{background:var(--deep);color:var(--onbtn);flex:none}
-@media(max-width:860px){.links{display:none}}
+@media(max-width:860px){.links{display:none}.subnav{display:none}}
+.subnav{border-top:2px dashed var(--line);background:color-mix(in srgb,var(--blush) 70%,var(--bg))}
+.subin{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.subt{flex:none;font:800 15px "Baloo 2",sans-serif;color:var(--soft)}
+.subl{display:flex;gap:10px}
+.subl button{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer;min-height:0}
+.subl button:hover,.subl button.on{border-color:var(--deep);background:var(--blush)}
+.subl img{width:36px;height:36px;border-radius:9px;object-fit:cover;object-position:50% 30%}
 
 /* hero */
 .hero{background:var(--hero);overflow:hidden}
@@ -280,10 +287,11 @@ footer a{color:inherit}
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Cùng Vi"><img class="lg-l" src="img/logo-ngang.svg" alt="Cùng Vi"><img class="lg-d" src="img/logo-ngang-toi.svg" alt="Cùng Vi"></a>
   <div class="links">
-   <a href="#cach-lam">Kinusaiga là gì</a><a href="#kit">Cấp độ kit</a><a href="#nguoi-tuyet">Tranh đầu tay</a><a href="#kit-ca-nhan">Thư viện mẫu</a><a href="#video">Video</a><a href="#cau-chuyen">Về Vi</a>
+   <a href="#cach-lam">Kinusaiga là gì</a><a href="#kit">Cấp độ kit</a><a href="#nguoi-tuyet">Tranh đầu tay</a><a href="#kit-ca-nhan" class="hasub" aria-haspopup="true" aria-expanded="false" aria-controls="subnav">Thư viện mẫu ▾</a><a href="#video">Video</a><a href="#cau-chuyen">Về Vi</a>
   </div>
   <a class="btn navzalo" href="https://zalo.me/0976976804" target="_blank" rel="noopener"><svg class="zi" aria-hidden="true"><use href="#zl"/></svg>Nhắn Zalo</a>
  </div>
+ <div class="subnav" id="subnav" hidden><div class="subin"><span class="subt">Thư mục mẫu</span><div class="subl"></div></div></div>
 </nav>
 
 <header class="hero band" id="top">
@@ -496,6 +504,12 @@ let tn=0;document.querySelectorAll('[data-t]').forEach(f=>{const id='tp'+(tn++);
 const lib=$('#lib');
 const pick=f=>{document.querySelectorAll('.chip').forEach(x=>{const on=x.dataset.f===f;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});lib.querySelectorAll('.tcard').forEach(c=>c.hidden=c.dataset.tag!==f)};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>pick(c.dataset.f));pick(document.querySelector('.chip').dataset.f);
+{const sub=document.getElementById('subnav'),sl=sub.querySelector('.subl'),ml=document.querySelector('.links .hasub');
+sl.innerHTML=[...document.querySelectorAll('.chip')].map(c=>`<button type="button" data-f="${c.dataset.f}"><img src="${c.querySelector('img').getAttribute('src')}" alt="" width="36" height="36">${c.querySelector('b').textContent}</button>`).join('');
+const open=v=>{sub.hidden=!v;ml.setAttribute('aria-expanded',v);sl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===document.querySelector('.chip.on').dataset.f))};
+ml.addEventListener('click',e=>{e.preventDefault();open(sub.hidden)});ml.addEventListener('mouseenter',()=>open(true));
+document.querySelector('nav').addEventListener('mouseleave',()=>open(false));
+sl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.f);open(false);document.querySelector('.libbar').scrollIntoView({block:'start'})});}
 $('#mixbtn').onclick=e=>{const on=lib.classList.toggle('mix');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Xem bản vẽ khe':'Xem bản phối vải'};
 lib.querySelectorAll('.tcard').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('mix1')));
 
