@@ -67,6 +67,7 @@ button:hover,.btn:hover{transform:translateY(-2px)}
 input,select,textarea{font:16px Nunito,sans-serif;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}
 .note{font-size:13.5px;color:var(--soft)}
+.levels .wrap>.lead,.levels .wrap>.note{max-width:none}.lead,.note{text-wrap:balance}.sn{display:inline-block}
 .doo{position:absolute;pointer-events:none;z-index:0}
 @media(max-width:600px){.doo.h{display:none}}
 
@@ -118,14 +119,14 @@ body[data-v=b] .photo::before,body[data-v=d] .photo::before{content:"";position:
 .lv .bar{height:10px;border-radius:9px;background:var(--blush);overflow:hidden;margin:6px 0}
 .lv .bar span{display:block;height:100%;background:linear-gradient(90deg,#FFD97A,#FF8FA3,#D6336C)}
 .lv .pr{font:800 28px "Baloo 2";color:var(--deep)}
-.lv .lvl{color:var(--deep);font-weight:800}.lvn{margin:0;white-space:nowrap;font-size:clamp(15px,1.5vw,18px)}@media(max-width:1000px){.lvn{font-size:19px}}
+.lv .lvl{color:var(--deep);font-weight:800}.lvn{margin:0;white-space:nowrap;font-size:clamp(15px,1.5vw,18px)}@media(max-width:1180px){.lvn{font-size:19px}}
 h1,h2,h3,.btn,figcaption b{text-wrap:balance}p,li,dd,blockquote{text-wrap:pretty}
 .lv dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
 .lv dt{color:var(--soft)}.lv dd{margin:0;font-weight:700}
 .lv button{margin-top:auto}
 .lv.soon{opacity:.75}
 .swatch{height:120px;border-radius:18px;overflow:hidden}.tsw{display:flex;justify-content:center;align-items:center;background:var(--blush)}.tsw .tpl{width:112px;height:112px;border-radius:8px}.tsw .tpl .r{fill:var(--c)}
-@media(max-width:1000px){.ladder{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:stretch}.lv{margin-top:0!important}}
+@media(max-width:1180px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.ladder{grid-template-columns:1fr}}.lv dd{white-space:nowrap}
 
 /* feature kit */
 .feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -325,9 +326,9 @@ footer a{color:inherit}
  <svg class="doo h" style="right:4%;top:30px;width:70px;height:70px"><use href="#hoa2"/></svg>
  <div class="wrap">
   <h2>Các cấp độ kit</h2>
-  <p class="lead">Bắt đầu nhẹ nhàng ở cấp 1, rồi lên dần. Mỗi cấp nhiều mảng hơn, đường cong khó hơn, và thành quả cũng đẹp hơn.</p>
+  <p class="lead"><span class="sn">Bắt đầu nhẹ nhàng ở cấp 1, rồi lên dần.</span> <span class="sn">Mỗi cấp nhiều mảng hơn, đường cong khó hơn, và thành quả cũng đẹp hơn.</span></p>
   <div class="ladder" id="ladder"></div>
-  <p class="note" style="margin-top:16px">Hình vẽ minh hoạ, sẽ thay bằng ảnh tranh vải thật của Vi. Muốn biết cấp nào hợp với bạn, nhắn Vi qua Zalo nhé.</p>
+  <p class="note" style="margin-top:16px"><span class="sn">Hình vẽ minh hoạ, sẽ thay bằng ảnh tranh vải thật của Vi.</span> <span class="sn">Muốn biết cấp nào hợp với bạn, nhắn Vi qua Zalo nhé.</span></p>
  </div>
 </section>
 
