@@ -246,3 +246,9 @@ footer a{color:inherit}
 .ic2{width:52px;height:52px;display:block;margin-bottom:10px;border-radius:14px}
 .zi{width:26px;height:26px;flex:none;margin-right:8px;margin-left:-8px;border-radius:7px;box-shadow:0 0 0 2px #fff}
 .fab{position:fixed;right:16px;bottom:16px;z-index:25;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+/* mobile: menu đủ mục, Zalo tròn, canh đều mọi cỡ */
+.band .lead,.story p,.cd p,.lvk,details p{max-width:none}
+.band p,.band li,details p{text-align:justify;text-wrap:pretty;hyphens:manual}
+.band p.crumb,.band p.sub,.band p.slogan,.band p.sig,.band .fbot,.band .sn{text-align:left}.band p.svcta{text-align:center}footer.band p,footer.band li{text-align:left}
+.band .btn,.band button{text-align:center;text-wrap:balance}
+@media(max-width:860px){.links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;overflow:visible!important;padding-bottom:4px}.links::after{display:none!important}.links a,.links a.hasub{display:block!important;font-size:13.5px!important;padding:7px 4px!important;text-align:center;white-space:nowrap}.fab{font-size:0!important;gap:0!important;padding:0!important;width:52px;height:52px;justify-content:center;border-radius:50%;right:12px;bottom:12px}.fab .zi{width:30px!important;height:30px!important}.toc{flex-wrap:wrap!important;overflow:visible!important;gap:6px!important;padding:8px 16px!important}.toc a{font-size:13.5px!important;padding:6px 11px!important}}
