@@ -8,3 +8,5 @@ h1{color:#D6336C;font-size:clamp(28px,5vw,40px);margin:.4em 0 .1em}h2{font-size:
 .upd{font-size:14px;opacity:.75;margin-top:0}.blank{display:inline-block;min-width:120px;border-bottom:1.5px dashed currentColor;color:#9a7a82;font-size:.9em}
 li{margin:.3em 0}footer{text-align:center;padding:24px;background:#FFE3E8}footer a{font-weight:700}
 @media(prefers-color-scheme:dark){body{background:#2B1C22;color:#FFEFF2}header,footer{background:#4a2a35}nav a{background:#2B1C22;color:#FFEFF2}.draft{background:#4a3a20;border-color:#a8792b}a,h1{color:#FF8FA3}}
+/* canh đều hai bên */
+.pg p,.pg li,main p,main li,article p,article li{text-align:justify;text-wrap:pretty;hyphens:manual}
