@@ -68,7 +68,7 @@ input,select,textarea{font:16px Nunito,sans-serif;width:100%;padding:12px 14px;b
 label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}
 .note{font-size:13.5px;color:var(--soft)}
 .levels .wrap>.lead,.levels .wrap>.note{max-width:none}.lead,.note{text-wrap:balance}.sn{display:inline-block}
-@media(min-width:700px){.band:not(.hero) .lead,.story p{max-width:none;text-align:justify;text-wrap:pretty;hyphens:manual}}
+@media(min-width:700px){.band .lead,.story p{max-width:none;text-align:justify;text-wrap:pretty;hyphens:manual}.hero .slogan{max-width:none}}
 .doo{position:absolute;pointer-events:none;z-index:0}
 @media(max-width:600px){.doo.h{display:none}}
 
@@ -83,7 +83,9 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 .links a{flex:none;text-decoration:none;padding:10px 9px;border-radius:999px;font-weight:800;font-size:17.5px}
 .links a:hover{background:var(--blush)}
 .navzalo{background:var(--deep);color:var(--onbtn);flex:none}
-@media(max-width:860px){.links{display:none}.subnav{display:none}}
+.hero h1 span{display:block;white-space:nowrap}.hero h1{font-size:clamp(20px,3.4vw,50px)}@media(max-width:760px){.hero h1{font-size:7vw}}
+@media(max-width:860px){nav .wrap{flex-wrap:wrap;gap:6px 10px;padding:6px 12px 4px}.logo img{height:46px}.logo{margin-right:auto}.navzalo{padding:10px 14px;font-size:15px}.links{display:flex!important;order:3;width:100%;flex:none;gap:2px;padding-bottom:4px;-webkit-overflow-scrolling:touch}.links a{font-size:15.5px;padding:8px 11px;background:var(--blush)}.links a.hasub{display:none}.links::after{content:"";flex:none;width:8px}}
+@media(max-width:860px){.subnav{display:none}}
 .subnav{border-top:2px dashed var(--line);background:color-mix(in srgb,var(--blush) 70%,var(--bg))}
 .subin{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
 .subt{flex:none;font:800 15px "Baloo 2",sans-serif;color:var(--soft)}
@@ -304,7 +306,7 @@ footer a{color:inherit}
  <div class="wrap">
   <div>
    <span class="tag">Tranh vải Nhật Bản Kinusaiga</span>
-   <h1>Tự tay làm tranh vải Nhật, không kim, không chỉ</h1>
+   <h1><span>Tự tay làm tranh vải Nhật,</span> <span>không kim, không chỉ</span></h1>
    <p class="slogan">Biến những món đồ bình thường thành phiên bản đặc biệt, cùng Vi</p>
    <p class="lead">Mỗi bộ kit có xốp khắc sẵn, vải chọn sẵn và hướng dẫn từng bước, để bạn chỉ việc thong thả ấn từng mảnh vải vào khe.</p>
    <div class="cta"><a class="btn pri" href="https://zalo.me/0976976804" target="_blank" rel="noopener"><svg class="zi" aria-hidden="true"><use href="#zl"/></svg>Trò chuyện với Vi qua Zalo</a><a class="btn sec" href="#cach-lam">Xem cách làm</a></div>
