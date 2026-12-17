@@ -15,5 +15,6 @@ function render(){
 document.querySelectorAll('#lvf button').forEach(function(b){b.onclick=function(){lv=b.dataset.lv;shown=step;document.querySelectorAll('#lvf button').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
 if(more)more.onclick=function(){shown+=step;render()};
 g.addEventListener('click',function(e){var t=e.target.closest('.ltg');if(!t)return;e.preventDefault();var c=t.closest('.tcard');var on=c.classList.toggle('mix1');t.setAttribute('aria-pressed',on)});
+document.querySelectorAll('#lvf button').forEach(function(b){var l=b.dataset.lv,n=cards.filter(function(c){return !l||c.dataset.lv===l}).length;b.textContent+=' ('+n+')';if(l&&!n){b.disabled=true;b.title='Chủ đề này chưa có mẫu ở cấp này'}});
 render();
 })();
