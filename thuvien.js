@@ -1,4 +1,5 @@
 (function(){
+if(/^\/thu-vien\/./.test(location.pathname)){var tl=document.querySelector('.tiles');if(tl)tl.classList.add('sm')}
 var g=document.getElementById('tvg');if(!g)return;
 var cards=[].slice.call(g.querySelectorAll('.tcard')),step=+g.dataset.step||12,shown=step,lv='';
 var more=document.getElementById('tvmore'),cnt=document.getElementById('tvcount'),none=document.getElementById('lvn');
