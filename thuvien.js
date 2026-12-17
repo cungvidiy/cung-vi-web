@@ -1,0 +1,18 @@
+(function(){
+var g=document.getElementById('tvg');if(!g)return;
+var cards=[].slice.call(g.querySelectorAll('.tcard')),step=+g.dataset.step||12,shown=step,lv='';
+var more=document.getElementById('tvmore'),cnt=document.getElementById('tvcount'),none=document.getElementById('lvn');
+function render(){
+ var m=cards.filter(function(c){return !lv||c.dataset.lv===lv});
+ cards.forEach(function(c){c.hidden=true});
+ m.slice(0,shown).forEach(function(c){c.hidden=false});
+ var left=m.length-shown;
+ if(more){more.hidden=left<=0;more.textContent='Xem thêm '+Math.min(step,Math.max(left,0))+' mẫu ('+Math.max(left,0)+' mẫu nữa)'}
+ if(cnt)cnt.textContent=m.length?('Đang hiện '+Math.min(shown,m.length)+' / '+m.length+' mẫu'):'';
+ if(none)none.hidden=m.length>0;
+}
+document.querySelectorAll('#lvf button').forEach(function(b){b.onclick=function(){lv=b.dataset.lv;shown=step;document.querySelectorAll('#lvf button').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
+if(more)more.onclick=function(){shown+=step;render()};
+g.addEventListener('click',function(e){var t=e.target.closest('.ltg');if(!t)return;e.preventDefault();var c=t.closest('.tcard');var on=c.classList.toggle('mix1');t.setAttribute('aria-pressed',on)});
+render();
+})();
