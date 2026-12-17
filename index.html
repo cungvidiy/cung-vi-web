@@ -113,13 +113,13 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 body[data-v=b] .photo::before,body[data-v=d] .photo::before{content:"";position:absolute;inset:-6% -9%;background:var(--peach);border-radius:46% 54% 60% 40%/50% 45% 55% 50%;transform:rotate(-6deg)}
 .photo>img:first-child{position:relative}
 /* how */
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:stretch}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
 .step{background:var(--blush);border-radius:24px;padding:18px}
 .step:nth-child(2){background:var(--mint)}.step:nth-child(3){background:var(--butter)}
 .step i{font:800 15px "Baloo 2";font-style:normal;background:var(--deep);color:var(--onbtn);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px}
 .step p{font-size:15px;margin:0}
-.diag{background:var(--card);border-radius:28px;padding:16px;border:2px dashed var(--line)}
+.diag{background:var(--card);border-radius:28px;padding:16px;border:2px dashed var(--line);display:flex;flex-direction:column}.diag svg{flex:1;min-height:0;height:auto}.diag .note{margin-top:auto!important;max-width:none}
 @media(max-width:860px){.how{grid-template-columns:1fr}}
 
 /* levels */
@@ -139,7 +139,7 @@ h1,h2,h3,.btn,figcaption b{text-wrap:balance}p,li,dd,blockquote{text-wrap:pretty
 @media(max-width:1180px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.ladder{grid-template-columns:1fr}}.lv dd{white-space:nowrap}
 
 /* feature kit */
-.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:stretch}.feat>img{height:100%;width:100%;object-fit:cover;min-height:0}.feat>div{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.feat>div .lead,.feat>div .box{width:100%}
 .feat img{border-radius:30px;border:6px solid var(--card);box-shadow:0 20px 40px -26px rgba(74,47,55,.5)}
 .box{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px}
 .box li{padding-left:28px;position:relative;font-size:15px}
@@ -202,10 +202,10 @@ h1,h2,h3,.btn,figcaption b{text-wrap:balance}p,li,dd,blockquote{text-wrap:pretty
 @media(max-width:860px){.b2bgrid{grid-template-columns:1fr}.tier{grid-template-columns:100px minmax(0,1fr)}.tier small{grid-column:1/-1}}
 
 /* story */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:stretch}
 .vipic{position:relative;overflow:hidden;border-radius:36px;width:100%;aspect-ratio:598/673;border:6px solid var(--peach);background:#FCF2E6}
 .vipic img{position:absolute;max-width:none;width:240.8%;height:auto;left:-70.4%;top:-6.98%}
-.story blockquote{margin:0;font-size:18px}
+.story>div:last-child{display:flex;flex-direction:column;justify-content:space-between}.story blockquote{margin:0;font-size:18px}
 .belief{background:var(--blush);border-radius:24px;padding:16px 20px;margin:6px 0 18px;border:2px dashed var(--deep)}
 .belief small{display:block;font-weight:700;font-size:13.5px;color:var(--soft)}
 .belief p{margin:2px 0 0;font:600 26px/1.25 "Dancing Script",cursive;color:var(--deep)}
