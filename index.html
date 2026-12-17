@@ -476,17 +476,18 @@ footer a{color:inherit}
 <script>
 {
 const K=[
- {lv:1,name:'Khởi đầu: Một bông hoa',pieces:'5–10',size:'10×10 cm',time:'30–60 phút',t:'hoa',col:['#FFE3E8','#FF8FA3','#FFD97A'],up:0},
- {lv:2,name:'Làm quen: Bốn mùa',pieces:'10–20',size:'15×15 cm',time:'1,5–3 giờ',t:'bonmua',col:['var(--mint)','#FFFFFF','#FF8FA3'],up:40},
- {lv:3,name:'Trung cấp: Phong cảnh',pieces:'20–45',size:'A4',time:'4–8 giờ',t:'fuji',col:['var(--mint2)','var(--mint)','#D6336C'],up:80},
- {lv:4,name:'Nâng cao: Chân dung',pieces:'40–80',size:'30×40 cm',time:'1–2 ngày',t:'chandung',col:['#FFF1C7','#FFD97A','#D6336C'],up:120},
- {lv:5,name:'Nghệ nhân: Thử thách',pieces:'80–200',size:'40×60 cm',time:'1–3 tuần',t:'mai',col:['#EFE6E8','#D9C8CD','#FFFFFF'],up:160,soon:1}
+ {lv:1,name:'Học việc: Một bông hoa',pieces:'5–10',size:'10×10 cm',time:'30–60 phút',t:'hoa',col:['#FFE3E8','#FF8FA3','#FFD97A'],up:0},
+ {lv:2,name:'Thợ phụ: Bốn mùa',pieces:'10–20',size:'15×15 cm',time:'1,5–3 giờ',t:'bonmua',col:['var(--mint)','#FFFFFF','#FF8FA3'],up:40},
+ {lv:3,name:'Thợ chính: Phong cảnh',pieces:'20–45',size:'A4',time:'4–8 giờ',t:'fuji',col:['var(--mint2)','var(--mint)','#D6336C'],up:80},
+ {lv:4,name:'Nghệ nhân: Chân dung',pieces:'40–80',size:'30×40 cm',time:'1–2 ngày',t:'chandung',col:['#FFF1C7','#FFD97A','#D6336C'],up:120},
+ {lv:5,name:'Tông sư: Thử thách',pieces:'80–200',size:'40×60 cm',time:'1–3 tuần',t:'mai',col:['#EFE6E8','#D9C8CD','#FFFFFF'],up:160,soon:1}
 ];
 const $=s=>document.querySelector(s);
 const sw=c=>`<svg viewBox="0 0 120 80" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="80" style="fill:${c[0]}"/><path d="M0 50 Q30 30 60 48 T120 40 V80 H0Z" style="fill:${c[1]}"/><circle cx="88" cy="24" r="12" style="fill:${c[2]}"/><path d="M0 50 Q30 30 60 48 T120 40" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/><path d="M60 48 V80 M30 37 V80 M90 44 V80" stroke="#fff" stroke-width="1" opacity=".5"/></svg>`;
+const MD=['bach-ngoc','lam-ngoc','hong-ngoc','luc-bao','phi-thuy'];
 $('#ladder').innerHTML=K.map(k=>`<article class="lv${k.soon?' soon':''}">
  ${k.t?`<div class="swatch tsw" data-t="${k.t}"></div>`:`<div class="swatch">${sw(k.col)}</div>`}
- <span class="lvl">Cấp ${k.lv}${k.soon?' · sắp có':''}</span><h3 class="lvn">${k.name}</h3>
+ <span class="lvl"><img src="img/cap-do/huy-chuong-cap${k.lv}-${MD[k.lv-1]}.svg" alt="" width="28" height="28" style="vertical-align:middle;margin:-4px 6px -4px 0">Cấp ${k.lv}${k.soon?' · sắp có':''}</span><h3 class="lvn">${k.name}</h3>
  <div class="bar" aria-label="Độ khó"><span style="width:${k.lv*20}%"></span></div>
  <dl><dt>Số mảng</dt><dd>${k.pieces}</dd><dt>Kích thước</dt><dd>${k.size}</dd><dt>Thời gian</dt><dd>${k.time}</dd></dl>
 </article>`).join('');
