@@ -9,8 +9,8 @@ Pinterest:['#E60023','<path fill="#fff" d="M12.100 4.500c-4 0-6.100 2.700-6.100 
 Threads:['#111','<path '+W+' d="M16.500 8.800c-.7-2-2.200-3-4.400-3-3 0-4.700 2.100-4.700 6.200s1.700 6.200 4.700 6.200c2.500 0 4-1.300 4-3.200 0-1.800-1.500-2.800-3.500-2.800-1.600 0-2.700.7-2.700 1.800 0 1 .9 1.600 1.900 1.600 1.600 0 2.500-1.200 2.500-4.100"/>'],
 Telegram:['#229ED9','<path fill="#fff" d="M18.600 6.200L4.800 11.500c-.9.400-.9.900-.2 1.100l3.500 1.100 1.400 4.300c.2.500.1.700.6.700.4 0 .6-.2.800-.4l1.700-1.700 3.600 2.700c.7.400 1.100.2 1.300-.6l2.300-11c.3-1-.4-1.500-1.200-1.100zm-9.100 7.200l7.100-4.500c.3-.2.600-.1.400.1l-5.800 5.300-.3 2.600z"/>'],
 Email:['#EA4335','<path '+W+' d="M5.500 7.500h13v9h-13zM5.800 8l6.200 4.800L18.200 8"/>'],
-"Sao chép liên kết":['#D6336C','<path '+W+' d="M9.500 9.500h8v9h-8zM14.500 9.500v-3h-8v9h3"/>'],
-"Chia sẻ qua điện thoại":['#D6336C','<path '+W+' d="M12 15V5.500M8.500 8.800L12 5.300l3.500 3.500M6.500 12v6.500h11V12"/>']};
+"Sao chép liên kết":['#27406B','<path '+W+' d="M9.500 9.500h8v9h-8zM14.500 9.500v-3h-8v9h3"/>'],
+"Chia sẻ qua điện thoại":['#27406B','<path '+W+' d="M12 15V5.500M8.500 8.800L12 5.300l3.500 3.500M6.500 12v6.500h11V12"/>']};
 function fix(){[].slice.call(h.children).forEach(function(a){if(a.dataset.ic)return;var k=a.textContent.trim(),d=I[k];if(!d)return;a.dataset.ic=1;a.setAttribute("aria-label",k);a.title=k;a.className=(a.className||"")+" ic";a.dataset.k=k;a.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="'+d[0]+'"/>'+d[1]+'</svg>'});}
 var st=document.createElement("style");st.textContent=".shr a.ic,.shr button.ic{padding:0;min-height:0;width:48px;height:48px;border:0;background:none;border-radius:50%;justify-content:center;transition:transform .15s}.shr a.ic svg,.shr button.ic svg{width:48px;height:48px}.shr a.ic:hover,.shr button.ic:hover{background:none;transform:translateY(-3px)}.shr{gap:12px}";document.head.appendChild(st);
 fix();

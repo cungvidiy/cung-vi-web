@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500&family=Noto+Serif:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/thuvien.css">
 <style>
@@ -25,76 +25,76 @@
 .pv-head{padding-bottom:clamp(14px,2vw,24px)}
 .pv-body{padding-top:0}
 .pv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
-.pv-steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 46px;position:relative;font-size:15px;font-weight:700;text-align:left}
-.pv-steps li::before{content:counter(s);position:absolute;left:10px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font:800 15px "Baloo 2",sans-serif;display:grid;place-items:center}
-.pv-cur{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:16px}
-.pv-cur img{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
+.pv-steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:10px 12px 10px 46px;position:relative;font-size:15px;font-weight:700;text-align:left}
+.pv-steps li::before{content:counter(s);position:absolute;left:10px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font:800 15px "Noto Serif",Georgia,serif;display:grid;place-items:center}
+.pv-cur{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:10px 14px;margin-bottom:16px}
+.pv-cur img{width:58px;height:58px;object-fit:cover;border-radius:2px;border:1px solid var(--line);flex:none}
 .pv-cur div{flex:1;min-width:0;line-height:1.3}
-.pv-cur b{display:block;font:800 19px/1.2 "Baloo 2",sans-serif}.pv-cur .pv-btn{flex:none;white-space:nowrap}
+.pv-cur b{display:block;font:800 19px/1.2 "Noto Serif",Georgia,serif}.pv-cur .pv-btn{flex:none;white-space:nowrap}
 .pv-cur span{font-size:14px;color:var(--soft)}
 .pv-cur a{color:var(--deep);font-weight:700}
 .pv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
-.pv-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.pv-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px;min-width:0}
 .pv-stage{position:sticky;top:calc(var(--navh,0px) + 10px)}
-.pv-cvbox{position:relative;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:1;margin:0 auto;max-height:72vh}
+.pv-cvbox{position:relative;border-radius:2px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:1;margin:0 auto;max-height:72vh}
 #pv-cv{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
 .pv-loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#7A5A63;background:#fff;text-align:center;padding:20px}
 .pv-loading[hidden]{display:none}
 .pv-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.pv-btn{font:700 14.5px Nunito,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.pv-btn{font:700 14.5px "Be Vietnam Pro",sans-serif;min-height:40px;padding:0 14px;border-radius:2px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
 .pv-btn:hover{border-color:var(--deep)}
 .pv-btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
 .pv-btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
 .pv-btn.zalo{background:var(--zalo);border-color:var(--zalo);color:#fff}
 .pv-btn.on{background:var(--blush);border-color:var(--deep)}
 .pv-prog{margin-left:auto;font-weight:800;font-size:14.5px;color:var(--deep);white-space:nowrap}
-.pv-pbar{height:8px;border-radius:99px;background:var(--blush);margin-top:10px;overflow:hidden}
-.pv-pbar i{display:block;height:100%;width:0;background:var(--deep);border-radius:99px;transition:width .25s}
-.pv-hint{margin-top:10px;background:var(--mint);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14.5px;min-height:40px;display:flex;align-items:center;gap:10px;text-align:left}
-.pv-hint .sw{flex:none;width:28px;height:28px;border-radius:7px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background-size:cover}
-.pv h2.pv-h{font:800 21px "Baloo 2",sans-serif;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;text-align:left}
-.pv h2.pv-h small{font:600 13px Nunito,sans-serif;color:var(--soft)}
+.pv-pbar{height:8px;border-radius:2px;background:var(--blush);margin-top:10px;overflow:hidden}
+.pv-pbar i{display:block;height:100%;width:0;background:var(--deep);border-radius:2px;transition:width .25s}
+.pv-hint{margin-top:10px;background:var(--mint);border-radius:2px;padding:8px 12px;font-weight:700;font-size:14.5px;min-height:40px;display:flex;align-items:center;gap:10px;text-align:left}
+.pv-hint .sw{flex:none;width:28px;height:28px;border-radius:2px;border:1px solid #fff;box-shadow:0 0 0 1px var(--line);background-size:cover}
+.pv h2.pv-h{font:800 21px "Noto Serif",Georgia,serif;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;text-align:left}
+.pv h2.pv-h small{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--soft)}
 .pv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.pv-chip{font:700 13.5px Nunito,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.pv-chip{font:700 13.5px "Be Vietnam Pro",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:5px 12px;cursor:pointer;min-height:34px}
 .pv-chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .pv-sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:392px;overflow-y:auto;padding:3px;scrollbar-width:thin}
-.pv .pv-swb{display:block;width:100%;min-height:0;border:0;background:none;padding:0;cursor:pointer;text-align:center;font:700 11.5px Nunito,sans-serif;color:var(--soft);border-radius:12px}
-.pv .pv-swb>span{display:block;width:100%;aspect-ratio:1;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);background-size:96px 96px;margin-bottom:2px;position:relative}
+.pv .pv-swb{display:block;width:100%;min-height:0;border:0;background:none;padding:0;cursor:pointer;text-align:center;font:700 11.5px "Be Vietnam Pro",sans-serif;color:var(--soft);border-radius:2px}
+.pv .pv-swb>span{display:block;width:100%;aspect-ratio:1;border-radius:2px;border:1px solid #fff;box-shadow:0 0 0 1.5px var(--line);background-size:96px 96px;margin-bottom:2px;position:relative}
 .pv .pv-swb:hover>span{box-shadow:0 0 0 2px var(--soft)}
 .pv .pv-swb.sel>span{box-shadow:0 0 0 3px var(--deep)}
 .pv .pv-swb.used>span::after{content:"✓";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--deep);color:#fff;font-size:11px;line-height:18px}
-.pv .pv-swb.era>span{background:repeating-linear-gradient(45deg,#fff 0 7px,#f3e3e6 7px 14px);display:grid;place-items:center;font-size:22px;color:#D6336C}
+.pv .pv-swb.era>span{background:repeating-linear-gradient(45deg,#fff 0 7px,#f3e3e6 7px 14px);display:grid;place-items:center;font-size:22px;color:#27406B}
 .pv-mode{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;margin-top:10px;cursor:pointer;text-align:left}
 .pv-mode input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--deep);flex:none}
 .pv p.pv-note{font-size:13px;color:var(--soft);margin:10px 0 0;text-align:justify;max-width:none}
 .pv-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;text-align:left}
 .pv-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
-.pv-list li i{width:34px;height:34px;border-radius:8px;box-shadow:0 0 0 1px var(--line);background-size:96px 96px}
+.pv-list li i{width:34px;height:34px;border-radius:2px;box-shadow:0 0 0 1px var(--line);background-size:96px 96px}
 .pv-list b{display:block}
 .pv-list em{font-style:normal;color:var(--soft);font-size:13px}
 .pv p.pv-empty{color:var(--soft);font-size:14px;margin:8px 0 0;text-align:left}
 .pv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pv-act .pv-btn{flex:1 1 180px;min-height:46px;font-size:15.5px}
-dialog.pv-dlg{border:0;border-radius:18px;padding:0;max-width:min(560px,94vw);width:100%;color:var(--ink);background:var(--card)}
+dialog.pv-dlg{border:0;border-radius:2px;padding:0;max-width:min(560px,94vw);width:100%;color:var(--ink);background:var(--card)}
 dialog.pv-dlg.wide{max-width:min(980px,96vw)}
-dialog.pv-dlg::backdrop{background:rgba(74,47,55,.55)}
+dialog.pv-dlg::backdrop{background:rgba(20,32,60,.55)}
 .pv-din{padding:16px;display:grid;gap:10px}
-.pv-din h2{font:800 21px "Baloo 2",sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#pv-out{width:100%;border-radius:10px;border:1px solid var(--line);display:block;max-height:52vh;object-fit:contain;background:#fff;-webkit-touch-callout:default!important;user-select:auto!important;-webkit-user-select:auto!important}
+.pv-din h2{font:800 21px "Noto Serif",Georgia,serif;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pv-out{width:100%;border-radius:2px;border:1px solid var(--line);display:block;max-height:52vh;object-fit:contain;background:#fff;-webkit-touch-callout:default!important;user-select:auto!important;-webkit-user-select:auto!important}
 .pv-din ol{margin:0;padding-left:20px;font-size:14.5px}
 .pv-din .pv-act{margin-top:0}
-.pv-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;max-height:62vh;overflow-y:auto;padding:3px}
-dialog.pv-dlg .pv-pk{display:block;width:100%;min-height:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:6px;cursor:pointer;text-align:left;font:700 13.5px/1.25 Nunito,sans-serif}
+.pv-pick{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;max-height:62vh;overflow-y:auto;padding:3px}
+dialog.pv-dlg .pv-pk{display:block;width:100%;min-height:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:6px;cursor:pointer;text-align:left;font:700 13.5px/1.25 "Be Vietnam Pro",sans-serif}
 dialog.pv-dlg .pv-pk:hover,dialog.pv-dlg .pv-pk.cur{border-color:var(--deep)}
-dialog.pv-dlg .pv-pk img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:9px;margin-bottom:5px;background:var(--blush)}
+dialog.pv-dlg .pv-pk img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;margin-bottom:5px;background:var(--blush)}
 dialog.pv-dlg .pv-pk small{display:block;font-weight:600;color:var(--soft);font-size:12px}
-.pv-toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#4A2F37;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:92vw;text-align:center}
+.pv-toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#4A2F37;color:#fff;border-radius:2px;padding:8px 16px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:92vw;text-align:center}
 .pv-toast.show{opacity:1}
 @media(max-width:860px){
  .pv-grid{grid-template-columns:1fr;gap:12px}
  .pv-cur{padding:8px 10px;gap:10px}.pv-cur b{font-size:16.5px}.pv-cur img{width:48px;height:48px}
  .pv-steps{grid-template-columns:1fr;gap:6px}
- .pv-stage{position:static;border-radius:18px;padding:8px 10px 10px}
+ .pv-stage{position:static;border-radius:2px;padding:8px 10px 10px}
  .pv-cvbox{max-height:40vh}
  .pv-prog{margin-right:64px}
  .pv-pbar{margin-right:64px}
@@ -326,7 +326,7 @@ function drawNums(x,scale){
   x.textAlign="center";x.textBaseline="middle";
   for(var i=1;i<regions.length;i++){var r=regions[i],px=(r.best%W)*scale,py=Math.floor(r.best/W)*scale,rad=Math.max(5.5,Math.min(14,r.bd*.7))*scale;
     x.beginPath();x.arc(px,py,rad,0,7);x.fillStyle="rgba(255,255,255,.9)";x.fill();x.lineWidth=Math.max(.8,rad/10);x.strokeStyle="#4A2F37";x.stroke();
-    x.fillStyle="#4A2F37";x.font="800 "+Math.round(rad*(r.no>99?.9:1.15))+"px Nunito,sans-serif";x.fillText(r.no,px,py+rad*.06)}
+    x.fillStyle="#1F2F4D";x.font="800 "+Math.round(rad*(r.no>99?.9:1.15))+"px 'Be Vietnam Pro',sans-serif";x.fillText(r.no,px,py+rad*.06)}
 }
 function paint(){render();ctx.putImageData(out,0,0);if(showNums)drawNums(ctx,1);ui()}
 
@@ -504,20 +504,20 @@ function exportImg(){
   var P=40,PW=1000,PH=Math.round(PW*H/W),cols=2,rowH=74,rows=Math.ceil(ids.length/cols),EW=PW+P*2,headH=118,legH=ids.length?rows*rowH+56:0,footH=(done<total?34:0)+64;
   var c=document.createElement("canvas");c.width=EW;c.height=headH+PH+legH+footH+P;var x=c.getContext("2d");
   x.fillStyle="#FFF8EE";x.fillRect(0,0,c.width,c.height);
-  x.fillStyle="#D6336C";x.font='800 40px "Baloo 2",Nunito,sans-serif';x.textBaseline="alphabetic";x.fillText("Bảng phối vải · Cùng Vi",P,62);
-  x.fillStyle="#4A2F37";x.font="700 26px Nunito,sans-serif";x.fillText("Mẫu "+PIC.id.toUpperCase()+" · "+PIC.name+"   ·   "+done+"/"+total+" mảng đã chọn vải",P,100);
+  x.fillStyle="#27406B";x.font='800 40px "Noto Serif",Georgia,serif';x.textBaseline="alphabetic";x.fillText("Bảng phối vải · Cùng Vi",P,62);
+  x.fillStyle="#1F2F4D";x.font="700 26px 'Be Vietnam Pro',sans-serif";x.fillText("Mẫu "+PIC.id.toUpperCase()+" · "+PIC.name+"   ·   "+done+"/"+total+" mảng đã chọn vải",P,100);
   var t=document.createElement("canvas");t.width=W;t.height=H;var tx=t.getContext("2d");tx.putImageData(render(tx.createImageData(W,H),true),0,0);
   x.imageSmoothingQuality="high";x.drawImage(t,P,headH,PW,PH);x.save();x.translate(P,headH);drawNums(x,PW/W);x.restore();
   x.strokeStyle="#F6D9DF";x.lineWidth=2;x.strokeRect(P,headH,PW,PH);
   var y=headH+PH+44;x.textAlign="left";x.textBaseline="alphabetic";
-  if(ids.length){x.fillStyle="#4A2F37";x.font='800 26px "Baloo 2",Nunito,sans-serif';x.fillText("Vải đã chọn",P,y);y+=20;
+  if(ids.length){x.fillStyle="#1F2F4D";x.font='800 26px "Noto Serif",Georgia,serif';x.fillText("Vải đã chọn",P,y);y+=20;
     ids.forEach(function(id,i){var f=fabById(id),cx=P+(i%cols)*(PW/cols),cy=y+Math.floor(i/cols)*rowH;
       x.save();x.translate(cx,cy);x.fillStyle=x.createPattern(tileCanvas(f),"repeat");x.fillRect(0,0,58,58);x.strokeStyle="#F6D9DF";x.strokeRect(0,0,58,58);x.restore();
-      x.fillStyle="#4A2F37";x.font="800 21px Nunito,sans-serif";x.fillText(f.id+" · "+f.name,cx+72,cy+24);
-      x.fillStyle="#7A5A63";x.font="600 18px Nunito,sans-serif";var full="Mảng "+u[id].join(", "),s=full,mw=PW/cols-90;while(x.measureText(s).width>mw&&s.length>8)s=s.slice(0,-2);if(s!==full)s+="…";x.fillText(s,cx+72,cy+50)});
+      x.fillStyle="#1F2F4D";x.font="800 21px 'Be Vietnam Pro',sans-serif";x.fillText(f.id+" · "+f.name,cx+72,cy+24);
+      x.fillStyle="#7A5A63";x.font="600 18px 'Be Vietnam Pro',sans-serif";var full="Mảng "+u[id].join(", "),s=full,mw=PW/cols-90;while(x.measureText(s).width>mw&&s.length>8)s=s.slice(0,-2);if(s!==full)s+="…";x.fillText(s,cx+72,cy+50)});
     y+=rows*rowH+10}
-  if(done<total){x.fillStyle="#D6336C";x.font="700 20px Nunito,sans-serif";x.fillText("Còn "+(total-done)+" mảng chưa chọn vải, nhờ Vi phối giúp.",P,y+20);y+=34}
-  x.fillStyle="#7A5A63";x.font="600 19px Nunito,sans-serif";x.fillText("Gửi ảnh này qua Zalo "+ZALO+" để đặt kit  ·  kinusaiga.vn  ·  Vải minh hoạ, màu thật có thể khác đôi chút",P,y+34);
+  if(done<total){x.fillStyle="#27406B";x.font="700 20px 'Be Vietnam Pro',sans-serif";x.fillText("Còn "+(total-done)+" mảng chưa chọn vải, nhờ Vi phối giúp.",P,y+20);y+=34}
+  x.fillStyle="#7A5A63";x.font="600 19px 'Be Vietnam Pro',sans-serif";x.fillText("Gửi ảnh này qua Zalo "+ZALO+" để đặt kit  ·  kinusaiga.vn  ·  Vải minh hoạ, màu thật có thể khác đôi chút",P,y+34);
   return c;
 }
 $("save").onclick=function(){
