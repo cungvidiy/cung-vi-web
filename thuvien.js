@@ -14,7 +14,10 @@ function render(){
 }
 document.querySelectorAll('#lvf button').forEach(function(b){b.onclick=function(){lv=b.dataset.lv;shown=step;document.querySelectorAll('#lvf button').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
 if(more)more.onclick=function(){shown+=step;render()};
-g.addEventListener('click',function(e){var t=e.target.closest('.ltg');if(!t)return;e.preventDefault();var c=t.closest('.tcard');var on=c.classList.toggle('mix1');t.setAttribute('aria-pressed',on)});
+/* bản vẽ khe chỉ tải khi khách muốn xem, để ảnh màu hiện nhanh */
+function net(c){var l=c.querySelector('img.l[data-src]');if(l){l.loading='eager';l.src=l.dataset.src;l.removeAttribute('data-src')}}
+g.addEventListener('mouseover',function(e){var c=e.target.closest('.tcard');if(c)net(c)});
+g.addEventListener('click',function(e){var t=e.target.closest('.ltg');if(!t)return;e.preventDefault();var c=t.closest('.tcard');net(c);var on=c.classList.toggle('mix1');t.setAttribute('aria-pressed',on)});
 document.querySelectorAll('#lvf button').forEach(function(b){var l=b.dataset.lv,n=cards.filter(function(c){return !l||c.dataset.lv===l}).length;b.textContent+=' ('+n+')';if(l&&!n){b.disabled=true;b.title='Chủ đề này chưa có mẫu ở cấp này'}});
 render();
 })();
