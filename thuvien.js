@@ -18,6 +18,12 @@ if(more)more.onclick=function(){shown+=step;render()};
 function net(c){var l=c.querySelector('img.l[data-src]');if(l){l.loading='eager';l.src=l.dataset.src;l.removeAttribute('data-src')}}
 g.addEventListener('mouseover',function(e){var c=e.target.closest('.tcard');if(c)net(c)});
 g.addEventListener('click',function(e){var t=e.target.closest('.ltg');if(!t)return;e.preventDefault();var c=t.closest('.tcard');net(c);var on=c.classList.toggle('mix1');t.setAttribute('aria-pressed',on)});
-document.querySelectorAll('#lvf button').forEach(function(b){var l=b.dataset.lv,n=cards.filter(function(c){return !l||c.dataset.lv===l}).length;b.textContent+=' ('+n+')';if(l&&!n){b.disabled=true;b.title='Chủ đề này chưa có mẫu ở cấp này'}});
+/* cấp chưa có mẫu trong chủ đề này: không gạch, bấm vào sẽ sang mẫu cùng cấp ở các chủ đề khác */
+var KHO='cv-cap',di=document.querySelector('.crumb a[href$="/thu-vien"],.crumb a[href="#mau-tat-ca"]');
+document.querySelectorAll('#lvf button').forEach(function(b){var l=b.dataset.lv,n=cards.filter(function(c){return !l||c.dataset.lv===l}).length;
+ if(n||!di){b.textContent+=' ('+n+')';return}
+ b.classList.add('xa');b.textContent+=' (ở chủ đề khác)';b.title='Xem mẫu cấp này ở các chủ đề khác';b.onclick=function(){window.cvCap=l;try{sessionStorage.setItem(KHO,l)}catch(e){}di.click()}});
+if(!di){var c0=window.cvCap||'';try{c0=c0||sessionStorage.getItem(KHO)||'';sessionStorage.removeItem(KHO)}catch(e){}window.cvCap='';
+ var b0=c0&&document.querySelector('#lvf button[data-lv="'+c0+'"]');if(b0){b0.click();setTimeout(function(){document.getElementById('lvf').scrollIntoView({block:'center'})},80)}}
 render();
 })();
