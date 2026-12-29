@@ -389,7 +389,7 @@ function buildLib(){
     list=FAB.filter(function(f){return!f.bad&&f.group.charAt(0)!=="_"&&(group==="Tất cả"||f.group===group)});
   }
   $("sws").innerHTML='<button type="button" class="pv-swb era" data-id="" title="Gỡ vải khỏi mảng"><span>✕</span>Gỡ vải</button>'+list.map(function(f){return'<button type="button" class="pv-swb" data-id="'+f.id+'" title="'+f.name+'"><span style="background-image:url('+f.url+')"></span>'+f.id+"</button>"}).join("");
-  $("fcount").textContent=THAT?(list.length<FAB.length?list.length+" / ":"")+FAB.length+" loại vải":FAB.length+" mẫu minh hoạ";if(THAT)document.querySelector(".pv-note").textContent="Vải cô tông và vải lông là ảnh Vi chụp từ vải thật, vải nhung lấy theo bảng màu nhung của Vi. Sáu màu da ghi \"minh họa\" chưa có ảnh vải thật, Vi sẽ tìm vải gần nhất cho bạn. Họa tiết lên tranh theo cỡ vải và cỡ tranh thật (gần đúng). Màu trên màn hình có thể khác vải ngoài đời đôi chút. Loại nào hết hàng, Vi sẽ nhắn bạn chọn loại khác.";
+  $("fcount").textContent=THAT?(list.length<FAB.length?list.length+" / ":"")+FAB.length+" loại vải":FAB.length+" mẫu minh hoạ";if(THAT)document.querySelector(".pv-note").textContent="Ảnh vải do Vi chụp từ vải thật. Loại ghi \"minh họa\" hoặc \"màu theo bảng\" chưa có ảnh chụp, Vi sẽ tìm vải gần nhất cho bạn. Họa tiết lên tranh theo cỡ vải và cỡ tranh thật (gần đúng). Màu trên màn hình có thể khác vải ngoài đời đôi chút. Loại nào hết hàng, Vi sẽ nhắn bạn chọn loại khác.";
 }
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".pv-chip");if(!b)return;group=b.getAttribute("data-g");buildLib();ui();$("sws").scrollTop=0});
 $("tones").addEventListener("click",function(e){var b=e.target.closest(".pv-chip");if(!b)return;tone=b.getAttribute("data-m");buildLib();ui();$("sws").scrollTop=0});
@@ -452,7 +452,7 @@ var isSolid=function(f){return f.group==="Trơn"||f.group==="Lanh"||f.group==="_
 var PATPT={dv01:[[0.11,0.62,"hoa","Hoa nhí trắng nền hồng đất"],[0.84,0.85,"cham"]],bc01:[[0.72,0.55,"hoa","Hoa đào nền kem"],[0.50,0.87,"song"]],cl01:[[0.45,0.10,"hoa","Hoa nhí trắng nền hồng đất"],[0.84,0.21,"cham"]],lv01:[[0.09,0.39,"hoa"],[0.93,0.30,"song"]],tet06:[[0.12,0.55,"hoa"],[0.15,0.64,"hoa"]]};
 var PATK=null;
 $("rand").onclick=function(){if(!PIC)return;
-  var A=regionAdj(),pool=FAB.filter(function(f){return!f.bad&&!f.minh&&(f.data||f.rgb)&&f.group.charAt(0)!=="_"&&(!THAT||(group==="Tất cả"?f.chat!=="Lông":group.indexOf("Cô tông")===0?f.chat==="Cô tông":hopLoai(f,group)))}),solids=pool.filter(isSolid);if(!solids.length)solids=pool;
+  var A=regionAdj(),pool=FAB.filter(function(f){return!f.bad&&f.mau!=="Màu da"&&(f.data||f.rgb)&&f.group.charAt(0)!=="_"&&(!THAT||(group==="Tất cả"?f.chat!=="Lông":group.indexOf("Cô tông")===0?f.chat==="Cô tông":hopLoai(f,group)))}),solids=pool.filter(isSolid);if(!solids.length)solids=pool;
   var ref=refState&&refState.id===PIC.id?refState.labs:null;
   if(!ref){toast("Đang tải tranh mẫu để phối theo màu. Bấm lại sau vài giây nhé.");return}
   if(refState.mismatch){
