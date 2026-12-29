@@ -1,4 +1,4 @@
-/* Danh mục tranh cho công cụ Tự phối vải. Mỗi dòng: [mã, tên, nhóm, cấp, ảnh nét liền, ảnh mẫu, trang mẫu, số mảng] */
+/* Danh mục tranh cho công cụ Tự phối vải. Mỗi dòng: [mã, tên, nhóm, cấp, ảnh nét liền, ảnh mẫu, trang mẫu, số mảng, cạnh ngắn cm nếu khác cỡ chung của cấp] */
 window.KV_NHOM=[["hv","Học việc"],["tet","Tết Đinh Mùi"],["gs","Giáng sinh"],["tt","Trung thu"],["lv","12 con giáp"],["thu","Thú cưng"],["dv","Động vật"],["hl","Hoa lá"],["canh","Phong cảnh"],["bc","Biển cả"],["vn","Việt Nam"],["nb","Nhật Bản"],["vt","Vũ trụ"],["ma","Món ăn & trái cây"],["be","Cho bé 5–7 tuổi"],["te","Trẻ em & gia đình"],["cn","Con người"],["cl","Cưới & tình yêu"],["pt","Phật & thiền"],["mm","May mắn"]];
 window.KV_MAU=[
 ["hv01","Trái táo đỏ","hv",1,"/img/hoc-viec/net-lien/hv01-netlien.png","/img/hoc-viec/mau/hv01-trai-tao-do-a.webp","/mau/hv01.html",6],
@@ -71,12 +71,12 @@ window.KV_MAU=[
 ["lv04","Mèo con đón Mão","lv",4,"/img/linh-vat/net-lien/lv04-netlien.png","/img/linh-vat/mau/lv04-meo-con-don-mao-a.webp","/mau/lv04.html",94],
 ["lv05","Rồng con đón Thìn","lv",4,"/img/linh-vat/net-lien/lv05-netlien.png","/img/linh-vat/mau/lv05-rong-con-don-thin-a.webp","/mau/lv05.html",92],
 ["lv06","Rắn con đón Tỵ","lv",4,"/img/linh-vat/net-lien/lv06-netlien.png","/img/linh-vat/mau/lv06-ran-con-don-ty-a.webp","/mau/lv06.html",71],
-["lv07","Ngựa con đón Ngọ","lv",5,"/img/linh-vat/net-lien/lv07-netlien.png","/img/linh-vat/mau/lv07-ngua-con-don-ngo-a.webp","/mau/lv07.html",115],
+["lv07","Ngựa con đón Ngọ","lv",5,"/img/linh-vat/net-lien/lv07-netlien.png","/img/linh-vat/mau/lv07-ngua-con-don-ngo-a.webp","/mau/lv07.html",115,30],
 ["lv08","Dê con đón Mùi","lv",4,"/img/linh-vat/net-lien/lv08-netlien.png","/img/linh-vat/mau/lv08-de-con-don-mui-a.webp","/mau/lv08.html",74],
 ["lv09","Khỉ con đón Thân","lv",4,"/img/linh-vat/net-lien/lv09-netlien.png","/img/linh-vat/mau/lv09-khi-con-don-than-a.webp","/mau/lv09.html",73],
 ["lv10","Gà con đón Dậu","lv",4,"/img/linh-vat/net-lien/lv10-netlien.png","/img/linh-vat/mau/lv10-ga-con-don-dau-a.webp","/mau/lv10.html",81],
-["lv11","Chó con đón Tuất","lv",5,"/img/linh-vat/net-lien/lv11-netlien.png","/img/linh-vat/mau/lv11-cho-con-don-tuat-a.webp","/mau/lv11.html",109],
-["lv12","Heo con đón Hợi","lv",5,"/img/linh-vat/net-lien/lv12-netlien.png","/img/linh-vat/mau/lv12-heo-con-don-hoi-a.webp","/mau/lv12.html",153],
+["lv11","Chó con đón Tuất","lv",5,"/img/linh-vat/net-lien/lv11-netlien.png","/img/linh-vat/mau/lv11-cho-con-don-tuat-a.webp","/mau/lv11.html",109,30],
+["lv12","Heo con đón Hợi","lv",5,"/img/linh-vat/net-lien/lv12-netlien.png","/img/linh-vat/mau/lv12-heo-con-don-hoi-a.webp","/mau/lv12.html",153,30],
 ["tc03","Mèo cam ngủ bên cửa sổ","thu",3,"/img/thu-cung/net-lien/tc03-netlien.png","/img/thu-cung/mau/tc03-meo-cam-ngu-ben-cua-so.webp","/mau/tc03.html",47],
 ["tc04","Chó con trong giỏ","thu",3,"/img/thu-cung/net-lien/tc04-netlien.png","/img/thu-cung/mau/tc04-cho-con-trong-gio.webp","/mau/tc04.html",32],
 ["tc05","Mèo đen dưới trăng","thu",3,"/img/thu-cung/net-lien/tc05-netlien.png","/img/thu-cung/mau/tc05-meo-den-duoi-trang.webp","/mau/tc05.html",33],

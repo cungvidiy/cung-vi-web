@@ -202,8 +202,8 @@ dialog.pv-dlg .pv-pk small{display:block;font-weight:600;color:var(--soft);font-
 <script>
 (function(){"use strict";
 /* ====== CẤU HÌNH ====== */
-var ZALO="0976 976 804",MAXS=800,T=96,LV=["","Học việc","Thợ phụ","Thợ chính","Nghệ nhân","Tông sư"];
-var NHOM=window.KV_NHOM||[],MAU=(window.KV_MAU||[]).map(function(r){return{id:r[0],name:r[1],tag:r[2],lv:r[3],src:r[4],thumb:r[5],href:r[6],n:r[7]}});
+var ZALO="0976 976 804",MAXS=800,T=96,KHO=[0,20,20,30,30,40]/* cạnh ngắn của tranh thật theo cấp, cm: dùng để vải lên tranh đúng cỡ */,PPC=0,LV=["","Học việc","Thợ phụ","Thợ chính","Nghệ nhân","Tông sư"];
+var NHOM=window.KV_NHOM||[],MAU=(window.KV_MAU||[]).map(function(r){return{id:r[0],name:r[1],tag:r[2],lv:r[3],src:r[4],thumb:r[5],href:r[6],n:r[7],kho:r[8]||KHO[r[3]]}});
 var nhomName=function(t){for(var i=0;i<NHOM.length;i++)if(NHOM[i][0]===t)return NHOM[i][1];return""};
 /* Vải thật của Vi nằm trong vai-data.js (cách ghi xem ở đầu tệp đó). Có vải thật thì khối vải minh hoạ bên dưới tự tắt. Ảnh lớn chỉ tải khi khách chọn tới loại vải đó. */
 var FAB=[],THAT=!!(window.KV_VAI&&window.KV_VAI.length);
@@ -280,7 +280,7 @@ function canVai(ids){return Promise.all(ids.map(function(id){var f=fabById(id);i
   return f.cho}))}
 function loadFabric(f,i){return new Promise(function(res){
   if(f.gen){var c=makeTile(f.gen,i+1);f.data=c.getContext("2d").getImageData(0,0,T,T).data;f.url=c.toDataURL("image/png");res()}
-  else{var im=new Image();im.onload=function(){var q=f.cm?Math.max(T,Math.min(640,Math.round(MAXS*f.cm/30))):T,c=document.createElement("canvas"),k=f.cm?2:1;c.width=c.height=q*k;var x=c.getContext("2d"),s=Math.min(im.width,im.height),ve=function(){x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,q,q)};x.imageSmoothingQuality="high";ve();
+  else{var im=new Image();im.onload=function(){var q=f.cm?Math.max(48,Math.round((PPC||MAXS/30)*f.cm)):T,c=document.createElement("canvas"),k=f.cm?2:1;c.width=c.height=q*k;var x=c.getContext("2d"),s=Math.min(im.width,im.height),ve=function(){x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,q,q)};x.imageSmoothingQuality="high";ve();
     if(k>1){x.save();x.translate(q*2,0);x.scale(-1,1);ve();x.restore();x.save();x.translate(0,q*2);x.scale(1,-1);ve();x.restore();x.save();x.translate(q*2,q*2);x.scale(-1,-1);ve();x.restore()}
     f.T=q*k;f.data=x.getImageData(0,0,f.T,f.T).data;var u=document.createElement("canvas"),z=f.cm?T*2:T;u.width=u.height=z;u.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);if(!f.rgb)f.url=u.toDataURL("image/jpeg",.85);res()};im.onerror=function(){if(!f.rgb)f.bad=true;res()};im.src=f.anh||f.src}})}
 
@@ -290,6 +290,8 @@ var cv=$("cv"),ctx=cv.getContext("2d");
 var W=800,H=800,N=W*H,lum,lab,dist,dist2,regions=[],out,PIC=null;
 function analyse(img){
   var s=Math.min(1,MAXS/Math.max(img.naturalWidth,img.naturalHeight));W=Math.round(img.naturalWidth*s);H=Math.round(img.naturalHeight*s);N=W*H;
+  /* số điểm ảnh ứng với 1 cm tranh thật; đổi tranh khác cỡ thì cắt lại vải */
+  var pc=Math.min(W,H)/(PIC&&PIC.kho||30);if(Math.abs(pc-PPC)>.01){PPC=pc;FAB.forEach(function(f){if(f.cm&&f.data){f.data=null;f.cho=null}})}
   cv.width=W;cv.height=H;$("cvbox").style.aspectRatio=W+"/"+H;
   var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.imageSmoothingQuality="high";x.drawImage(img,0,0,W,H);
   var d=x.getImageData(0,0,W,H).data,i,p,y,xx,v,L;lum=new Uint8Array(N);
@@ -371,23 +373,23 @@ function ui(){
   else h.textContent=quick?"Chọn một mẫu vải trong thư viện, rồi bấm các mảng muốn phủ.":"Bấm vào một mảng trên tranh để bắt đầu.";
 }
 function setFab(L,fid){var prev=assign[L]||null;if(prev===fid)return;undo.push([[L,prev]]);if(undo.length>80)undo.shift();if(fid)assign[L]=fid;else delete assign[L];cu=null;saveState()}
-var tone="",TONG=[["Vàng","#E3B12F"],["Cam","#E4662A"],["Đỏ","#C41F2B"],["Hồng","#EC7FA6"],["Tím","#7B4AA8"],["Xanh lá","#3E8E4A"],["Xanh dương","#3B6FC4"],["Nâu","#7D4F33"],["Đen","#1B1B1D"],["Trắng","#FBF8F1"],["Nhiều màu","conic-gradient(#C41F2B,#E3B12F,#3E8E4A,#3B6FC4,#7B4AA8,#C41F2B)"]];
+var tone="",TONG=[["Vàng","#E3B12F"],["Cam","#E4662A"],["Đỏ","#C41F2B"],["Hồng","#EC7FA6"],["Tím","#7B4AA8"],["Xanh lá","#3E8E4A"],["Xanh dương","#3B6FC4"],["Nâu","#7D4F33"],["Màu da","linear-gradient(90deg,#F6D9C8,#E3B28E,#A66F4C,#7C4F36)"],["Đen","#1B1B1D"],["Trắng","#FBF8F1"],["Nhiều màu","conic-gradient(#C41F2B,#E3B12F,#3E8E4A,#3B6FC4,#7B4AA8,#C41F2B)"]];
 function hopLoai(f,g){return g==="Tất cả"||(g==="Vải nhung"?f.chat==="Nhung":g==="Vải lông"?f.chat==="Lông":f.chat==="Cô tông"&&(f.group==="Trơn")===(g==="Cô tông trơn"))}
 function buildLib(){
   var chip=function(t,v,on,mau){return'<button type="button" class="pv-chip'+(mau?" mau":"")+'" aria-pressed="'+on+'" data-'+(mau?"m":"g")+'="'+v+'">'+(mau&&mau!==1?'<i style="background:'+mau+'"></i>':"")+t+"</button>"},list;
   if(THAT){
     var LOAI=["Tất cả","Cô tông trơn","Cô tông họa tiết","Vải nhung","Vải lông"].filter(function(g){return FAB.some(function(f){return hopLoai(f,g)})});
-    var co=FAB.filter(function(f){return hopLoai(f,group)});if(tone&&!co.some(function(f){return f.mau===tone}))tone="";
+    var co=FAB.filter(function(f){return hopLoai(f,group)});if(tone&&!co.some(function(f){return f.mau===tone||f.mau2===tone}))tone="";
     $("chips").innerHTML='<b class="pv-cl">Chất vải</b>'+LOAI.map(function(g){return chip(g,g,g===group)}).join("");
-    $("tones").innerHTML='<b class="pv-cl">Tông màu</b>'+chip("Mọi màu","",!tone,1)+TONG.filter(function(t){return co.some(function(f){return f.mau===t[0]})}).map(function(t){return chip(t[0],t[0],t[0]===tone,t[1])}).join("");
-    list=co.filter(function(f){return!f.bad&&(!tone||f.mau===tone)});
+    $("tones").innerHTML='<b class="pv-cl">Tông màu</b>'+chip("Mọi màu","",!tone,1)+TONG.filter(function(t){return co.some(function(f){return f.mau===t[0]||f.mau2===t[0]})}).map(function(t){return chip(t[0],t[0],t[0]===tone,t[1])}).join("");
+    list=co.filter(function(f){return!f.bad&&(!tone||f.mau===tone||f.mau2===tone)});
   }else{
     var groups=["Tất cả"];FAB.forEach(function(f){if(f.group.charAt(0)!=="_"&&groups.indexOf(f.group)<0)groups.push(f.group)});
     $("chips").innerHTML=groups.map(function(g){return chip(g,g,g===group)}).join("");
     list=FAB.filter(function(f){return!f.bad&&f.group.charAt(0)!=="_"&&(group==="Tất cả"||f.group===group)});
   }
   $("sws").innerHTML='<button type="button" class="pv-swb era" data-id="" title="Gỡ vải khỏi mảng"><span>✕</span>Gỡ vải</button>'+list.map(function(f){return'<button type="button" class="pv-swb" data-id="'+f.id+'" title="'+f.name+'"><span style="background-image:url('+f.url+')"></span>'+f.id+"</button>"}).join("");
-  $("fcount").textContent=THAT?(list.length<FAB.length?list.length+" / ":"")+FAB.length+" loại vải của Vi":FAB.length+" mẫu minh hoạ";if(THAT)document.querySelector(".pv-note").textContent="Vải cô tông và vải lông là ảnh Vi chụp từ vải thật, vải nhung lấy theo bảng màu nhung của Vi. Màu trên màn hình có thể khác vải ngoài đời đôi chút. Loại nào hết hàng, Vi sẽ nhắn bạn chọn loại khác.";
+  $("fcount").textContent=THAT?(list.length<FAB.length?list.length+" / ":"")+FAB.length+" loại vải":FAB.length+" mẫu minh hoạ";if(THAT)document.querySelector(".pv-note").textContent="Vải cô tông và vải lông là ảnh Vi chụp từ vải thật, vải nhung lấy theo bảng màu nhung của Vi. Sáu màu da ghi \"minh họa\" chưa có ảnh vải thật, Vi sẽ tìm vải gần nhất cho bạn. Họa tiết lên tranh theo cỡ vải và cỡ tranh thật (gần đúng). Màu trên màn hình có thể khác vải ngoài đời đôi chút. Loại nào hết hàng, Vi sẽ nhắn bạn chọn loại khác.";
 }
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".pv-chip");if(!b)return;group=b.getAttribute("data-g");buildLib();ui();$("sws").scrollTop=0});
 $("tones").addEventListener("click",function(e){var b=e.target.closest(".pv-chip");if(!b)return;tone=b.getAttribute("data-m");buildLib();ui();$("sws").scrollTop=0});
@@ -450,7 +452,7 @@ var isSolid=function(f){return f.group==="Trơn"||f.group==="Lanh"||f.group==="_
 var PATPT={dv01:[[0.11,0.62,"hoa","Hoa nhí trắng nền hồng đất"],[0.84,0.85,"cham"]],bc01:[[0.72,0.55,"hoa","Hoa đào nền kem"],[0.50,0.87,"song"]],cl01:[[0.45,0.10,"hoa","Hoa nhí trắng nền hồng đất"],[0.84,0.21,"cham"]],lv01:[[0.09,0.39,"hoa"],[0.93,0.30,"song"]],tet06:[[0.12,0.55,"hoa"],[0.15,0.64,"hoa"]]};
 var PATK=null;
 $("rand").onclick=function(){if(!PIC)return;
-  var A=regionAdj(),pool=FAB.filter(function(f){return!f.bad&&(f.data||f.rgb)&&f.group.charAt(0)!=="_"&&(!THAT||(group==="Tất cả"?f.chat!=="Lông":group.indexOf("Cô tông")===0?f.chat==="Cô tông":hopLoai(f,group)))}),solids=pool.filter(isSolid);if(!solids.length)solids=pool;
+  var A=regionAdj(),pool=FAB.filter(function(f){return!f.bad&&!f.minh&&(f.data||f.rgb)&&f.group.charAt(0)!=="_"&&(!THAT||(group==="Tất cả"?f.chat!=="Lông":group.indexOf("Cô tông")===0?f.chat==="Cô tông":hopLoai(f,group)))}),solids=pool.filter(isSolid);if(!solids.length)solids=pool;
   var ref=refState&&refState.id===PIC.id?refState.labs:null;
   if(!ref){toast("Đang tải tranh mẫu để phối theo màu. Bấm lại sau vài giây nhé.");return}
   if(refState.mismatch){
