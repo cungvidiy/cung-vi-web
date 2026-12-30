@@ -46,6 +46,9 @@ jobs:
           xcrun simctl install "$ID" /tmp/dd/Build/Products/Release-iphonesimulator/App.app
           xcrun simctl launch --console-pty "$ID" vn.kinusaiga.cungvi > anh/nhat-ky.txt 2>&1 &
           for i in $(seq -w 1 60); do sleep 3; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
+          # mở lại lần hai: đo tốc độ mở app và xem dữ liệu còn giữ không
+          xcrun simctl terminate "$ID" vn.kinusaiga.cungvi; sleep 3; xcrun simctl launch "$ID" vn.kinusaiga.cungvi
+          for i in 81 82 83; do sleep 8; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
           tail -40 anh/nhat-ky.txt
       - uses: actions/upload-artifact@v4
         if: always()
