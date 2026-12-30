@@ -50,6 +50,9 @@ buildSync({entryPoints: ['native.js'], bundle: true, format: 'iife', target: 'sa
 // CV_THU=1: bản để chụp màn hình trên máy ảo, tự đi qua các màn hình chính
 if (process.env.CV_THU) fs.appendFileSync(path.join(O, 'native.js'), `
 ;(()=>{const H=['trang-chu','mau-hl','tranh-hl01','phoi-hv02','da-luu','xem-cach-lam','xem-hinh-that','cung-vi'];localStorage.setItem('cv_thich','["tet35","hl01","dv01","nb14"]');
-let i=0;const di=()=>{location.hash=H[i];document.title=H[i];if(++i<H.length)setTimeout(di,8000)};setTimeout(di,6000)})();`);
+localStorage.setItem('kv_phoi_hv02_11','{"1":"C097","2":"C018","3":"C013","4":"C097","5":"C116","6":"C088","7":"N234","8":"C003","9":"C088","10":"C013"}');
+let i=0;const di=()=>{location.hash=H[i];
+if(H[i]=='phoi-hv02')setTimeout(()=>document.querySelector('#khung iframe').contentDocument.getElementById('pv-cu').click(),2500);
+if(++i<H.length)setTimeout(di,8000);else setTimeout(()=>{location.hash='tranh-hv02';setTimeout(()=>document.getElementById('guianh').click(),3000)},8000)};setTimeout(di,6000)})();`);
 let n = 0, b = 0; for (const e of fs.readdirSync(O, {recursive: true, withFileTypes: true})) if (e.isFile()) { n++; b += fs.statSync(path.join(e.parentPath, e.name)).size; }
 console.log(`www: ${M.length} mẫu, ${n} tệp, ${(b / 1e6).toFixed(0)} MB`);

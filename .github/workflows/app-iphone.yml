@@ -12,12 +12,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   thu:
-    # Ba loại máy vì GitHub hay hết máy macOS 26 arm64; chỉ cần một máy chạy được.
-    strategy:
-      fail-fast: false
-      matrix:
-        may: [macos-26, macos-26-intel, macos-15]
-    runs-on: ${{ matrix.may }}
+    # Máy Intel: máy arm64 của GitHub thường hết chỗ (30/12/2026 chờ 15 phút rồi bị hủy).
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
@@ -49,8 +45,12 @@ jobs:
           xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl install "$ID" /tmp/dd/Build/Products/Release-iphonesimulator/App.app
           xcrun simctl launch --console-pty "$ID" vn.kinusaiga.cungvi > anh/nhat-ky.txt 2>&1 &
-          for i in $(seq -w 1 20); do sleep 4; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
+          for i in $(seq -w 1 26); do sleep 4; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
           tail -40 anh/nhat-ky.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'anh-${{ matrix.may }}', path: anh}
+        with: {name: anh-man-hinh, path: anh}
+      - name: In ảnh vào nhật ký để xem được từ nơi không tải được tệp
+        run: |
+          cd anh; for f in *.png; do sips -s format jpeg -s formatOptions 85 "$f" --out "${f%.png}.jpg" >/dev/null; done
+          cksum *.jpg | sort -n | awk '!t[$1]++{print $3}' | sort | while read -r f; do echo "ANH-DAU $f"; base64 -i "$f" | fold -w 4000; echo; echo "ANH-CUOI"; done
