@@ -1,0 +1,45 @@
+name: App iPhone
+# Dựng thử app iPhone trên máy ảo và chụp màn hình. Không gửi gì lên App Store.
+on:
+  push:
+    branches: [claude/project-thread-81oi76]
+    paths: ['app-ios/**', '.github/workflows/app-iphone.yml', 'app.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: app-iphone-${{ github.ref }}, cancel-in-progress: true}
+jobs:
+  thu:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 24}
+      - name: Gom nội dung
+        working-directory: app-ios
+        run: |
+          npm ci
+          CV_THU=1 npm run www
+          npx cap sync ios
+      - name: Dựng app
+        working-directory: app-ios/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
+          du -sh /tmp/dd/Build/Products/Release-iphonesimulator/App.app
+      - name: Chụp màn hình
+        run: |
+          mkdir -p anh
+          xcrun simctl list devices available | grep iPhone | head -20
+          ID=$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro Max' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl install "$ID" /tmp/dd/Build/Products/Release-iphonesimulator/App.app
+          xcrun simctl launch --console-pty "$ID" vn.kinusaiga.cungvi > anh/nhat-ky.txt 2>&1 &
+          for i in $(seq -w 1 16); do sleep 4; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
+          tail -40 anh/nhat-ky.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: anh-man-hinh, path: anh}

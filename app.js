@@ -17,6 +17,9 @@ const goc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d
 const ho=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const kho={doc(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},ghi(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
+/* app iPhone (app-ios/): native.js gắn CV_IOS trước khi chạy tệp này */
+const IPHONE=window.CV_IOS,rung=()=>IPHONE&&IPHONE.rung();
+
 /* ảnh: trang thật dùng thẳng địa chỉ; bản xem thử tự gắn CV_ANH để lấy ảnh từ gói */
 const nhin=window.CV_ANH&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nhin.unobserve(e.target);window.CV_ANH(e.target.dataset.a).then(u=>e.target.src=u).catch(()=>{})}}),{rootMargin:'300px'});
 const anh=(u,alt,them='')=>`<img ${nhin?'data-a':'loading="lazy" decoding="async" src'}="${ho(u)}" alt="${ho(alt)}" width="800" height="800" ${them}>`;
@@ -77,18 +80,20 @@ async function tranh(g,m){
  if(!mau.length)mau.push(m.anh);
  const so=Object.fromEntries($$('.mdl>div',t).map(d=>[$('dt',d).textContent,$('dd',d).textContent]));
  const tam=[...mau.map((u,i)=>['Màu '+'ABC'[i],u,'']),...(net?[['Bản vẽ',net,'net']]:[])];
- const y=$('.art',t),doan=y?$$('p',y).map(p=>`<p>${ho(p.textContent)}</p>`).join(''):'',meo=y?$$('li',y).map(l=>`<li>${ho(l.textContent)}</li>`).join(''):'';
+ const y=$('.art',t),doan=y?$$('p',y).map(p=>`<p>${ho(p.textContent)}</p>`).join(''):'',meo=y?$$('li',y).filter(l=>!/^Phương án [ABC]:/.test(l.textContent)).map(l=>`<li>${ho(l.textContent)}</li>`).join(''):'';
+ const li=y?$$('li',y).map(l=>l.textContent):[],ghi=mau.map((u,i)=>(li.find(t=>t.startsWith('Phương án '+'ABC'[i]+':'))||'').replace(/^[^:]*:\s*/,'').replace(/^./,c=>c.toUpperCase()));
  const gan=MAU.filter(x=>x.nhom===m.nhom&&x!==m),k=MAU.indexOf(m)%Math.max(gan.length,1),cung=[...gan.slice(k),...gan.slice(0,k)].slice(0,4);
  ve(g,`<div class="truot" tabindex="0" aria-label="Các phương án màu và bản vẽ">${tam.map(x=>`<figure class="${x[2]}">${anh(x[1],m.ten+', '+x[0])}</figure>`).join('')}</div>
- <div class="pa" style="grid-template-columns:repeat(${tam.length},minmax(0,1fr))">${tam.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x[0]}</button>`).join('')}</div>
+ <div class="pa" style="grid-template-columns:repeat(${tam.length},minmax(0,1fr))">${tam.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x[0]}</button>`).join('')}</div><p class="ghi" aria-live="polite">${ho(ghi[0]||'')}</p>
  <div class="dautranh"><h1>${ho(m.ten)}</h1>${nutTim(m)}</div>
  <div class="so"><div><b>${LV[m.lv]}</b><small>Cấp độ</small></div><div><b>${ho(so['Khổ tranh']||'')}</b><small>Khổ tranh</small></div><div><b>${m.n||''}</b><small>Mảng vải</small></div></div>
- <div class="lam"><a class="nut chinh" href="#phoi-${m.id}">Tự chọn vải cho tranh này</a>${pdf?`<a class="nut" href="${ho(pdf)}" target="_blank" rel="noopener">Tải mẫu miễn phí (PDF)</a>`:''}<button type="button" class="nut" id="nhan">${pdf?'Nhắn Vi về mẫu này':'Nhắn Vi để lấy mẫu này'}</button></div>
+ <div class="lam"><a class="nut chinh" href="#phoi-${m.id}">Tự chọn vải cho tranh này</a>${pdf?`<a class="nut" href="${ho(pdf)}" target="_blank" rel="noopener" data-pdf>${IPHONE?'Lưu hoặc in mẫu miễn phí (PDF)':'Tải mẫu miễn phí (PDF)'}</a>`:''}<button type="button" class="nut" id="nhan">${pdf?'Nhắn Vi về mẫu này':'Nhắn Vi để lấy mẫu này'}</button>${IPHONE?'<button type="button" class="nut" id="guianh">Gửi ảnh tranh cho bạn bè</button>':''}</div>
  <div class="chu"><h2>Ý nghĩa bức tranh</h2>${doan}</div>${meo?`<div class="chu"><h3>Gợi ý chọn vải</h3><ul>${meo}</ul></div>`:''}
  <div class="kho"><h2>Cùng chủ đề ${ho(TEN[m.nhom])}</h2><div class="luoi">${cung.map(the).join('')}</div></div>`);
  const tr=$('.truot',g),nut=$$('.pa button',g);let so_=0;
  nut.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'}));
- tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==so_){so_=i;nut.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}};
+ tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==so_){so_=i;nut.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('.ghi',g).textContent=i<mau.length?ghi[i]||'':'Bản vẽ khe, mỗi ô là một mảnh vải.'}};
+ if(IPHONE){$('#guianh').onclick=()=>IPHONE.gui(tam[so_][1],m.ten);const a=$('[data-pdf]',g);if(a)a.onclick=e=>{e.preventDefault();IPHONE.gui(pdf,m.ten)}}
  $('#nhan').onclick=()=>nhanVi(`Vi ơi, mình thích mẫu "${m.ten}" (mã ${m.id.toUpperCase()})${so_<mau.length&&mau.length>1?', phương án màu '+'ABC'[so_]:''}. Vi tư vấn giúp mình nhé!`)}
 function nhanVi(t){mo('Nhắn Vi qua Zalo',`<p>Vi soạn sẵn cho bạn, sửa lại tùy ý. Bấm nút bên dưới để chép, sang Zalo rồi dán vào khung chat.</p><textarea id="tin" rows="4" aria-label="Tin nhắn cho Vi">${ho(t)}</textarea><a class="nut chinh" href="${ZALO}" target="_blank" rel="noopener" id="guiz">Chép tin và mở Zalo</a>`,()=>{$('#guiz').onclick=()=>{const v=$('#tin').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>bao('Đã chép, sang Zalo dán vào nhé'),()=>{$('#tin')?.select();bao('Giữ vào tin nhắn để chép nhé')})}})}
 
@@ -101,7 +106,7 @@ function daLuu(g){
  const n=$('#guids');if(n)n.onclick=()=>nhanVi('Vi ơi, mình thích những mẫu này:\n'+thich.map(i=>'- '+THEO[i].ten+' ('+i.toUpperCase()+')').join('\n')+'\nVi tư vấn giúp mình nhé!')}
 
 /* ---------- Cùng Vi ---------- */
-const TRANG={'cach-lam':['kinusaiga-la-gi.html','Cách làm tranh'],'cap-do':['cap-do-kit.html','Năm cấp độ kit'],'hinh-that':['hinh-anh-that.html','Hình ảnh thật'],'thanh-toan':['chinh-sach/thanh-toan.html','Thanh toán'],'doi-tra':['chinh-sach/doi-tra.html','Đổi trả và hoàn tiền'],'van-chuyen':['chinh-sach/van-chuyen.html','Vận chuyển'],'bao-mat':['chinh-sach/bao-mat.html','Bảo mật thông tin']};
+const TRANG={'cach-lam':['kinusaiga-la-gi.html','Cách làm tranh'],'cap-do':['cap-do-kit.html','Năm cấp độ kit'],'hinh-that':['hinh-anh-that.html','Hình ảnh thật'],'thanh-toan':['chinh-sach/thanh-toan.html','Thanh toán'],'doi-tra':['chinh-sach/doi-tra.html','Đổi trả và hoàn tiền'],'van-chuyen':['chinh-sach/van-chuyen.html','Vận chuyển'],'bao-mat':['chinh-sach/bao-mat.html','Bảo mật thông tin'],'rieng-tu':['chinh-sach/ung-dung.html','Quyền riêng tư của app']};
 function cungVi(g){
  const dong=(h,t,s,ngoai)=>`<li><a href="${h}"${ngoai?' target="_blank" rel="noopener"':''}><span>${t}${s?`<small>${s}</small>`:''}</span></a></li>`;
  g.innerHTML=`<div class="vi"><img src="img/anh-that/vi-chon-vai.webp" width="900" height="1125" alt="Vi đang chọn vải hoa và vải chấm bi để làm tranh"></div>
@@ -109,10 +114,10 @@ function cungVi(g){
  <div class="lam"><a class="nut chinh" href="${ZALO}" target="_blank" rel="noopener">Nhắn Zalo cho Vi: 0976 976 804</a><button type="button" class="nut" id="kitanh">Gửi ảnh để Vi vẽ thành kit riêng</button></div>
  <div class="kho"><h2>Tìm hiểu</h2><ul class="ds">${dong('#xem-cach-lam','Cách làm tranh','Kinusaiga là gì, 7 bước làm và mẹo')}${dong('#xem-cap-do','Năm cấp độ kit','Chọn cấp hợp với thời gian của bạn')}${dong('#xem-hinh-that','Hình ảnh thật','Sự kiện, tranh khách làm, video của Vi')}</ul></div>
  <div class="kho"><h2>Kênh của Cùng Vi</h2><ul class="ds">${dong('https://www.youtube.com/@cungvidiy','YouTube','@cungvidiy',1)}${dong('https://www.tiktok.com/@cungvidiy','TikTok','@cungvidiy',1)}${dong('https://www.facebook.com/profile.php?id=61597487587784','Facebook','Cùng Vi',1)}${dong('https://www.instagram.com/cungvidiy/','Instagram','@cungvidiy',1)}</ul></div>
- <div class="kho"><h2>Chính sách</h2><ul class="ds">${['thanh-toan','doi-tra','van-chuyen','bao-mat'].map(k=>dong('#xem-'+k,TRANG[k][1])).join('')}</ul></div>
- <div class="kho" id="muccai"><h2>App trên điện thoại</h2><ul class="ds"><li><button type="button" data-cai><span>Cài app lên màn hình chính<small>Không cần App Store hay CH Play</small></span></button></li><li><button type="button" id="chiase"><span>Gửi app cho bạn bè</span></button></li></ul></div>`;
+ <div class="kho"><h2>${IPHONE?'Quyền riêng tư':'Chính sách'}</h2><ul class="ds">${(IPHONE?['rieng-tu']:['thanh-toan','doi-tra','van-chuyen','bao-mat','rieng-tu']).map(k=>dong('#xem-'+k,TRANG[k][1])).join('')}</ul></div>
+ <div class="kho" id="muccai"><h2>${IPHONE?'Chia sẻ':'App trên điện thoại'}</h2><ul class="ds">${IPHONE?'':'<li><button type="button" data-cai><span>Cài app lên màn hình chính<small>Mở nhanh như một app thường</small></span></button></li>'}<li><button type="button" id="chiase"><span>Gửi app cho bạn bè</span></button></li></ul></div>`;
  $('#kitanh').onclick=()=>nhanVi('Vi ơi, mình muốn đặt kit riêng từ ảnh của mình. Mình gửi ảnh ở tin nhắn sau nhé!');
- $('#chiase').onclick=()=>{const u='https://kinusaiga.vn/app.html';if(navigator.share)navigator.share({title:'App Cùng Vi',text:'Tự tay làm tranh vải Nhật cùng Vi',url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bao('Đã chép liên kết app'),()=>bao(u))}}
+ $('#chiase').onclick=()=>{const u=IPHONE?'https://kinusaiga.vn':'https://kinusaiga.vn/app.html';if(IPHONE)IPHONE.guiChu('Tự tay làm tranh vải Nhật cùng Vi',u);else if(navigator.share)navigator.share({title:'App Cùng Vi',text:'Tự tay làm tranh vải Nhật cùng Vi',url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bao('Đã chép liên kết app'),()=>bao(u))}}
 
 /* ---------- Trang có sẵn của web, mở trong app ---------- */
 const AN='nav:not(.toc),footer,.fab,.vcount,.crumb,.pv-head{display:none!important}body{padding-bottom:24px}.band{padding-block:28px!important}.pv-dinh{background:var(--bg)!important}';
@@ -123,7 +128,7 @@ function khung(u){
  f.onload=()=>{let d=null;try{d=f.contentDocument}catch(e){}
   if(d&&d.head&&!window.CV_ANH){const s=d.createElement('style');s.textContent=AN;d.head.append(s);
    d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;const l=new URL(a.href,d.baseURI);if(l.origin!==location.origin||l.pathname===f.contentWindow.location.pathname)return;e.preventDefault();sang(l.pathname+l.search)});
-   f.contentWindow.dispatchEvent(new Event('resize'))}
+   f.contentWindow.dispatchEvent(new Event('resize'));if(IPHONE)IPHONE.trang(d,u)}
   f.classList.add('xong')};
  f.src=window.CV_KHUNG?window.CV_KHUNG(u):u;k.append(f)}
 function sang(p){let x;p=bo(p);
@@ -169,7 +174,7 @@ addEventListener('hashchange',()=>{sau++;di()});
 $('#lui').onclick=()=>{if(sau)history.back();else location.replace($('#thanh a[aria-current]').hash)};
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-tim]');
- if(t){const i=t.dataset.tim,co=thich.includes(i);thich=co?thich.filter(x=>x!==i):[i,...thich];kho.ghi('cv_thich',thich);$$(`[data-tim="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',!co));bao(co?'Đã bỏ khỏi mục Đã lưu':'Đã lưu mẫu này');if(truoc==='da-luu')daLuu($('[data-man="da-luu"]'));return}
+ if(t){const i=t.dataset.tim,co=thich.includes(i);thich=co?thich.filter(x=>x!==i):[i,...thich];kho.ghi('cv_thich',thich);$$(`[data-tim="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',!co));rung();bao(co?'Đã bỏ khỏi mục Đã lưu':'Đã lưu mẫu này');if(truoc==='da-luu')daLuu($('[data-man="da-luu"]'));return}
  if(e.target.closest('[data-cai],#caidat'))return cai();
  const a=e.target.closest('#thanh a');if(a&&a.hash===location.hash&&!truoc.startsWith('tranh-'))scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.preventDefault()});
@@ -177,7 +182,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.prevent
 /* ---------- Cài lên màn hình chính, xem khi mất mạng ---------- */
 let loiMoi=null;const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TRONG=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(UA);
 const daCai=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
-function caiDuoc(){return !daCai()}
+function caiDuoc(){return !IPHONE&&!daCai()}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();loiMoi=e});
 addEventListener('appinstalled',()=>{loiMoi=null;$('#caidat').hidden=true;bao('Đã cài app Cùng Vi')});
 function cai(){
@@ -188,8 +193,8 @@ function cai(){
  :IOS?'<ol><li>Bấm nút Chia sẻ của trình duyệt (hình vuông có mũi tên lên). Nếu không thấy, bấm dấu ba chấm trước.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>'
  :'<ol><li>Bấm dấu ba chấm ở góc trên trình duyệt Chrome.</li><li>Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li><li>Bấm <b>Cài đặt</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>';
  mo('Cài app lên điện thoại',m)}
-const mang=()=>{$('#matmang').hidden=navigator.onLine!==false};addEventListener('online',mang);addEventListener('offline',mang);mang();
-if('serviceWorker'in navigator&&!window.CV_ANH)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(!window.CV_ANH){const s=document.createElement('script');s.src='counter.js';document.body.append(s)}
+const mang=()=>{$('#matmang').hidden=!!IPHONE||navigator.onLine!==false};addEventListener('online',mang);addEventListener('offline',mang);mang();
+if('serviceWorker'in navigator&&!window.CV_ANH&&!IPHONE)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!window.CV_ANH&&!IPHONE){const s=document.createElement('script');s.src='counter.js';document.body.append(s)}
 di();
 }

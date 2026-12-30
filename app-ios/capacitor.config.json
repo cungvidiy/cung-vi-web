@@ -1,0 +1,7 @@
+{
+  "appId": "vn.kinusaiga.cungvi",
+  "appName": "Cùng Vi",
+  "webDir": "www",
+  "backgroundColor": "#F6F0E2",
+  "ios": {"contentInset": "never", "allowsLinkPreview": false, "scrollEnabled": true}
+}
