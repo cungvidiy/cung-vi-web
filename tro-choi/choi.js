@@ -8,16 +8,47 @@ let G=null;            // ván đang chơi
 let V={s:1,x:0,y:0,s0:1}; // khung nhìn: tỉ lệ và vị trí tranh trên màn hình
 let dpr=1,cw=0,ch=0,ban=true,lo=0;
 
-/* ---------- Tiếng ---------- */
-let ac=null,nz=null,coTieng=luu.doc("tieng",true),sotCuoi=0;
-function am(){if(!coTieng)return null;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  if(ac.state==="suspended")ac.resume();return ac}catch(e){return null}}
-function xao(f,q,dai,to,tre=0,f2=f){const a=am();if(!a)return;const t=a.currentTime+tre,s=a.createBufferSource(),b=a.createBiquadFilter(),v=a.createGain();s.buffer=nz;b.type="bandpass";b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+dai);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(to,t+dai*.2);v.gain.exponentialRampToValueAtTime(.001,t+dai);s.connect(b).connect(v).connect(a.destination);s.start(t,Math.random()*.7,dai+.02)}
-function not(f,to,dai,tre=0){const a=am();if(!a)return;const t=a.currentTime+tre;[1,2.01].forEach((h,i)=>{const o=a.createOscillator(),v=a.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*h;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(to/(1+i*2),t+.006);v.gain.exponentialRampToValueAtTime(.0008,t+dai);o.connect(v).connect(a.destination);o.start(t);o.stop(t+dai+.05)})}
-const CAO=[293.7,311.1,392,440,466.2,587.3,622.3,784,880,932.3]; // thang âm kiểu đàn koto
-function sot(n){const t=performance.now();if(t-sotCuoi<45)return;sotCuoi=t;xao(2300+Math.random()*900,1.1,.07+Math.random()*.03,Math.min(.5,.2+n*.05),0,1500)}
-function phup(i){xao(3200,.8,.2,.55,0,700);not(CAO[i%CAO.length],.16,1.3,.06)}
-function hoanTat(){[0,2,3,5,7,8].forEach((n,i)=>not(CAO[n],.17,2.2,.25+i*.13))}
+/* ---------- Tiếng và nhạc (tự tạo bằng Web Audio, không dùng tệp ngoài) ---------- */
+let ac=null,ra=null,kenhTieng=null,kenhNhac=null,nz=null,soat=null,soatG=null,soatF=null,cam=null,coTieng=luu.doc("tieng",true),coNhac=luu.doc("nhac",true),sotCuoi=0,mietCuoi=0;
+/* iPhone đang gạt nút im lặng thì tắt Web Audio. Báo là phát nhạc, và cho một thẻ audio rỗng chạy kèm, thì tiếng vẫn ra loa. */
+function wavRong(){const n=800,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),t=(o,x)=>[...x].forEach((c,i)=>b[o+i]=c.charCodeAt(0));t(0,"RIFF");v.setUint32(4,36+n,true);t(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);t(36,"data");v.setUint32(40,n,true);return"data:audio/wav;base64,"+btoa(String.fromCharCode(...b))}
+function am(){if(!coTieng&&!coNhac)return null;try{
+  if(!ac){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+    ac=new(window.AudioContext||window.webkitAudioContext)();const sr=ac.sampleRate;
+    ra=ac.createDynamicsCompressor();ra.threshold.value=-14;ra.ratio.value=6;ra.attack.value=.003;ra.release.value=.15;const to=ac.createGain(),em=ac.createWaveShaper(),cg=new Float32Array(2049);to.gain.value=1.1;for(let i=0;i<2049;i++)cg[i]=Math.tanh((i/1024-1)*1.5)*.95;em.curve=cg;ra.connect(to).connect(em).connect(ac.destination); // em: chặn đỉnh cho khỏi rè
+    ac.ra=em;
+    kenhTieng=ac.createGain();kenhNhac=ac.createGain();kenhTieng.gain.value=coTieng?1:0;kenhNhac.gain.value=coNhac?.55:0;kenhTieng.connect(ra);kenhNhac.connect(ra);
+    nz=ac.createBuffer(1,sr,sr);let d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    // tiếng sột soạt: hàng trăm tiếng cọ sợi vải rất ngắn chồng lên nền xào xạc, lên xuống từng nhịp sột, soạt
+    soat=ac.createBuffer(1,sr*2,sr);d=soat.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.16;
+    for(let k=0;k<230;k++){const o=Math.random()*d.length|0,n=sr*(.004+Math.random()*.022)|0,a=.25+Math.random()**2*.9;for(let i=0;i<n;i++)d[(o+i)%d.length]+=(Math.random()*2-1)*a*Math.min(1,i/40)*(1-i/n)**2}
+    for(let i=0,p=0;i<d.length;i++){const u=(i/d.length*14)%1,le=(i/d.length*14|0)%2;p=Math.min(1,u*7)*Math.exp(-u*(le?1.6:2.6));d[i]*=.18+1.15*p*(le?.8:1)}
+    const s=ac.createBufferSource(),h=ac.createBiquadFilter();s.buffer=soat;s.loop=true;h.type="highpass";h.frequency.value=650;soatF=ac.createBiquadFilter();soatF.type="peaking";soatF.frequency.value=2600;soatF.Q.value=.8;soatF.gain.value=6;soatG=ac.createGain();soatG.gain.value=0;s.connect(h).connect(soatF).connect(soatG).connect(kenhTieng);s.start();
+    cam=new Audio(wavRong());cam.loop=true;cam.setAttribute("playsinline","")}
+  if(ac.state!=="running"){const p=ac.resume();p&&p.catch(()=>{})}
+  if(cam&&cam.paused&&!document.hidden){const p=cam.play();p&&p.catch(()=>{})}
+  return ac}catch(e){return null}}
+/* Trên điện thoại, trình duyệt chỉ cho phát tiếng khi ngón tay nhấc lên hoặc bấm nút, nên thử mở lại ở mọi lần chạm */
+for(const t of["pointerup","touchend","click","keydown"])addEventListener(t,()=>{if(G||ac)am()},{capture:true,passive:true});
+document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden){cam&&cam.pause();ac.suspend().catch(()=>{})}else am()});
+function xao(f,q,dai,to,tre=0,f2=f){const a=am();if(!a)return;const t=a.currentTime+tre,s=a.createBufferSource(),b=a.createBiquadFilter(),v=a.createGain();s.buffer=nz;b.type="bandpass";b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+dai);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(to,t+dai*.15);v.gain.exponentialRampToValueAtTime(.001,t+dai);s.connect(b).connect(v).connect(kenhTieng);s.start(t,Math.random()*.7,dai+.02)}
+/* dây đàn gảy (Karplus-Strong), dùng cho cả nhạc nền và tiếng xong mảng */
+const day={};
+function gay(f,to,t,kenh){const a=ac;if(!a)return;const sr=a.sampleRate,n=Math.round(sr/f);if(!day[n]){const L=sr*2.4|0,b=a.createBuffer(1,L,sr),d=b.getChannelData(0);let p=0;for(let i=0;i<n;i++){p=p*.45+(Math.random()*2-1)*.55;d[i]=p}const g=Math.min(.4985,.4995-n*.000002);for(let i=n+1;i<L;i++)d[i]=(d[i-n]+d[i-n-1])*g;let m=0;for(let i=0;i<L;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<L;i++)d[i]*=Math.min(1,(L-i)/(sr*.3))/m;day[n]=b}
+  const s=a.createBufferSource(),v=a.createGain();s.buffer=day[n];s.playbackRate.value=f*(n+.5)/sr;v.gain.value=to;s.connect(v).connect(kenh);s.start(t)}
+function not(f,to,dai,tre=0){const a=am();if(a)gay(f,to*2.6,a.currentTime+tre,kenhTieng)}
+const CAO=[293.7,329.6,392,440,493.9,587.3,659.3,784,880,987.8]; // năm cung vui
+function sot(n){const t=performance.now();if(t-sotCuoi<55)return;sotCuoi=t;xao(1500+Math.random()*1500,.8,.09+Math.random()*.05,Math.min(1,.6+n*.08),0,900)}
+/* ngón tay đang miết: tiếng sột soạt kéo dài, nhanh thì to và sắc hơn */
+function mietTieng(px){if(!ac||!coTieng||!soatG)return;const v=Math.min(1,px/14),t=ac.currentTime;mietCuoi=performance.now();soatG.gain.setTargetAtTime(.3+v*.45,t,.025);soatF.frequency.setTargetAtTime(1900+v*1700,t,.05)}
+function nghiTieng(){if(ac&&soatG&&mietCuoi&&performance.now()-mietCuoi>70){mietCuoi=0;soatG.gain.setTargetAtTime(0,ac.currentTime,.045)}}
+function phup(i){xao(2600,.6,.24,1.3,0,500);xao(240,.8,.13,1.1,.02,110);const k=[0,2,3,5,4,6,5,7][i%8];not(CAO[k],.2,1,.07);not(CAO[Math.min(9,k+2)],.15,1,.16)}
+function hoanTat(){[0,2,3,5,7,8,7,9].forEach((n,i)=>not(CAO[n],.2,2,.2+i*.12));[0,3,5,7].forEach(n=>not(CAO[n],.16,2,1.25))}
+/* Nhạc nền: giai điệu đàn dây năm cung, tự lặp, chỉ chạy lúc đang chơi */
+const DIEU=["3.5.653.4.32..0.","2.3.5.432.......","5.6.7.656.53..2.","3.202.3.2.......","5.7.8.756.5.3.5.","6.532.3.5.......","3.5.6.532.0.2.3.","2...0...2......."],TRAM=[[196,146.8],[164.8,146.8],[196,220],[146.8,196],[196,146.8],[220,146.8],[164.8,220],[146.8,196]];
+let nhip=0,luc=0;
+setInterval(()=>{if(!ac||!coNhac||!G||document.hidden||ac.state!=="running"){luc=0;return}const t=ac.currentTime;if(!luc||luc<t-.3)luc=t+.15;
+  while(luc<t+.6){const o=nhip>>4&7,i=nhip&15,c=DIEU[o][i],e=(i%2?.012:0)+Math.random()*.008;if(c!==".")gay(CAO[+c],.5+(i%8?0:.12)+Math.random()*.08,luc+e,kenhNhac);if(i%8===0)gay(TRAM[o][i>>3],.55,luc,kenhNhac);if(i%8===4)gay(TRAM[o][i>>3]*2,.2,luc+.01,kenhNhac);nhip++;luc+=.27}},150);
 
 /* ---------- Mức sao theo thời gian: đổi số ở đây ----------
    TB = thời gian trung bình của một người bình thường, tính bằng giây, cho từng bức.
@@ -188,7 +219,7 @@ cv.onpointerdown=e=>{if(!G||G.het)return;am();G.chay=true;try{cv.setPointerCaptu
 cv.onpointermove=e=>{if(!G)return;const p=toa(e),c=tay.get(e.pointerId);Object.assign(que,p,{h:true});ban=true;if(!c)return;tay.set(e.pointerId,p);
   if(che==="chum"&&tay.size>=2){const[a,b]=[...tay.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;V.x+=mx-chup.mx;V.y+=my-chup.my;phong(d/chup.d,mx,my);chup={d,mx,my};return}
   if(!che&&bam&&Math.hypot(p.x-chup.x,p.y-chup.y)>5)batDau(chup);
-  if(che==="miet"){if(Math.hypot(p.x-chup.x,p.y-chup.y)>6)chup.xa=true;const a=tr(c),b=tr(p),r=banKinh(),s=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(r*.6)));for(let i=1;i<=s;i++)miet(a.x+(b.x-a.x)*i/s,a.y+(b.y-a.y)*i/s,r)}
+  if(che==="miet"){if(Math.hypot(p.x-chup.x,p.y-chup.y)>6)chup.xa=true;const a=tr(c),b=tr(p),r=banKinh(),s=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(r*.6)));for(let i=1;i<=s;i++)miet(a.x+(b.x-a.x)*i/s,a.y+(b.y-a.y)*i/s,r);if([...G.dang.values()].some(o=>!o.xg)&&ganDang(b.x,b.y))mietTieng(Math.hypot(p.x-c.x,p.y-c.y))}
   else if(che==="keo"){chup.di+=Math.hypot(p.x-c.x,p.y-c.y);if(V.s>V.s0*1.02){V.x+=p.x-c.x;V.y+=p.y-c.y;giu()}}};
 cv.onpointerup=cv.onpointercancel=e=>{if(!tay.has(e.pointerId))return;tay.delete(e.pointerId);if(!G)return;if(bam&&e.type==="pointerup")batDau(chup);clearTimeout(bam);bam=null;
   if(che==="miet"&&chup.gan&&!chup.xa&&e.type==="pointerup"){const q=tr(chup),k=tim(q.x,q.y,0);if(k&&!G.xong.has(mang(q.x,q.y))){dat(k);sauDat()}} // chạm nhẹ sát miếng đang làm dở: vẫn đặt được miếng kế bên
@@ -207,8 +238,10 @@ $("goi").onclick=()=>{if(!G)return;if(G.dang.size){noi("Miết theo các chấm 
   if(!G.sel)for(let f=1;f<=G.nf;f++)if(con(f)){chonVai(f);break}
   let k=0;for(let i=1;i<=G.n;i++)if(G.F[i]===G.sel&&trong(i)&&(!k||G.m.R[i-1][2]>G.m.R[k-1][2]))k=i;if(!k)return;G.goiY=k;
   const[x,y,r]=G.m.R[k-1];const X=V.x+x*V.s,Y=V.y+y*V.s;if(r*V.s<12||X<20||Y<20||X>cw-20||Y>ch-20){if(r*V.s<12)phong(14/(r*V.s),cw/2,ch/2);V.x=cw/2-x*V.s;V.y=ch/2-y*V.s;giu()}noi("Chỗ có viền xanh dày là của miếng vải này.");ban=true};
-const nutTieng=()=>{$("tieng").textContent="Tiếng: "+(coTieng?"bật":"tắt");$("tieng").setAttribute("aria-pressed",coTieng)};
-$("tieng").onclick=()=>{coTieng=!coTieng;luu.ghi("tieng",coTieng);nutTieng();if(coTieng)phup(3)};nutTieng();
+const nutTieng=()=>{for(const[i,t,v]of[["tieng","Tiếng",coTieng],["nhac","Nhạc",coNhac]]){$(i).setAttribute("aria-pressed",v);$(i).setAttribute("aria-label",t+(v?" đang bật":" đang tắt"))}};
+const moKenh=(k,v)=>{if(ac&&k)k.gain.setTargetAtTime(v,ac.currentTime,.05)};
+$("tieng").onclick=()=>{coTieng=!coTieng;luu.ghi("tieng",coTieng);nutTieng();am();moKenh(kenhTieng,coTieng?1:0);if(coTieng)phup(3)};
+$("nhac").onclick=()=>{coNhac=!coNhac;luu.ghi("nhac",coNhac);nutTieng();am();moKenh(kenhNhac,coNhac?.55:0)};nutTieng();
 
 /* ---------- Lời nhắc ---------- */
 let hen=0;
@@ -275,7 +308,7 @@ function ve(t){const{W,H}=G,s=V.s;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,
   if(G.het&&G.vun.length){const u=(t-G.ketT)/1000;for(const v of G.vun){const Y=(v.y+v.v*u)*ch;if(Y>ch+20)continue;chay=true;g.save();g.translate(v.x*cw+Math.sin(u*2+v.r)*14,Y);g.rotate(v.r+u*1.6);g.scale(1,Math.cos(u*3+v.r));g.fillStyle=v.c;g.fillRect(-v.w/2,-v.w/2,v.w,v.w);g.restore()}}
   if(que.h&&!G.het&&che!=="chum")veQue();
   return chay}
-function vong(t){requestAnimationFrame(vong);if(!G){tTruoc=t;return}dem(t);
+function vong(t){requestAnimationFrame(vong);nghiTieng();if(!G){tTruoc=t;return}dem(t);
   for(const o of G.dang.values()){if(o.ban){let c=false;for(let i=0;i<o.n;i++){const e=o.dich[i]-o.T[i];if(e>.01){o.T[i]+=e*(o.xg?.4:.32);c=true}else o.T[i]=o.dich[i]}toVai(o);if(!c&&Math.abs((o.xg?1:o.da/o.n)-o.cu)<.01)o.ban=false;ban=true}
     if(o.xg){ban=true;if(t-o.tx>340){dung1(o);G.dang.delete(o.k);G.vien=null}}}
   if(ban){ban=false;if(ve(t))ban=true}}

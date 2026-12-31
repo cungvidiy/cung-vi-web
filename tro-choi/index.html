@@ -45,7 +45,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px;font-wei
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
 #loi{padding:0 12px;height:24px;font-size:15px;line-height:22px;color:var(--deep);font-weight:500;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #duoi{background:var(--hop);border-top:1px solid var(--line);padding:8px 12px max(10px,env(safe-area-inset-bottom))}
-#cu{display:flex;gap:6px;margin-bottom:8px}#cu button{flex:1 1 auto;padding:0 6px;font-size:14px}#cu .vuong{flex:0 0 44px;font-size:20px}
+#cu{display:flex;gap:6px;margin-bottom:8px}#cu button{flex:1 1 auto;padding:0 4px;font-size:14px;white-space:nowrap}#cu .vuong{flex:0 0 44px;font-size:20px}#cu .bt[aria-pressed=true]{background:var(--deep);color:var(--onbtn);border-color:var(--deep)}#cu .bt[aria-pressed=false]{text-decoration:line-through;color:var(--soft)}
 #hop{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
 #hop button{position:relative;padding:0;min-height:0;aspect-ratio:1;touch-action:none;border:2px solid transparent;background:none;overflow:visible}
 #hop canvas{width:100%;height:100%;display:block;pointer-events:none}
@@ -69,7 +69,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px;font-wei
 #bang{margin:8px auto 0;padding:0;max-width:300px;list-style:none;text-align:left}#bang li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#bang li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bang li:first-child{font-weight:600}
 #xong>#xp{font-size:15px;margin:10px auto 0}#xp a{color:var(--deep);font-weight:600;white-space:nowrap}#xong div.nuts{margin-top:12px}
 #xong div.nuts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-@media(min-width:760px) and (min-aspect-ratio:1/1){#choi{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 330px}#dau{grid-column:1/3}#duoi{grid-area:2/2/4/3}#duoi{border-top:0;border-left:1px solid var(--line);padding:16px;overflow:auto}#cu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#cu button{grid-column:span 2}#cu .vuong{grid-column:span 3}#hop{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#hop.be{grid-template-columns:repeat(2,minmax(0,1fr))}#hop.be button{height:96px;max-height:none}#xong{padding-top:8vh}}
+@media(min-width:760px) and (min-aspect-ratio:1/1){#choi{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 330px}#dau{grid-column:1/3}#duoi{grid-area:2/2/4/3}#duoi{border-top:0;border-left:1px solid var(--line);padding:16px;overflow:auto}#cu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#cu button{grid-column:span 2}#cu button:nth-child(-n+2){grid-column:span 3}#cu .bt{grid-column:span 2}#cu .vuong{grid-column:span 1}#hop{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#hop.be{grid-template-columns:repeat(2,minmax(0,1fr))}#hop.be button{height:96px;max-height:none}#xong{padding-top:8vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="chon">
@@ -91,7 +91,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px;font-wei
  <div id="loi" role="status"></div>
  <div id="san"><canvas id="cv" aria-label="Bảng tranh. Chọn vải rồi miết theo viền từng mảng."></canvas></div>
  <div id="duoi">
-  <div id="cu"><button id="mau">Xem mẫu</button><button id="goi">Gợi ý</button><button id="tieng" aria-pressed="true">Tiếng: bật</button><button id="nho" class="vuong" aria-label="Thu nhỏ">−</button><button id="to" class="vuong" aria-label="Phóng to">+</button></div>
+  <div id="cu"><button id="mau">Xem mẫu</button><button id="goi">Gợi ý</button><button id="tieng" class="bt" aria-pressed="true">Tiếng</button><button id="nhac" class="bt" aria-pressed="true">Nhạc</button><button id="nho" class="vuong" aria-label="Thu nhỏ">−</button><button id="to" class="vuong" aria-label="Phóng to">+</button></div>
   <div id="hop"></div>
   <div id="xong" hidden><div id="sao"></div><h2 id="xt"></h2><p id="xg"></p><ol id="bang" hidden></ol><div class="nuts"><button class="chinh" id="xl"></button><button id="xk">Chơi bức khác</button><a class="nut" id="xm">Xem mẫu tranh này</a><a class="nut" id="xt2" href="/thu-vien.html">Chọn tranh khác</a></div><p id="xp"><span id="xl0"></span><a href="https://zalo.me/0976976804" target="_blank" rel="noopener">0976 976 804</a></p></div>
  </div>
