@@ -61,7 +61,20 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px;font-wei
 #keo{position:fixed;left:0;top:0;pointer-events:none;z-index:9;filter:drop-shadow(0 8px 8px #1f2f4d66)}
 #xong{padding:6px 0 4px;text-align:center}#xong h2{font-size:26px}#xong p{margin:6px auto 12px;max-width:46ch}
 .sao{color:#C9A24B;white-space:nowrap}.sao i{font-style:normal;color:var(--line)}
-#sao{font-size:40px;line-height:1;letter-spacing:4px}
+.hangsao{display:inline-flex;gap:4px;vertical-align:-5px}.hangsao svg{width:22px;height:22px}
+.co path{fill:#F2BE3A;stroke:#B9831B;stroke-width:4;stroke-linejoin:round}.co .chi{fill:none;stroke:#FFF3CF;stroke-width:2.5;stroke-dasharray:6 4}.trong path{fill:none;stroke:var(--line);stroke-width:4;stroke-dasharray:7 5;stroke-linejoin:round}
+.the .dat{color:var(--ink)}
+#sao{line-height:1}#sao .hangsao{gap:6px}#sao svg{width:50px;height:50px}#sao svg:nth-child(2){margin-top:-6px;width:58px;height:58px}
+#mung{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:20px;background:#131C2CE6;color:#FFFCF4;cursor:pointer;animation:hien .3s;transition:opacity .35s}#mung.tan{opacity:0}
+#mung::before{content:"";position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax;background:repeating-conic-gradient(#F2BE3A26 0 10deg,#0000 10deg 20deg);animation:quay 24s linear infinite;pointer-events:none}
+#mung{overflow:hidden}#mung>*{position:relative}#mung>#mGiay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mSao .hangsao{gap:clamp(6px,2vw,18px);align-items:end}#mSao svg{width:min(25vw,130px);height:min(25vw,130px);filter:drop-shadow(0 6px 0 #0004)}#mSao svg:nth-child(2){width:min(31vw,164px);height:min(31vw,164px);margin-bottom:14px}
+#mSao .co{animation:bat .6s cubic-bezier(.2,1.7,.4,1) both}#mSao .trong path{stroke:#FFFCF455}
+#mKhen{font-size:clamp(38px,10vw,68px);animation:bat .55s .15s cubic-bezier(.2,1.6,.4,1) both}#mPhu{margin:0;font-size:19px;max-width:26ch;animation:hien .5s .6s both}
+#khenNho{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;font:600 clamp(26px,7vw,40px)/1.15 "Noto Serif",Georgia,serif;color:#1F2F4D;background:#F2BE3A;padding:10px 22px;border-radius:6px;outline:2px dashed #FFF3CF;outline-offset:-6px;white-space:nowrap}
+#khenNho.bay{animation:bay 1.7s both}
+@keyframes bat{0%{transform:scale(0) rotate(-40deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}@keyframes hien{from{opacity:0}}@keyframes quay{to{transform:rotate(1turn)}}
+@keyframes bay{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}18%,72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%)}}
 .moc{list-style:none;margin:6px 0 0;padding:0;font-size:15px;font-variant-numeric:tabular-nums}
 #dua{position:absolute;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:12px}
 #dua h2{font-size:34px}#dua p{margin:0;max-width:34ch}#dua button{margin-top:8px;min-height:52px;font-size:18px;padding:0 24px}
@@ -87,9 +100,10 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px;font-wei
 </main>
 <main id="choi" hidden>
  <div id="dua" hidden><p id="dl"></p><h2 id="dt"></h2><p id="dx"></p><button class="chinh" id="dk"></button></div>
+ <div id="mung" hidden><canvas id="mGiay"></canvas><div id="mSao"></div><h2 id="mKhen"></h2><p id="mPhu"></p></div>
  <div id="dau"><button id="ve">‹ Tranh khác</button><h2 id="ten"></h2><span id="dem"></span></div>
  <div id="loi" role="status"></div>
- <div id="san"><canvas id="cv" aria-label="Bảng tranh. Chọn vải rồi miết theo viền từng mảng."></canvas></div>
+ <div id="san"><canvas id="cv" aria-label="Bảng tranh. Chọn vải rồi miết theo viền từng mảng."></canvas><div id="khenNho" aria-live="polite"></div></div>
  <div id="duoi">
   <div id="cu"><button id="mau">Xem mẫu</button><button id="goi">Gợi ý</button><button id="tieng" class="bt" aria-pressed="true">Tiếng</button><button id="nhac" class="bt" aria-pressed="true">Nhạc</button><button id="nho" class="vuong" aria-label="Thu nhỏ">−</button><button id="to" class="vuong" aria-label="Phóng to">+</button></div>
   <div id="hop"></div>

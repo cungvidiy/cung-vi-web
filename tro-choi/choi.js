@@ -43,7 +43,14 @@ function sot(n){const t=performance.now();if(t-sotCuoi<55)return;sotCuoi=t;xao(1
 function mietTieng(px){if(!ac||!coTieng||!soatG)return;const v=Math.min(1,px/14),t=ac.currentTime;mietCuoi=performance.now();soatG.gain.setTargetAtTime(.3+v*.45,t,.025);soatF.frequency.setTargetAtTime(1900+v*1700,t,.05)}
 function nghiTieng(){if(ac&&soatG&&mietCuoi&&performance.now()-mietCuoi>70){mietCuoi=0;soatG.gain.setTargetAtTime(0,ac.currentTime,.045)}}
 function phup(i){xao(2600,.6,.24,1.3,0,500);xao(240,.8,.13,1.1,.02,110);const k=[0,2,3,5,4,6,5,7][i%8];not(CAO[k],.2,1,.07);not(CAO[Math.min(9,k+2)],.15,1,.16)}
-function hoanTat(){[0,2,3,5,7,8,7,9].forEach((n,i)=>not(CAO[n],.2,2,.2+i*.12));[0,3,5,7].forEach(n=>not(CAO[n],.16,2,1.25))}
+/* mừng xong tranh: khúc nhạc thắng, tiếng "ting" cho từng ngôi sao, rồi vỗ tay */
+let voTay=null;
+function hoanTat(n=3){const a=am();if(!a)return;[0,2,3,5,7].forEach((k,i)=>not(CAO[k],.2,2,i*.11));[0,3,5].forEach(k=>not(CAO[k],.18,2,.62));
+  for(let i=0;i<n;i++){const t=TSAO(i)/1000;not(CAO[5+i*2],.3,2,t);not(CAO[Math.min(9,7+i)]*2,.14,1.5,t+.05);xao(5200,1.2,.28,.35,t,7800)}
+  const sr=a.sampleRate;if(!voTay){voTay=a.createBuffer(1,sr*3.4|0,sr);const d=voTay.getChannelData(0),L=d.length;for(let k=0;k<420;k++){const u=Math.random(),o=u*L*.94|0,m=sr*.022|0,v=(.25+Math.random()*.6)*Math.min(1,u*5)*(1-u)**.8;for(let i=0;i<m&&o+i<L;i++)d[o+i]+=(Math.random()*2-1)*v*Math.exp(-i/(sr*.0045))}}
+  const s=a.createBufferSource(),b=a.createBiquadFilter(),v=a.createGain(),t=a.currentTime+TSAO(n-1)/1000+.25;s.buffer=voTay;b.type="bandpass";b.frequency.value=1500;b.Q.value=.45;v.gain.value=1.1;s.connect(b).connect(v).connect(kenhTieng);s.start(t);
+  if(coNhac){const k=kenhNhac.gain,t0=a.currentTime;k.setTargetAtTime(.12,t0,.1);k.setTargetAtTime(.55,t+3,.6)}}
+const TSAO=i=>650+i*430; // lúc ngôi sao thứ i bật ra, tính bằng mili giây
 /* Nhạc nền: giai điệu đàn dây năm cung, tự lặp, chỉ chạy lúc đang chơi */
 const DIEU=["3.5.653.4.32..0.","2.3.5.432.......","5.6.7.656.53..2.","3.202.3.2.......","5.7.8.756.5.3.5.","6.532.3.5.......","3.5.6.532.0.2.3.","2...0...2......."],TRAM=[[196,146.8],[164.8,146.8],[196,220],[146.8,196],[196,146.8],[220,146.8],[164.8,220],[146.8,196]];
 let nhip=0,luc=0;
@@ -60,6 +67,11 @@ const TB={be04:150,gs19:390,mm05:360,dv11:750};
 const moc=(m,n)=>n===3?TB[m.id]:Math.round(TB[m.id]*1.5);
 const giay=v=>Math.floor(v.t/1000),sao=(m,v)=>giay(v)<=moc(m,3)?3:giay(v)<=moc(m,2)?2:1;
 const SAO=n=>`<span class="sao" role="img" aria-label="${n} sao">${"★".repeat(n)}<i>${"★".repeat(3-n)}</i></span>`;
+/* Ngôi sao vải vàng có đường khâu */
+const SAOVAI=(co,i=0)=>`<svg viewBox="0 0 100 100" class="${co?"co":"trong"}" style="animation-delay:${TSAO(i)}ms" aria-hidden="true"><path d="M50 8 61.5 35.5 91 38 68.5 57.5 75.5 87 50 71 24.5 87 31.5 57.5 9 38 38.5 35.5Z"/>${co?'<path class="chi" d="M50 21 58 41 79 43 63 57 68 77 50 66 32 77 37 57 21 43 42 41Z"/>':""}</svg>`;
+const HANGSAO=n=>`<span class="hangsao" role="img" aria-label="${n} trên 3 sao">${[0,1,2].map(i=>SAOVAI(i<n,i)).join("")}</span>`;
+const KHEN={3:["Xuất sắc!","Tuyệt vời!","Đôi tay vàng!"],2:["Giỏi quá!","Khéo tay lắm!"],1:["Làm được rồi!","Giỏi lắm!"]},GIUA=["Đẹp lắm!","Khéo tay quá!","Sắp xong rồi, cố lên!"];
+const chonLoi=a=>a[Math.random()*a.length|0];
 const gio=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
@@ -80,7 +92,7 @@ function veDs(){
   if(nhieu&&$("tenNg").children.length!==soNg)$("tenNg").innerHTML=tenNg.slice(0,soNg).map((t,i)=>`<label for="ten${i}">Lượt ${i+1}<input id="ten${i}" data-i="${i}" maxlength="14" autocomplete="off" placeholder="Người ${i+1}" value="${esc(t)}"></label>`).join("");
   loiKieu();
   $("dangThi").hidden=!THI;if(THI){$("dangThi").firstElementChild.textContent=`Đang thi dở bức ${DS.find(m=>m.id===THI.id).ten}, xong ${THI.kq.length} trong ${THI.ten.length} người.`;$("tiepThi").textContent="Tới lượt "+THI.ten[THI.kq.length]}
-  $("ds").innerHTML=DS.map((m,i)=>{const d=nhieu?0:docVan(m).x.length,x=d>=m.n,k=kyLuc(m);return`<div class="the"><button class="khung" data-i="${i}" aria-label="Chơi bức ${m.ten}"><img src="${m.nho}" width="${m.W/2}" height="${m.H/2}" alt=""></button><div><h2>${m.ten}</h2><p>${MUC[m.muc][0]}, ${m.n} mảng, ${MUC[m.muc][1]}</p>${thi?`<ul class="moc"><li>${SAO(3)} trong ${gio(moc(m,3))}</li><li>${SAO(2)} trong ${gio(moc(m,2))}</li><li>${SAO(1)} làm xong là có</li></ul>${k?`<p>Kỷ lục: ${gio(giay(k))}</p>`:""}`:""}</div><div class="hang">${x?`<button class="chinh" data-i="${i}" data-lai="1">Chơi lại</button><button data-i="${i}">Xem tranh</button>`:`<button class="chinh" data-i="${i}">${d?`Chơi tiếp (${d}/${m.n})`:nhieu?"Bắt đầu thi":"Bắt đầu"}</button>${d?`<button data-i="${i}" data-lai="1">Làm lại</button>`:""}`}</div></div>`}).join("")||"<p>Chưa tải được tranh. Bạn mở lại trang giúp Vi nhé.</p>"}
+  $("ds").innerHTML=DS.map((m,i)=>{const d=nhieu?0:docVan(m).x.length,x=d>=m.n,k=kyLuc(m);const st=luu.doc("sao_"+m.id,0);return`<div class="the"><button class="khung" data-i="${i}" aria-label="Chơi bức ${m.ten}"><img src="${m.nho}" width="${m.W/2}" height="${m.H/2}" alt=""></button><div><h2>${m.ten}</h2><p>${MUC[m.muc][0]}, ${m.n} mảng, ${MUC[m.muc][1]}</p>${st?`<p class="dat">${HANGSAO(st)} đã đạt</p>`:""}${thi?`<ul class="moc"><li>${SAO(3)} trong ${gio(moc(m,3))}</li><li>${SAO(2)} trong ${gio(moc(m,2))}</li><li>${SAO(1)} làm xong là có</li></ul>${k?`<p>Kỷ lục: ${gio(giay(k))}</p>`:""}`:""}</div><div class="hang">${x?`<button class="chinh" data-i="${i}" data-lai="1">Chơi lại</button><button data-i="${i}">Xem tranh</button>`:`<button class="chinh" data-i="${i}">${d?`Chơi tiếp (${d}/${m.n})`:nhieu?"Bắt đầu thi":"Bắt đầu"}</button>${d?`<button data-i="${i}" data-lai="1">Làm lại</button>`:""}`}</div></div>`}).join("")||"<p>Chưa tải được tranh. Bạn mở lại trang giúp Vi nhé.</p>"}
 function loiKieu(){$("kx").textContent=kieu!=="thi"?"Không có đồng hồ, chơi bao lâu cũng được.":soNg<2?"Có đồng hồ. Làm càng nhanh càng được nhiều sao.":`Cả nhóm dùng chung một máy. ${ten(0)} làm xong bức tranh thì đưa máy cho ${ten(1)} làm lại đúng bức đó từ đầu${soNg>2?", cứ thế tới người cuối":""}. Ai làm nhanh nhất thì thắng.`}
 $("che").onclick=e=>{const b=e.target.closest("button");if(b){kieu=b.dataset.k;luu.ghi("kieu",kieu);veDs()}};
 $("so").onclick=e=>{const b=e.target.closest("button");if(b){soNg=+b.dataset.n;luu.ghi("songuoi",soNg);veDs()}};
@@ -90,7 +102,7 @@ $("ds").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=DS[b
   if(b.dataset.lai)luu.ghi(khoa(m),null);mo(m)};
 $("tiepThi").onclick=()=>{am();mo(DS.find(m=>m.id===THI.id),true)};
 $("boThi").onclick=()=>{ghiThi(null);veDs()};
-function veChon(){$("dua").hidden=true;if(G)ghiVan();G=null;$("choi").hidden=true;$("chon").hidden=false;veDs()}
+function veChon(){$("dua").hidden=$("mung").hidden=true;if(G)ghiVan();G=null;$("choi").hidden=true;$("chon").hidden=false;veDs()}
 $("ve").onclick=$("xk").onclick=veChon;
 function ghiVan(){if(G&&!G.nhieu)luu.ghi(G.khoa,{x:[...G.xong],t:Math.round(G.ti)})}
 addEventListener("pagehide",ghiVan);
@@ -101,7 +113,7 @@ const tam=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;
 const cho=ms=>new Promise(r=>setTimeout(r,ms));
 let luot=0;
 async function mo(m,nhieu=false){
-  $("dua").hidden=true;
+  $("dua").hidden=$("mung").hidden=true;
   const l=++luot;$("chon").hidden=true;$("choi").hidden=false;G=null;$("ten").textContent=nhieu?"Lượt của "+THI.ten[THI.kq.length]:m.ten;$("dem").textContent="";$("hop").innerHTML="";$("hop").hidden=$("cu").hidden=false;$("xong").hidden=true;noi("Đang trải khung tranh…",1);
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   const[a,b]=await Promise.all([anh(m.map),anh(m.anh)]);await cho(30);if(l!==luot)return;
@@ -166,7 +178,7 @@ function miet(x,y,r){ // ngón tay ở (x,y) trên tranh
     if(o.da>=o.n*(G.be?.72:.82))xongMang(o)}
   if(c){sot(c);ban=true}return c}
 function xongMang(o){o.xg=true;o.dich.fill(1);o.ban=true;o.tx=performance.now();G.xong.add(o.k);phup(G.xong.size);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
-  ghiVan();G.thu=0;capNhatHop();demLai();nhac();if(G.xong.size>=G.n)setTimeout(()=>G&&G.xong.size>=G.n&&ket(true),750)}
+  ghiVan();G.thu=0;capNhatHop();demLai();nhac();{const x=G.xong.size,i=[.25,.5,.75].findIndex(p=>Math.round(G.n*p)===x);if(i>=0)khenGiua(GIUA[i])}if(G.xong.size>=G.n)setTimeout(()=>G&&G.xong.size>=G.n&&ket(true),750)}
 
 /* ---------- Hộp vải ---------- */
 const con=f=>{let c=0;for(let k=1;k<=G.n;k++)if(G.F[k]===f&&!G.xong.has(k)&&!G.dang.has(k))c++;return c};
@@ -250,24 +262,34 @@ function nhac(){if(!G||G.het)return noi("",1);const x=G.xong.size;
   if([...G.dang.values()].some(o=>!o.xg))return noi(x<3?"Miết ngón tay theo các chấm trắng quanh viền.":"",1);
   if(x>=3)return noi(x<6&&!G.be&&cw<600&&V.s<V.s0*1.1?"Chụm hai ngón hoặc bấm + để phóng to mảng nhỏ.":"",1);
   noi(G.sel?(G.be?"Kéo miếng vải vào đúng chỗ trên tranh.":`Chạm vào mảng số ${G.sel}, rồi miết theo viền.`):"Chọn một miếng vải trong hộp.",1)}
+function khenGiua(t){const e=$("khenNho");e.textContent=t;e.classList.remove("bay");void e.offsetWidth;e.classList.add("bay");[4,5,7].forEach((k,i)=>not(CAO[k],.2,1.2,.3+i*.09))}
 function demLai(){$("dem").innerHTML=`${G.xong.size} / ${G.n} mảng`+(G.dongHo?`<br>${gio(G.ti/1000)} ${SAO(sao(G.m,{t:G.ti}))}`:"")}
 
 /* ---------- Xong tranh ---------- */
 function ket(moi){G.het=true;G.chay=false;G.dang.clear();G.lx.drawImage(G.anh,0,0);G.ketT=performance.now();G.vun=[];$("hop").hidden=$("cu").hidden=true;$("xong").hidden=false;noi("",1);
-  const v={t:Math.round(G.ti)},m=G.m;let cuoi=true,tieu="Xong rồi!",g1="",g2="";
-  $("sao").innerHTML=G.dongHo?SAO(sao(m,v)):"";
-  if(G.dongHo){const n=sao(m,v);g1=gio(giay(v));if(n<3)g2=`Làm trong ${gio(moc(m,n+1))} thì được ${n+1} sao`;
+  /* Thư giãn không có đồng hồ: làm xong là đủ 3 sao. Thi đua: sao theo thời gian. */
+  const v={t:Math.round(G.ti)},m=G.m,cu=luu.doc("sao_"+m.id,0);let cuoi=true,n=G.dongHo?sao(m,v):3,g1="",g2="",phu=G.nhieu?"":`${G.be?"Bé":"Bạn"} đã làm xong bức ${m.ten}!`;
+  let tieu=chonLoi(KHEN[n]);if(moi&&n>cu)luu.ghi("sao_"+m.id,n);
+  if(G.dongHo){g1=gio(giay(v));if(n<3)g2=`Làm trong ${gio(moc(m,n+1))} thì được ${n+1} sao`;
     const k=kyLuc(m);if(moi&&(!k||giay(v)<giay(k))){luu.ghi("kyluc_"+m.id,v);if(k){tieu="Kỷ lục mới!";g2=`Kỷ lục cũ là ${gio(giay(k))}`}}}
   $("bang").hidden=true;$("xl").textContent="Chơi lại";$("xl").onclick=()=>{luu.ghi(G.khoa,null);mo(m)};
   if(G.nhieu){const c={...THI,kq:[...THI.kq,v]};cuoi=c.kq.length>=c.ten.length;
     const h=c.kq.map((q,i)=>({t:c.ten[i],d:giay(q),s:sao(m,q)})).sort((a,b)=>a.d-b.d);
     $("bang").hidden=false;$("bang").innerHTML=h.map(q=>{const hang=1+h.filter(o=>o.d<q.d).length;return`<li>${hang}. <span>${esc(q.t)}</span>${SAO(q.s)}<b>${gio(q.d)}</b></li>`}).join("");
-    if(cuoi){const n=h.filter(q=>q.d===h[0].d);tieu=n.length>1?"Hòa nhau rồi!":h[0].t+" thắng!";g1=g2="";$("sao").innerHTML="";ghiThi(null);$("xl").textContent="Thi lại bức này";$("xl").onclick=()=>{ghiThi({id:m.id,ten:c.ten,kq:[]});mo(m,true)}}
-    else{ghiThi(c);tieu=c.ten[c.kq.length-1]+" xong rồi!";g2="";$("xl").textContent="Tới lượt "+c.ten[c.kq.length];$("xl").onclick=()=>mo(m,true)}}
-  $("xt").textContent=tieu;$("xg").innerHTML=g1+(g2?`<small>${g2}</small>`:"");
+    if(cuoi){const t=h.filter(q=>q.d===h[0].d);n=h[0].s;tieu=t.length>1?"Hòa nhau rồi!":h[0].t+" thắng!";phu="Cả nhóm ai cũng giỏi!";g1=g2="";ghiThi(null);$("xl").textContent="Thi lại bức này";$("xl").onclick=()=>{ghiThi({id:m.id,ten:c.ten,kq:[]});mo(m,true)}}
+    else{ghiThi(c);phu=c.ten[c.kq.length-1]+" xong rồi!";g2="";$("xl").textContent="Tới lượt "+c.ten[c.kq.length];$("xl").onclick=()=>mo(m,true)}}
+  $("sao").innerHTML=HANGSAO(n);$("xt").textContent=tieu;$("xg").innerHTML=(g1||"")+(phu||g2?`<small>${[esc(phu),g2].filter(Boolean).join("<br>")}</small>`:"");
   $("xp").hidden=$("xm").hidden=$("xt2").hidden=!cuoi;$("xm").href=m.trang;$("xl0").textContent=G.be?"Ba mẹ muốn cùng bé làm bức này bằng vải thật? Nhắn Zalo cho Vi: ":"Muốn làm bức này bằng vải thật? Nhắn Zalo cho Vi: ";demLai();
   coNao(true);
-  if(moi){hoanTat();if(!EM)for(let i=0;i<70;i++){const p=(Math.random()*G.W*G.H|0)*4;G.vun.push({x:Math.random(),y:-Math.random()*.6,v:.25+Math.random()*.3,r:Math.random()*6,w:7+Math.random()*9,c:`rgb(${G.P[p]},${G.P[p+1]},${G.P[p+2]})`})}}ban=true}
+  if(moi){hoanTat(n);if(!EM){mung(n,tieu,phu);
+    const mau=()=>{const p=(Math.random()*G.W*G.H|0)*4;return Math.random()<.25?"#E8B93C":`rgb(${G.P[p]},${G.P[p+1]},${G.P[p+2]})`};
+    for(let i=0;i<80;i++)G.vun.push({x:Math.random(),y:-Math.random()*.9,v:.25+Math.random()*.3,r:Math.random()*6,w:7+Math.random()*9,c:mau()});
+    for(let k=0;k<n;k++)for(let i=0;i<34;i++){const a=-Math.PI/2+(Math.random()-.5)*1.5+(k%2?-.45:.45)*(k<2?1:0),q=.55+Math.random()*.75;G.vun.push({no:TSAO(k)/1000,x:k===0?.05:k===1?.95:.5,y:k===2?.75:1,vx:Math.cos(a)*q,vy:Math.sin(a)*q*1.25,r:Math.random()*6,w:7+Math.random()*9,sao:Math.random()<.3,c:mau()})}}}ban=true}
+/* màn mừng phủ lên cả trò chơi: sao bật ra từng ngôi, chạm hoặc chờ là tắt */
+let henMung=0;
+function mung(n,tieu,phu){$("mSao").innerHTML=HANGSAO(n);$("mKhen").textContent=tieu;$("mPhu").textContent=phu;const e=$("mung");e.classList.remove("tan");e.hidden=false;clearTimeout(henMung);henMung=setTimeout(tatMung,TSAO(n-1)+3000)}
+function tatMung(){const e=$("mung");if(e.hidden)return;clearTimeout(henMung);e.classList.add("tan");henMung=setTimeout(()=>e.hidden=true,350)}
+$("mung").onclick=tatMung;
 /* Đồng hồ chạy từ lần chạm đầu tiên vào vải hoặc tranh, nghỉ khi trang bị che */
 let tTruoc=0;
 function dem(t){const d=Math.min(1000,t-tTruoc);tTruoc=t;if(!G.dongHo||!G.chay||G.het||G.xong.size>=G.n||document.hidden)return;G.ti+=d;const s=Math.floor(G.ti/1000);if(s!==G.giay){G.giay=s;demLai()}}
@@ -288,6 +310,7 @@ function nhanSo(){const s=V.s,l=[];for(let k=1;k<=G.n;k++)if(trong(k)){const[a,b
       if(d<can){const e=(can-d)/d/(p[3]&&q[3]?2:1);if(p[3]){p[1]+=x*e;p[2]+=y*e}if(q[3]){q[1]-=x*e;q[2]-=y*e}}}
     if(p[3]){const w=(G.F[p[0]]>9?9:7)/s;p[1]=Math.max(w,Math.min(G.W-w,p[1]));p[2]=Math.max(w,Math.min(G.H-w,p[2]))}}
   return l}
+function veVun(g,cw,ch,t){let chay=false;const u=(t-G.ketT)/1000;for(const v of G.vun){if(v.no!==undefined&&u<v.no){chay=true;continue}const w=u-v.no,Y=v.no===undefined?(v.y+v.v*u)*ch:(v.y+v.vy*w+.55*w*w)*ch;if(Y>ch+20)continue;chay=true;g.save();g.translate(v.no===undefined?v.x*cw+Math.sin(u*2+v.r)*14:v.x*cw+v.vx*Math.min(cw,ch)*(1-Math.exp(-w*1.8))/1.2,Y);g.rotate(v.r+u*1.6);g.scale(1,Math.cos(u*3+v.r));if(v.sao){g.fillStyle="#E8B93C";g.beginPath();for(let i=0;i<10;i++){const q=i%2?v.w*.42:v.w,a=i*Math.PI/5;g.lineTo(Math.sin(a)*q,-Math.cos(a)*q)}g.fill()}else{g.fillStyle=v.c;g.fillRect(-v.w/2,-v.w/2,v.w,v.w)}g.restore()}return chay}
 function ve(t){const{W,H}=G,s=V.s;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,cw,ch);
   // khung gỗ
   const f=13,x=V.x,y=V.y,w=W*s,h=H*s;g.save();g.shadowColor="#1f2f4d66";g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle="#8A6240";g.fillRect(x-f,y-f,w+2*f,h+2*f);g.restore();
@@ -305,7 +328,9 @@ function ve(t){const{W,H}=G,s=V.s;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,
       if(!o.xg){const pt=G.pts[o.k],r=(G.be?2.6:1.9)/s,b=Math.max(1,Math.round(9/s/8));g.fillStyle="#fff";g.strokeStyle="#1F2F4D";g.lineWidth=1/s;g.beginPath();for(let i=0;i<o.n;i+=b)if(!o.dich[i]){g.moveTo(pt[i*2]+r,pt[i*2+1]);g.arc(pt[i*2],pt[i*2+1],r,0,7)}g.stroke();g.fill()}}}
   if(G.mau){const u=G.mauT-t,a=EM?(u>0?1:0):Math.max(0,Math.min(1,1+u/600));if(a>0){g.globalAlpha=a;g.drawImage(G.anh,0,0);g.globalAlpha=1;chay=true}else G.mau=0}
   g.restore();
-  if(G.het&&G.vun.length){const u=(t-G.ketT)/1000;for(const v of G.vun){const Y=(v.y+v.v*u)*ch;if(Y>ch+20)continue;chay=true;g.save();g.translate(v.x*cw+Math.sin(u*2+v.r)*14,Y);g.rotate(v.r+u*1.6);g.scale(1,Math.cos(u*3+v.r));g.fillStyle=v.c;g.fillRect(-v.w/2,-v.w/2,v.w,v.w);g.restore()}}
+  if(G.het&&G.vun.length){const e=$("mung");if(e.hidden){if(veVun(g,cw,ch,t))chay=true}else{ // đang mừng: pháo giấy bay trên màn mừng
+      const c=$("mGiay"),w=e.clientWidth,h=e.clientHeight,x=c.getContext("2d");if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+      x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);veVun(x,w,h,t);chay=true}}
   if(que.h&&!G.het&&che!=="chum")veQue();
   return chay}
 function vong(t){requestAnimationFrame(vong);nghiTieng();if(!G){tTruoc=t;return}dem(t);
