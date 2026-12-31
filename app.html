@@ -4,60 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<title>App Cùng Vi</title>
+<meta name="description" content="App Cùng Vi trên điện thoại: xem 357 mẫu tranh vải Nhật, tự chọn vải, lưu mẫu thích và nhắn Vi đặt kit.">
+<meta name="theme-color" content="#F6F0E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131C2C" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cùng Vi">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/favicon-32.png" type="image/png">
-<title>Cùng Vi – Tự phối vải</title>
-<style>
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#222}
-  main{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:24px 20px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto}
-  h1{font-size:1.5rem;margin:0 0 6px;text-align:center}
-  p.sub{margin:0 0 24px;text-align:center;color:#666;font-size:.95rem;text-align-last:center}
-  .menu{display:grid;gap:12px}
-  .menu a,.menu button{display:block;width:100%;padding:16px 18px;border-radius:14px;border:1px solid #e6e1d9;background:#faf8f4;color:#222;text-decoration:none;font:inherit;text-align:left;cursor:pointer}
-  .menu a strong,.menu button strong{display:block;font-size:1.05rem;margin-bottom:4px}
-  .menu span{color:#666;font-size:.9rem}
-  .menu .zalo{background:#fff;border-color:#cfe3f7}
-  .foot{margin-top:28px;text-align:center;color:#999;font-size:.8rem}
-  .note{margin-top:16px;padding:12px;border-radius:10px;background:#fff7e6;color:#7a5a12;font-size:.85rem;display:none}
-  .note.show{display:block}
-</style>
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<main>
-  <h1>Cùng Vi</h1>
-  <p class="sub">Biến những món đồ bình thường thành phiên bản đặc biệt</p>
-  <nav class="menu" aria-label="Chức năng chính">
-    <a href="/thu-vien"><strong>Thư viện mẫu</strong><span>Xem 357 mẫu tranh vải theo chủ đề và cấp độ</span></a>
-    <a href="/phoi-vai.html"><strong>Tự phối vải</strong><span>Chọn mảng, chọn vải, xem trước bảng phối</span></a>
-    <button type="button" id="saved"><strong>Bảng phối đã lưu</strong><span>Mở lại bảng phối bạn đã lưu trên máy này</span></button>
-    <a class="zalo" href="https://zalo.me/0976976804" target="_blank" rel="noopener"><strong>Đặt kit qua Zalo</strong><span>Gửi bảng phối cho Vi để đặt kit</span></a>
-  </nav>
-  <div class="note" id="nosaved">Chưa có bảng phối nào được lưu trên máy này.</div>
-  <p class="foot">Bản thử nghiệm · Thanh toán và giá sẽ được cập nhật sau</p>
+<header id="dau">
+  <button type="button" id="lui" hidden aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="logo" class="sang" src="img/logo-ngang.svg" alt="Cùng Vi"><img class="toi" src="img/logo-ngang-toi.svg" alt="Cùng Vi">
+  <b id="ten" hidden></b>
+  <button type="button" id="caidat" hidden>Cài app</button>
+</header>
+<p id="matmang" hidden>Đang mất mạng. Bạn vẫn xem được những mẫu đã mở trước đó.</p>
+<main id="man">
+  <section data-man="trang-chu"></section>
+  <section data-man="mau-tranh" hidden></section>
+  <section data-man="tranh" hidden></section>
+  <section data-man="da-luu" hidden></section>
+  <section data-man="cung-vi" hidden></section>
 </main>
-<script>
-(function(){
-  // Bảng phối được công cụ phối vải lưu trong localStorage với khoá kv_phoi_<mã>.
-  var keys = [];
-  try {
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf('kv_phoi_') === 0) keys.push(k);
-    }
-  } catch (e) {}
-  var btn = document.getElementById('saved');
-  btn.addEventListener('click', function(){
-    if (!keys.length) { document.getElementById('nosaved').classList.add('show'); return; }
-    // Mở công cụ phối với mẫu đã lưu gần nhất (mã nằm sau tiền tố kv_phoi_).
-    var code = keys[0].slice('kv_phoi_'.length);
-    location.href = 'phoi-vai.html?mau=' + encodeURIComponent(code);
-  });
-})();
-</script>
+<div id="khung" hidden><p class="cho">Đang mở…</p></div>
+<nav id="thanh" aria-label="Các mục của app">
+  <a href="#trang-chu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg>Trang chủ</a>
+  <a href="#mau-tranh"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Mẫu tranh</a>
+  <a href="#chon-vai"><svg viewBox="0 0 24 24"><path d="M4 6c5-2.500 11 2.500 16 0v12c-5 2.500-11-2.500-16 0zM4 12c5-2.500 11 2.500 16 0M12 6.500v11"/></svg>Chọn vải</a>
+  <a href="#da-luu"><svg viewBox="0 0 24 24"><path d="M12 20C5 15 3 11.500 3.500 8.500 4.200 5 9.500 3.800 12 8c2.500-4.200 7.800-3 8.500.500.500 3-1.500 6.500-8.500 11.500z"/></svg>Đã lưu</a>
+  <a href="#cung-vi"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20.500c.500-4.500 3.500-6.500 8-6.500s7.500 2 8 6.500"/></svg>Cùng Vi</a>
+</nav>
+<dialog id="to"></dialog>
+<div id="bao" role="status"></div>
+<script src="phoi-vai-data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

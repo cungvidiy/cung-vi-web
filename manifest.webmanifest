@@ -1,32 +1,22 @@
 {
-  "name": "Cùng Vi – Tự phối vải",
+  "id": "/app.html",
+  "name": "Cùng Vi – Tranh vải Nhật",
   "short_name": "Cùng Vi",
-  "description": "Thư viện mẫu tranh vải Nhật và công cụ tự phối vải theo mảng.",
+  "description": "Xem mẫu tranh vải Nhật Kinusaiga, tự chọn vải, lưu mẫu thích và nhắn Vi đặt kit.",
   "lang": "vi",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#F6F0E2",
+  "theme_color": "#F6F0E2",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Mẫu tranh", "url": "./app.html#mau-tranh", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Tự chọn vải", "url": "./app.html#chon-vai", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }

@@ -1,0 +1,59 @@
+name: App iPhone
+# Dựng thử app iPhone trên máy ảo và chụp màn hình. Không gửi gì lên App Store.
+on:
+  push:
+    branches: [claude/project-thread-81oi76]
+    paths: ['app-ios/**', '.github/workflows/app-iphone.yml', 'app.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-iphone
+  cancel-in-progress: true
+jobs:
+  thu:
+    # Máy Intel: máy arm64 của GitHub thường hết chỗ (30/12/2026 chờ 15 phút rồi bị hủy).
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 24}
+      - name: Gom nội dung
+        working-directory: app-ios
+        run: |
+          npm ci
+          CV_THU=1 npm run www
+          npx cap sync ios
+      - name: Dựng app
+        working-directory: app-ios/ios/App
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$X/Contents/Developer"
+          xcodebuild -version
+          # Máy ảo trên chip Intel không nhận app đòi arm64; chỉ bỏ dòng này trong bản dựng thử.
+          [ "$(uname -m)" = arm64 ] || plutil -remove UIRequiredDeviceCapabilities App/Info.plist
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
+          du -sh /tmp/dd/Build/Products/Release-iphonesimulator/App.app
+      - name: Chụp màn hình
+        run: |
+          mkdir -p anh
+          xcrun simctl list devices available | grep iPhone | head -20
+          ID=$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro Max' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl install "$ID" /tmp/dd/Build/Products/Release-iphonesimulator/App.app
+          xcrun simctl launch --console-pty "$ID" vn.kinusaiga.cungvi > anh/nhat-ky.txt 2>&1 &
+          for i in $(seq -w 1 60); do sleep 3; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
+          # mở lại lần hai: đo tốc độ mở app và xem dữ liệu còn giữ không
+          xcrun simctl terminate "$ID" vn.kinusaiga.cungvi; sleep 3; xcrun simctl launch "$ID" vn.kinusaiga.cungvi
+          for i in 81 82 83; do sleep 8; xcrun simctl io "$ID" screenshot "anh/$i.png"; done
+          tail -40 anh/nhat-ky.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: anh-man-hinh, path: anh}
+      - name: In ảnh vào nhật ký để xem được từ nơi không tải được tệp
+        run: |
+          cd anh; for f in *.png; do sips -s format jpeg -s formatOptions 85 "$f" --out "${f%.png}.jpg" >/dev/null; done
+          cksum *.jpg | sort -n | awk '!t[$1]++{print $3}' | sort | while read -r f; do echo "ANH-DAU $f"; base64 -i "$f" | fold -w 4000; echo; echo "ANH-CUOI"; done

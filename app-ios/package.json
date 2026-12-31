@@ -1,0 +1,28 @@
+{
+  "name": "cung-vi-ios",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "www": "node dung-www.mjs",
+    "sync": "npm run www && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "@fontsource/noto-serif": "^6.0.1",
+    "@fontsource/noto-serif-display": "^6.0.1",
+    "esbuild": "^0.28.2"
+  }
+}
