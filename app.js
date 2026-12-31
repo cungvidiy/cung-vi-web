@@ -117,7 +117,7 @@ function cungVi(g){
  <div class="kho"><h2>Tìm hiểu</h2><ul class="ds">${dong('#xem-cach-lam','Cách làm tranh','Kinusaiga là gì, 7 bước làm và mẹo')}${dong('#xem-cap-do','Năm cấp độ kit','Chọn cấp hợp với thời gian của bạn')}${dong('#xem-hinh-that','Hình ảnh thật','Sự kiện, tranh khách làm, video của Vi')}</ul></div>
  <div class="kho"><h2>Kênh của Cùng Vi</h2><ul class="ds">${dong('https://www.youtube.com/@cungvidiy','YouTube','@cungvidiy',1)}${dong('https://www.tiktok.com/@cungvidiy','TikTok','@cungvidiy',1)}${dong('https://www.facebook.com/profile.php?id=61597487587784','Facebook','Cùng Vi',1)}${dong('https://www.instagram.com/cungvidiy/','Instagram','@cungvidiy',1)}</ul></div>
  <div class="kho"><h2>${IPHONE?'Quyền riêng tư':'Chính sách'}</h2><ul class="ds">${(IPHONE?['rieng-tu']:['thanh-toan','doi-tra','van-chuyen','bao-mat','rieng-tu']).map(k=>dong('#xem-'+k,TRANG[k][1])).join('')}</ul></div>
- <div class="kho" id="muccai"><h2>${IPHONE?'Chia sẻ':'App trên điện thoại'}</h2><ul class="ds">${IPHONE?'':'<li><button type="button" data-cai><span>Cài app lên màn hình chính<small>Mở nhanh như một app thường</small></span></button></li>'}<li><button type="button" id="chiase"><span>Gửi app cho bạn bè</span></button></li></ul></div>`;
+ <div class="kho" id="muccai"><h2>${IPHONE?'Chia sẻ':MAYTINH?'App Cùng Vi':'App trên điện thoại'}</h2><ul class="ds">${IPHONE?'':'<li><button type="button" data-cai><span>'+(MAYTINH?'Cài app lên máy tính':'Cài app lên màn hình chính')+'<small>Mở nhanh như một app thường</small></span></button></li>'}<li><button type="button" id="chiase"><span>Gửi app cho bạn bè</span></button></li></ul></div>`;
  $('#kitanh').onclick=()=>nhanVi('Vi ơi, mình muốn đặt kit riêng từ ảnh của mình. Mình gửi ảnh ở tin nhắn sau nhé!');
  $('#chiase').onclick=()=>{const u=IPHONE?'https://kinusaiga.vn':'https://kinusaiga.vn/app.html';if(IPHONE)IPHONE.guiChu('Tự tay làm tranh vải Nhật cùng Vi',u);else if(navigator.share)navigator.share({title:'App Cùng Vi',text:'Tự tay làm tranh vải Nhật cùng Vi',url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bao('Đã chép liên kết app'),()=>bao(u))}}
 
@@ -188,17 +188,23 @@ document.addEventListener('click',e=>{
 document.addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.preventDefault()});
 
 /* ---------- Cài lên màn hình chính, xem khi mất mạng ---------- */
-let loiMoi=null;const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TRONG=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(UA);
+let loiMoi=null;const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TRONG=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(UA),MAYTINH=!IOS&&/Macintosh|Windows|CrOS|X11/.test(UA);
 const daCai=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 function caiDuoc(){return !IPHONE&&!daCai()}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();loiMoi=e});
 addEventListener('appinstalled',()=>{loiMoi=null;$('#caidat').hidden=true;bao('Đã cài app Cùng Vi')});
+function caiMayTinh(){
+ const dt='<h3>Muốn có app trên điện thoại</h3><p>Mở <b>kinusaiga.vn</b> bằng điện thoại, rồi bấm nút Cài app ở đó.</p>';
+ if(/Firefox/.test(UA))return '<p>Firefox không cài được app này. Bạn mở <b>kinusaiga.vn/app.html</b> bằng Chrome, rồi bấm Cài app.</p>'+dt;
+ if(/Macintosh/.test(UA)&&!/Chrome/.test(UA))return '<ol><li>Trên thanh menu ở đầu màn hình, bấm <b>Tệp</b> (File).</li><li>Chọn <b>Thêm vào Dock</b> (Add to Dock).</li><li>Bấm <b>Thêm</b> (Add). Biểu tượng Cùng Vi sẽ nằm trên thanh Dock.</li></ol>'+dt;
+ return `<h3>Nếu máy đã cài app rồi</h3><p>Bấm biểu tượng ô vuông có mũi tên <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-4px"><path d="M11 4H4v16h16v-7M14 4h6v6M20 4l-9 9"/></svg> ở cuối thanh địa chỉ, cạnh ngôi sao. App sẽ mở ra trong cửa sổ riêng.</p><h3>Nếu máy chưa cài</h3><ol><li>Tải lại trang này, đợi vài giây rồi bấm <b>Cài app</b> lần nữa.</li><li>Trình duyệt hỏi lại thì bấm <b>Cài đặt</b> (Install).</li></ol>`+dt}
 function cai(){
  if(window.CV_ANH)return mo('Đây là bản xem thử','<p>Khi app lên trang kinusaiga.vn, nút này sẽ đưa biểu tượng Cùng Vi ra màn hình chính của điện thoại.</p>');
  if(daCai())return bao('Bạn đang dùng app rồi');
  if(loiMoi){const l=loiMoi;loiMoi=null;l.prompt();return}
+ if(MAYTINH)return mo('Cài app lên máy tính',caiMayTinh());
  const m=TRONG?`<p>Bạn đang mở trong một ứng dụng khác nên chưa cài được.</p><ol><li>Bấm dấu ba chấm ở góc màn hình.</li><li>Chọn mở bằng ${IOS?'Safari':'Chrome'}.</li><li>Bấm lại nút Cài app.</li></ol>`
- :IOS?'<ol><li>Bấm nút Chia sẻ của trình duyệt (hình vuông có mũi tên lên). Nếu không thấy, bấm dấu ba chấm trước.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>'
+ :IOS?'<ol><li>Bấm nút Chia sẻ của trình duyệt (hình vuông có mũi tên lên). Nếu không thấy nút đó, bấm hình ba gạch ngang <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px"><path d="M4 7h14M4 12h16M4 17h9"/></svg> bên trái ô địa chỉ, hoặc bấm dấu ba chấm, rồi chọn <b>Chia sẻ</b>.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>'
  :'<ol><li>Bấm dấu ba chấm ở góc trên trình duyệt Chrome.</li><li>Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li><li>Bấm <b>Cài đặt</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>';
  mo('Cài app lên điện thoại',m)}
 const mang=()=>{$('#matmang').hidden=!!IPHONE||navigator.onLine!==false};addEventListener('online',mang);addEventListener('offline',mang);mang();
