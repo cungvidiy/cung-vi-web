@@ -1,0 +1,3 @@
+# GitHub Pages: không đưa mã nguồn app iPhone lên trang web
+exclude:
+  - app-ios
