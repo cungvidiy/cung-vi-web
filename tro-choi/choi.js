@@ -22,9 +22,10 @@ function hoanTat(){[0,2,3,5,7,8].forEach((n,i)=>not(CAO[n],.17,2.2,.25+i*.13))}
 /* ---------- Mức sao theo thời gian: đổi số ở đây ----------
    TB = thời gian trung bình của một người bình thường, tính bằng giây, cho từng bức.
    Trong mức trung bình 3 sao, tới 1,5 lần mức đó 2 sao, lâu hơn 1 sao. Bấm nhầm không bị tính.
-   Vi chơi gs19 hết 5:32 (31/12/2026) và muốn tốc độ đó được 3 sao; mm05, dv11 ước lượng từ số mảng và
+   Vi chơi gs19 hết 5:32 (31/12/2026) và muốn tốc độ đó được 3 sao; mm05: Vi chơi hết 5:07;
+   dv11 ước lượng từ số mảng và
    tổng chiều dài đường phải miết (ma-nguon/uoc-luong-gio.py); be04 cộng thêm giờ cho bé. */
-const TB={be04:120,gs19:360,mm05:390,dv11:690};
+const TB={be04:120,gs19:360,mm05:330,dv11:690};
 const moc=(m,n)=>n===3?TB[m.id]:Math.round(TB[m.id]*1.5);
 const giay=v=>Math.floor(v.t/1000),sao=(m,v)=>giay(v)<=moc(m,3)?3:giay(v)<=moc(m,2)?2:1;
 const SAO=n=>`<span class="sao" role="img" aria-label="${n} sao">${"★".repeat(n)}<i>${"★".repeat(3-n)}</i></span>`;
@@ -245,6 +246,12 @@ function veQue(){const x=que.x,y=que.y;g.save();g.translate(x,y);g.rotate(.62);i
   g.fillStyle="#0003";g.fillRect(3,-92,9,90);
   let q=g.createLinearGradient(-5,0,6,0);q.addColorStop(0,"#F2F4F6");q.addColorStop(.5,"#B9C0C8");q.addColorStop(1,"#7F8893");g.fillStyle=q;g.beginPath();g.moveTo(-1.5,0);g.quadraticCurveTo(-6,-14,-3.5,-36);g.lineTo(3.5,-36);g.quadraticCurveTo(6,-14,1.5,0);g.closePath();g.fill();
   q=g.createLinearGradient(-7,0,8,0);q.addColorStop(0,"#D9A56C");q.addColorStop(.45,"#B67B45");q.addColorStop(1,"#7A4B26");g.fillStyle=q;g.beginPath();g.roundRect(-6.5,-104,13,72,6);g.fill();g.fillStyle="#27406B";g.fillRect(-6.5,-42,13,5);g.restore()}
+/* Chỗ đặt số của mọi mảng còn trống. Mảng hẹp thì số nằm trên nhãn tròn chứ không ẩn; nhãn chạm nhau thì đẩy ra, không vượt khung */
+function nhanSo(){const s=V.s,l=[];for(let k=1;k<=G.n;k++)if(trong(k)){const[a,b,r]=G.m.R[k-1];l.push([k,a,b,r*s*1.15<8.5])}
+  for(let v=0;v<4;v++)for(let i=0;i<l.length;i++){const p=l[i];for(let j=0;j<i;j++){const q=l[j];if(!p[3]&&!q[3])continue;const can=((G.F[p[0]]>9?8.5:6.5)+(G.F[q[0]]>9?8.5:6.5)+.5)/s,x=p[1]-q[1],y=p[2]-q[2],d=Math.hypot(x,y)||1;
+      if(d<can){const e=(can-d)/d/(p[3]&&q[3]?2:1);if(p[3]){p[1]+=x*e;p[2]+=y*e}if(q[3]){q[1]-=x*e;q[2]-=y*e}}}
+    if(p[3]){const w=(G.F[p[0]]>9?9:7)/s;p[1]=Math.max(w,Math.min(G.W-w,p[1]));p[2]=Math.max(w,Math.min(G.H-w,p[2]))}}
+  return l}
 function ve(t){const{W,H}=G,s=V.s;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,cw,ch);
   // khung gỗ
   const f=13,x=V.x,y=V.y,w=W*s,h=H*s;g.save();g.shadowColor="#1f2f4d66";g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle="#8A6240";g.fillRect(x-f,y-f,w+2*f,h+2*f);g.restore();
@@ -253,7 +260,9 @@ function ve(t){const{W,H}=G,s=V.s;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,
   let chay=false;
   if(G.het){const u=(t-G.ketT)/1500;if(u<1&&!EM){chay=true;const X=(u*2.2-.6)*W,q=g.createLinearGradient(X,0,X+W*.45,H*.25);q.addColorStop(0,"#fff0");q.addColorStop(.5,"#fff8");q.addColorStop(1,"#fff0");g.fillStyle=q;g.fillRect(0,0,W,H)}}
   else{
-    if(!G.be){g.textAlign="center";g.textBaseline="middle";for(let k=1;k<=G.n;k++){if(!trong(k))continue;const[a,b,r]=G.m.R[k-1],z=Math.min(17,r*s*1.15);if(z<8)continue;const co=G.F[k]===G.sel;g.font=`600 ${z/s}px "Be Vietnam Pro",sans-serif`;g.fillStyle=co?"#2754BE":"#6B6455";g.fillText(G.F[k],a,b+1/s)}}
+    if(!G.be){g.textAlign="center";g.textBaseline="middle";for(const[k,a,b,nho]of nhanSo()){const co=G.F[k]===G.sel;
+      if(nho){g.beginPath();g.ellipse(a,b,(G.F[k]>9?8.5:6.5)/s,6.5/s,0,0,7);g.fillStyle="#FFFDF7";g.fill();g.strokeStyle=co?"#2754BE":"#A39A86";g.lineWidth=.8/s;g.stroke()}
+      g.font=`600 ${Math.min(17,Math.max(9.5,G.m.R[k-1][2]*s*1.15))/s}px "Be Vietnam Pro",sans-serif`;g.fillStyle=co?"#2754BE":"#6B6455";g.fillText(G.F[k],a,b+.5/s)}}
     if(G.sel||G.goiY){if(!G.vien||G.vien.y!==G.goiY||(!tay.size&&Math.abs(Math.log(V.s/G.vien.s))>.2))G.vien=lopVien();g.drawImage(G.vien,0,0)}
     for(const o of G.dang.values()){let q=1;if(o.xg){const u=Math.min(1,(t-o.tx)/320);q=EM?1:1+Math.sin(u*Math.PI)*.035}
       g.save();const X=o.x0+o.w/2,Y=o.y0+o.h/2;g.translate(X,Y);g.scale(q,q);if(!o.xg||q>1.001){g.shadowColor="#1f2f4d77";g.shadowBlur=7*dpr;g.shadowOffsetY=3*dpr}g.drawImage(o.cs,-o.w/2,-o.h/2);g.restore();
