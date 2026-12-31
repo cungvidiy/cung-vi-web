@@ -50,6 +50,7 @@ section,.hero,footer.band{padding:clamp(68px,9.5vw,148px) max(6vw,22px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:clamp(24px,3.4vw,52px);align-items:center}
 .say{display:grid;gap:28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .cta .btn{padding-inline:20px}
 .kj{writing-mode:vertical-rl;font:500 clamp(30px,3.2vw,44px)/1 "Shippori Mincho",serif;letter-spacing:.35em;color:var(--deep);align-self:start}
 .ep{margin:0}
 .board{--x:56%;position:relative;overflow:hidden;aspect-ratio:1;box-shadow:0 34px 50px -34px rgba(20,32,60,.6)}
@@ -61,7 +62,7 @@ section,.hero,footer.band{padding:clamp(68px,9.5vw,148px) max(6vw,22px)}
 .board:focus-within{outline:2px solid var(--deep);outline-offset:4px}
 .ep figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:16px;font-size:15px}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr) auto}.ep{grid-column:1/-1}.say{gap:20px}.kj{font-size:27px}}
-@media(max-width:480px){h1{font-size:31px}.cta .btn{padding-inline:18px}.hero .in{gap:28px 10px}}
+@media(max-width:480px){h1{font-size:31px}.hero .cta .btn,.cta .btn{padding-inline:18px}.hero .in{gap:28px 10px}}
 
 /* bộ Tết: nền chàm, vân sóng */
 .tet{background:#27406B var(--song);color:#F6F0E2}
