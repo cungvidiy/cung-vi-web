@@ -44,7 +44,7 @@
   <a class="logo" href="#top" aria-label="Cùng Vi"><img class="lg-l" src="img/logo-ngang.svg" alt="Cùng Vi"><img class="lg-d" src="img/logo-ngang-toi.svg" alt="Cùng Vi"></a>
   <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="links" id="menu">
-   <a href="/thu-vien">Thư viện mẫu</a><a href="cap-do-kit.html">Cấp độ kit</a><a href="kinusaiga-la-gi.html">Kinusaiga là gì</a><a href="/hinh-anh-that.html">Hình ảnh thật</a><a href="#kit-ca-nhan">Kit từ ảnh</a><a href="#cau-chuyen">Về Vi</a>
+   <a href="/thu-vien">Thư viện mẫu</a><a href="/tro-choi/">Trò chơi</a><a href="cap-do-kit.html">Cấp độ kit</a><a href="kinusaiga-la-gi.html">Kinusaiga là gì</a><a href="/hinh-anh-that.html">Hình ảnh thật</a><a href="#kit-ca-nhan">Kit từ ảnh</a><a href="#cau-chuyen">Về Vi</a>
   </div>
   <a class="btn pri zalo" href="https://zalo.me/0976976804" target="_blank" rel="noopener"><svg class="zi" aria-hidden="true"><use href="#zl"/></svg>Nhắn Zalo</a>
  </div>
@@ -69,6 +69,19 @@
   </figure>
  </div>
 </header>
+
+<section class="thu" id="tro-choi">
+ <div class="in">
+  <div class="say">
+   <h2>Chơi thử: ấn vải vào khe</h2>
+   <div class="tcd" id="tcd" role="group" aria-label="Chọn tranh chơi thử"><button type="button" data-t="gs19" aria-pressed="true">Chim cánh cụt</button><button type="button" data-t="mm05" aria-pressed="false">Cô bé và cỏ may mắn</button></div>
+   <p class="lead" id="tcLoi" role="status">Bức tranh còn thiếu năm miếng vải. Bạn kéo từng miếng vào đúng chỗ nhé.</p>
+   <div class="cta" id="tcNut"><a class="btn pri" href="/tro-choi/">Chơi trò chơi đầy đủ</a></div>
+   <p class="nho">Miễn phí, không cần cài đặt. Có bức 10 mảng cho bé và bức hơn 100 mảng cho người lớn.</p>
+  </div>
+  <div class="tc" id="tc"><div class="tcb"></div><div class="tck"></div></div>
+ </div>
+</section>
 
 <section class="tet" id="bo-tet">
  <div class="in">
@@ -224,6 +237,26 @@ const mo=v=>{l.classList.toggle('open',v);m.setAttribute('aria-expanded',v)};
 m.addEventListener('click',()=>mo(!l.classList.contains('open')));
 l.addEventListener('click',()=>mo(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')mo(false)});
+}
+{ /* khung chơi thử: kéo miếng vải vào tranh, chạm hay bấm phím cũng được. Dữ liệu: khung-choi-thu.py */
+const TC={"gs19":{"h":1214,"m":[["vien-mu","Viền mũ",13.44,20.35,68.44,616,316],["qua-bong","Quả bông",14.78,0.58,27.44,247,253],["khan","Khăn hoa",59.0,62.44,22.22,200,183],["mo","Cái mỏ",43.22,42.83,13.33,120,109],["chan","Bàn chân",21.78,84.6,23.56,212,148]]},"mm05":{"h":1350,"m":[["la-lon","Lá lớn",16.11,2.59,23.0,207,307],["vay","Váy",36.0,58.44,32.33,291,300],["la-non","Lá non",6.78,52.22,22.22,200,187],["la-duoi","Lá dưới",19.22,25.85,25.56,230,285],["giay","Chiếc giày",33.33,89.7,19.67,177,104]]}};
+const o=document.getElementById('tc'),b=o.querySelector('.tcb'),kh=o.querySelector('.tck'),loi=document.getElementById('tcLoi'),nut=document.getElementById('tcNut'),dau=[loi.textContent,nut.innerHTML];let n=0,id;
+const thoi=im=>{im.className='';im.removeAttribute('style')};
+const dat=(t,im)=>{if(t.disabled)return;t.disabled=true;thoi(im);im.className='nam';im.style.left=t.dataset.x+'%';im.style.top=t.dataset.y+'%';im.style.width=t.dataset.w+'%';b.append(im);n++;const c=TC[id].m.length-n;
+ loi.textContent=c?'Đúng rồi! Còn '+c+' miếng nữa.':'Xong rồi, đẹp quá! Bạn cũng có thể tự tay làm bức này bằng vải thật.';
+ if(!c)nut.innerHTML='<a class="btn pri" href="/mau/'+id+'.html">Xem mẫu tranh này</a><a class="btn sec" href="/tro-choi/">Chơi tiếp</a><a class="btn sec" href="/thu-vien">Chọn tranh khác</a>'};
+const gan=t=>{const im=t.firstElementChild;let d=null,di=0;
+ t.addEventListener('pointerdown',e=>{if(t.disabled||e.button)return;const r=im.getBoundingClientRect(),w=b.clientWidth*t.dataset.w/100;d={x:e.clientX,y:e.clientY,fx:(e.clientX-r.left)/r.width,fy:(e.clientY-r.top)/r.height,w,h:w*r.height/r.width};di=0;t.setPointerCapture(e.pointerId)});
+ t.addEventListener('pointermove',e=>{if(!d)return;if(!di&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;di=1;im.className='bay';im.style.width=d.w+'px';im.style.left=e.clientX-d.fx*d.w+'px';im.style.top=e.clientY-d.fy*d.h+'px'});
+ t.addEventListener('pointerup',()=>{if(!d)return;setTimeout(()=>{di=0});const r=im.getBoundingClientRect(),q=b.firstElementChild.getBoundingClientRect(),dx=r.left-q.left-q.width*t.dataset.x/100,dy=r.top-q.top-q.height*t.dataset.y/100;d=null;
+  if(!di)return;if(Math.hypot(dx,dy)<q.width*.17)dat(t,im);else{thoi(im);loi.textContent='Gần đúng rồi, bạn thử đặt lại xem.'}});
+ t.addEventListener('pointercancel',()=>{d=null;if(!t.disabled)thoi(im)});
+ t.addEventListener('click',()=>{if(!di)dat(t,im)})};
+const mo=i=>{id=i;n=0;loi.textContent=dau[0];nut.innerHTML=dau[1];const u='img/tro-choi/'+i+'-';
+ b.innerHTML='<img src="'+u+'nen.webp" width="900" height="'+TC[i].h+'" loading="lazy" decoding="async" alt="Tranh vải còn năm chỗ trống">';
+ kh.innerHTML=TC[i].m.map(([f,ten,x,y,w,a,h])=>'<button type="button" data-x="'+x+'" data-y="'+y+'" data-w="'+w+'" aria-label="'+ten+'"><img src="'+u+f+'.webp" width="'+a+'" height="'+h+'" loading="lazy" alt="" draggable="false"></button>').join('');
+ kh.querySelectorAll('button').forEach(gan);document.querySelectorAll('#tcd button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.t===i))};
+document.querySelectorAll('#tcd button').forEach(q=>q.onclick=()=>mo(q.dataset.t));mo('gs19');
 }
 </script>
 <script src="/guard.js" defer></script>
