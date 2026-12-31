@@ -22,7 +22,7 @@
 .lvo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:2px;background:var(--card)}
 .lvo p{margin:0;max-width:none}
 .lvb{position:absolute;left:8px;top:8px;z-index:2;font:800 12px "Be Vietnam Pro",sans-serif;font-style:normal;padding:3px 10px;border-radius:2px;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.lvb.l1{background:#9aa5ad}.lvb.l2{background:#3d7fd1}.lvb.l3{background:#e0507f}.lvb.l4{background:#2f9467}.lvb.l5{background:#17846a}
+.lvb.l0{background:#b8651b}.lvb.l1{background:#9aa5ad}.lvb.l2{background:#3d7fd1}.lvb.l3{background:#e0507f}.lvb.l4{background:#2f9467}.lvb.l5{background:#17846a}
 /* lưới thẻ: 4 cột máy tính, 3 cột máy tính bảng, 2 cột điện thoại */
 .tvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){.tvg{grid-template-columns:repeat(3,minmax(0,1fr))}}
