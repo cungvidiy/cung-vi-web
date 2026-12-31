@@ -252,7 +252,7 @@ const gan=t=>{const im=t.firstElementChild;let d=null,di=0;
   if(!di)return;if(Math.hypot(dx,dy)<q.width*.17)dat(t,im);else{thoi(im);loi.textContent='Gần đúng rồi, bạn thử đặt lại xem.'}});
  t.addEventListener('pointercancel',()=>{d=null;if(!t.disabled)thoi(im)});
  t.addEventListener('click',()=>{if(!di)dat(t,im)})};
-const mo=i=>{id=i;n=0;loi.textContent=dau[0];nut.innerHTML=dau[1];const u='img/tro-choi/'+i+'-';
+const mo=i=>{id=i;n=0;loi.textContent=dau[0];nut.innerHTML=dau[1];const a=nut.querySelector('a');if(a.getAttribute('href')==='/tro-choi/')a.href='/tro-choi/?tranh='+i;const u='img/tro-choi/'+i+'-';
  b.innerHTML='<img src="'+u+'nen.webp" width="900" height="'+TC[i].h+'" loading="lazy" decoding="async" alt="Tranh vải còn năm chỗ trống">';
  kh.innerHTML=TC[i].m.map(([f,ten,x,y,w,a,h])=>'<button type="button" data-x="'+x+'" data-y="'+y+'" data-w="'+w+'" aria-label="'+ten+'"><img src="'+u+f+'.webp" width="'+a+'" height="'+h+'" loading="lazy" alt="" draggable="false"></button>').join('');
  kh.querySelectorAll('button').forEach(gan);document.querySelectorAll('#tcd button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.t===i))};

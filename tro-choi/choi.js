@@ -1,6 +1,6 @@
 "use strict";
 /* Trò chơi Ấn vải vào khe. Dữ liệu tranh ở tranh.js (tạo bằng ma-nguon/chuan-bi.py). */
-const $=i=>document.getElementById(i),MUC={de:["Dễ","cho bé"],vua:["Vừa","cho cả nhà"],kho:["Khó","cho người lớn thư giãn"]};
+const $=i=>document.getElementById(i),MUC={de:["Dễ","cho bé"],vua:["Vừa","cho cả nhà"],kho:["Khó","cho người lớn"]};
 const EM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const luu={doc(k,d){try{return JSON.parse(localStorage.getItem("anvai_"+k))??d}catch(e){return d}},ghi(k,v){try{localStorage.setItem("anvai_"+k,JSON.stringify(v))}catch(e){}}};
 const DS=window.TRANH||[],cv=$("cv"),g=cv.getContext("2d");
@@ -108,6 +108,7 @@ function dung(ks){ // đưa các mảng đã xong lên lớp tranh
 function mieng(k){ // ô vải phẳng cắt ở giữa mảng k
   if(G.tile[k])return G.tile[k];let[x,y,r]=G.m.R[k-1];if(G.F[k]===G.m.mat){ // vải đen của mắt: lấy chỗ đen đều nhất, tránh đốm sáng
     if(!G.den){let t=1e9;const P=G.P,W=G.W,l=q=>P[q*4]+P[q*4+1]+P[q*4+2];for(let j=12;j<G.H-12;j+=3)for(let i=12;i<W-12;i+=3){const q=j*W+i;if(G.F[G.L[q]]!==G.m.mat)continue;const v=Math.max(l(q),l(q-6*W-6),l(q-6*W+6),l(q+6*W-6),l(q+6*W+6),l(q-6),l(q+6));if(v<t){t=v;G.den=[i,j]}}}[x,y]=G.den;r=12}
+  const m=G.m.o[G.F[k]];if(m)[x,y,r]=m; // chỗ lấy vải chọn tay
   const h=Math.max(5,Math.min(70,Math.floor(r*.52))),x0=Math.max(0,Math.min(G.W-2*h,x-h)),y0=Math.max(0,Math.min(G.H-2*h,y-h));return G.tile[k]={x0,y0,z:2*h}}
 function mauVai(t,x,y){const z=t.z;let a=((x%(2*z))+2*z)%(2*z),b=((y%(2*z))+2*z)%(2*z);if(a>=z)a=2*z-1-a;if(b>=z)b=2*z-1-b;return((t.y0+b)*G.W+t.x0+a)*4}
 function dat(k){ // trải vải phẳng lên mảng k, mép còn dư ra ngoài
