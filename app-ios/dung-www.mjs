@@ -24,6 +24,7 @@ for (const f of ['app.css', 'app.js', 'site.css', 'thuvien.css', 'guard.js', 'sh
 // nhãn còn tạm trên web thì không đưa vào app (Apple không nhận nội dung giữ chỗ)
 const cat = (s, a, b = '') => { if (!s.includes(a)) throw Error('không thấy: ' + a); return s.replace(a, b); };
 ghi('phoi-vai.html', cat(trang('phoi-vai.html'), 'Tải ảnh về”', 'Lưu hoặc gửi ảnh”'));
+ghi('tro-choi/index.html', trang('tro-choi/index.html')); chep('tro-choi/choi.js'); chep('tro-choi/tranh.js');
 ghi('hinh-anh-that.html', trang('hinh-anh-that.html'));
 ghi('cap-do-kit.html', trang('cap-do-kit.html'));
 let k = trang('kinusaiga-la-gi.html'); const v = k.match(/<section class="band" id="video">[\s\S]*?<\/section>/)[0];
@@ -50,13 +51,13 @@ buildSync({entryPoints: ['native.js'], bundle: true, format: 'iife', target: 'sa
 // CV_THU=1: bản để chụp màn hình trên máy ảo, tự đi qua các màn hình chính
 if (process.env.CV_THU) fs.appendFileSync(path.join(O, 'native.js'), `
 ;const T0=Math.round(performance.now());(()=>{const LAN=+(localStorage.lan_thu||0)+1;localStorage.lan_thu=LAN;if(LAN>1){setTimeout(()=>{const d=document.createElement('pre');d.textContent='lần '+LAN+' | native '+T0+' | giữ mẫu thích '+localStorage.cv_thich;d.style.cssText='position:fixed;inset:120px 10px auto;background:#fff;color:#000;font:16px/1.5 monospace;padding:12px;z-index:99999;white-space:pre-wrap';document.body.append(d)},2500);return}
-const H=['trang-chu','mau-hl','tranh-hl01','phoi-hv02','da-luu','xem-cach-lam','xem-hinh-that','cung-vi'];localStorage.setItem('cv_thich','["tet35","hl01","dv01","nb14"]');
+const H=['trang-chu','tro-choi','tro-choi-gs19','mau-hl','tranh-hl01','phoi-hv02','da-luu','xem-cach-lam','xem-hinh-that','cung-vi'];localStorage.setItem('cv_thich','["tet35","hl01","dv01","nb14"]');
 localStorage.setItem('kv_phoi_hv02_11','{"1":"C097","2":"C018","3":"C013","4":"C097","5":"C116","6":"C088","7":"N234","8":"C003","9":"C088","10":"C013"}');
 const T=['native '+Math.round(performance.now())],B=18000;let i=0;
 const doi=(ten,f)=>{const t=performance.now(),k=setInterval(()=>{let r;try{r=f()}catch(e){}if(r||performance.now()-t>15000){clearInterval(k);T.push(ten+' '+Math.round(performance.now()-t)+(r?'':' QUÁ GIỜ'))}},30)};
 const khung=()=>{const f=document.querySelector('#khung iframe');return f&&f.contentDocument.readyState=='complete'&&f.contentDocument.body.innerText.length>80};
 doi('app.js',()=>document.querySelector('#man img, main img'));addEventListener('error',e=>T.push('LỖI '+e.message));addEventListener('unhandledrejection',e=>T.push('LỖI '+e.reason));
-const di=()=>{location.hash=H[i];if(/^(phoi|xem)/.test(H[i]))doi(H[i],khung);
+const di=()=>{location.hash=H[i];if(/^(phoi|xem|tro)/.test(H[i]))doi(H[i],khung);
 if(H[i]=='phoi-hv02')setTimeout(()=>document.querySelector('#khung iframe').contentDocument.getElementById('pv-cu').click(),7000);
 if(++i<H.length)setTimeout(di,B);else setTimeout(()=>{const d=document.createElement('pre');performance.getEntriesByType('paint').forEach(p=>T.push(p.name+' '+Math.round(p.startTime)));d.textContent=T.join(' | ')+' | '+innerWidth+'x'+innerHeight;d.style.cssText='position:fixed;inset:120px 10px auto;background:#fff;color:#000;font:16px/1.5 monospace;padding:12px;z-index:99999;white-space:pre-wrap';document.body.append(d);
 setTimeout(()=>{d.remove();location.hash='tranh-hv02';setTimeout(()=>document.getElementById('guianh').click(),5000)},B)},B)};setTimeout(di,1500)})();`);

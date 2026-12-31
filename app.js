@@ -7,6 +7,7 @@ const LV=['','Học việc','Thợ phụ','Thợ chính','Nghệ nhân','Tông s
 const LVT=['','Tối đa 10 mảng, khoảng 30 đến 60 phút','11 đến 30 mảng, khoảng 1,5 đến 3 giờ','31 đến 60 mảng, khoảng 4 đến 8 giờ','61 đến 100 mảng, 1 đến 2 ngày, tự khắc khe','Trên 100 mảng, 1 đến 3 tuần, sắp có'];
 const ZALO='https://zalo.me/0976976804';
 const PDF=['hv01','be04','be05','be21','be24']; /* mẫu tải miễn phí, khớp thư mục tai-mien-phi/ */
+const CHOI=['be04','gs19','mm05','dv11']; /* tranh có trong trò chơi, khớp tro-choi/tranh.js */
 const bo=u=>u.replace(/^\//,'');
 const MAU=window.KV_MAU.map(m=>({id:m[0],ten:m[1],nhom:m[2],lv:m[3],anh:bo(m[5]),trang:bo(m[6]),n:m[7]}));
 const THEO=Object.fromEntries(MAU.map(m=>[m.id,m]));
@@ -42,6 +43,7 @@ const MUA=nd>=1226||nd<=215?['tet','Tranh Tết tự tay làm','Dê con, hoa mai
 function trangChu(g){
  const b=bia(MUA[0]),ngay=Math.floor((homNay-homNay.getTimezoneOffset()*6e4)/864e5),goi=[0,1,2,3].map(i=>MAU[(ngay*7+i*89)%MAU.length]);
  ve(g,`<a class="mua" href="#mau-${MUA[0]}">${anh(b.anh,'Tranh vải '+b.ten)}<div><h1>${MUA[1]}</h1><p>${MUA[2]}</p><span>Xem ${MAU.filter(m=>m.nhom===MUA[0]).length} mẫu</span></div></a>
+ <a class="choi" href="#tro-choi">${anh(THEO.gs19.anh,'')}<div><h2>Chơi ấn vải vào khe</h2><p>Kéo từng miếng vải vào tranh, miết cho phồng lên.</p><span>Chơi ngay</span></div></a>
  <div class="kho"><h2>Chọn theo điều bạn thích</h2><div class="cd">${NHOM.map(n=>oNhom(n[0])).join('')}</div></div>
  <div class="kho"><h2>Gợi ý hôm nay</h2><div class="luoi">${goi.map(the).join('')}</div></div>
  <div class="kho"><h2>Mới làm lần đầu?</h2><p>In một mẫu miễn phí ra giấy, làm thử với vải vụn ở nhà.</p><div class="luoi">${PDF.slice(0,4).map(i=>the(THEO[i])).join('')}</div></div>
@@ -87,7 +89,7 @@ async function tranh(g,m){
  <div class="pa" style="grid-template-columns:repeat(${tam.length},minmax(0,1fr))">${tam.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x[0]}</button>`).join('')}</div><p class="ghi" aria-live="polite">${ho(ghi[0]||'')}</p>
  <div class="dautranh"><h1>${ho(m.ten)}</h1>${nutTim(m)}</div>
  <div class="so"><div><b>${LV[m.lv]}</b><small>Cấp độ</small></div><div><b>${ho(so['Khổ tranh']||'')}</b><small>Khổ tranh</small></div><div><b>${m.n||''}</b><small>Mảng vải</small></div></div>
- <div class="lam"><a class="nut chinh" href="#phoi-${m.id}">Tự chọn vải cho tranh này</a>${pdf?`<a class="nut" href="${ho(pdf)}" target="_blank" rel="noopener" data-pdf>${IPHONE?'Lưu hoặc in mẫu miễn phí (PDF)':'Tải mẫu miễn phí (PDF)'}</a>`:''}<button type="button" class="nut" id="nhan">${pdf?'Nhắn Vi về mẫu này':'Nhắn Vi để lấy mẫu này'}</button>${IPHONE?'<button type="button" class="nut" id="guianh">Gửi ảnh tranh cho bạn bè</button>':''}</div>
+ <div class="lam"><a class="nut chinh" href="#phoi-${m.id}">Tự chọn vải cho tranh này</a>${CHOI.includes(m.id)?`<a class="nut" href="#tro-choi-${m.id}">Chơi ấn vải với bức này</a>`:''}${pdf?`<a class="nut" href="${ho(pdf)}" target="_blank" rel="noopener" data-pdf>${IPHONE?'Lưu hoặc in mẫu miễn phí (PDF)':'Tải mẫu miễn phí (PDF)'}</a>`:''}<button type="button" class="nut" id="nhan">${pdf?'Nhắn Vi về mẫu này':'Nhắn Vi để lấy mẫu này'}</button>${IPHONE?'<button type="button" class="nut" id="guianh">Gửi ảnh tranh cho bạn bè</button>':''}</div>
  <div class="chu"><h2>Ý nghĩa bức tranh</h2>${doan}</div>${meo?`<div class="chu"><h3>Gợi ý chọn vải</h3><ul>${meo}</ul></div>`:''}
  <div class="kho"><h2>Cùng chủ đề ${ho(TEN[m.nhom])}</h2><div class="luoi">${cung.map(the).join('')}</div></div>`);
  const tr=$('.truot',g),nut=$$('.pa button',g);let so_=0;
@@ -120,10 +122,12 @@ function cungVi(g){
  $('#chiase').onclick=()=>{const u=IPHONE?'https://kinusaiga.vn':'https://kinusaiga.vn/app.html';if(IPHONE)IPHONE.guiChu('Tự tay làm tranh vải Nhật cùng Vi',u);else if(navigator.share)navigator.share({title:'App Cùng Vi',text:'Tự tay làm tranh vải Nhật cùng Vi',url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bao('Đã chép liên kết app'),()=>bao(u))}}
 
 /* ---------- Trang có sẵn của web, mở trong app ---------- */
-const AN='nav:not(.toc),footer,.fab,.vcount,.crumb,.pv-head{display:none!important}body{padding-bottom:24px}.band{padding-block:28px!important}.pv-dinh{background:var(--bg)!important}';
+const AN='nav:not(.toc),#chon>a.nut[href="/"],#chon>h1,footer,.fab,.vcount,.crumb,.pv-head{display:none!important}body{padding-bottom:24px}body:has(#choi){padding-bottom:0}.band{padding-block:28px!important}.pv-dinh{background:var(--bg)!important}';
 let khungDang='';
+/* trò chơi có nhạc và ván đang dở, nên rời màn hình là đóng hẳn (trò chơi tự lưu ván) */
+function dongChoi(){if(/^tro-choi/.test(khungDang)){$('#khung iframe')?.remove();khungDang=''}}
 function khung(u){
- const k=$('#khung');k.hidden=false;document.body.style.overflow='hidden';if(khungDang===u)return;khungDang=u;
+ const k=$('#khung');k.hidden=false;document.body.style.overflow='hidden';if(khungDang===u)return;dongChoi();khungDang=u;
  $('iframe',k)?.remove();const f=document.createElement('iframe');f.title='Nội dung';f.allow='web-share; clipboard-write';
  f.onload=()=>{let d=null;try{d=f.contentDocument}catch(e){}
   if(d&&d.head&&!window.CV_ANH){const s=d.createElement('style');s.textContent=AN;d.head.append(s);
@@ -134,6 +138,7 @@ function khung(u){
 function sang(p){let x;p=bo(p);
  if(x=/^mau\/([a-z0-9]+)/.exec(p))location.hash='tranh-'+x[1];
  else if(x=/^phoi-vai(?:\.html)?(?:\?mau=([a-z0-9]+))?/.exec(p))location.hash=x[1]?'phoi-'+x[1]:'chon-vai';
+ else if(x=/^tro-choi\/?(?:index\.html)?(?:\?tranh=([a-z0-9]+))?/.exec(p))location.hash=x[1]?'tro-choi-'+x[1]:'tro-choi';
  else if(/^thu-vien/.test(p))location.hash='mau-tranh';
  else if(x=Object.entries(TRANG).find(([,v])=>v[0].replace('.html','')===p.replace(/\.html.*|\?.*/,'')))location.hash='xem-'+x[0];
  else if(!p||p==='index.html')location.hash='trang-chu';
@@ -152,6 +157,7 @@ function di(){
  const h=location.hash.slice(1)||'trang-chu';let x,man='trang-chu',tab=null,ten='',kh='';
  if((x=/^tranh-([a-z0-9]+)$/.exec(h))&&THEO[x[1]]){man='tranh';tab='mau-tranh';ten=THEO[x[1]].ten}
  else if((x=/^phoi-([a-z0-9]+)$/.exec(h))&&THEO[x[1]]){kh='phoi-vai.html?mau='+x[1];tab='chon-vai';ten='Chọn vải: '+THEO[x[1]].ten}
+ else if((x=/^tro-choi(?:-([a-z0-9]+))?$/.exec(h))&&(!x[1]||CHOI.includes(x[1]))){kh='tro-choi/index.html'+(x[1]?'?tranh='+x[1]:'');tab='trang-chu';ten='Ấn vải vào khe'}
  else if(h==='chon-vai'){kh='phoi-vai.html';tab='chon-vai'}
  else if((x=/^xem-([a-z-]+)$/.exec(h))&&TRANG[x[1]]){kh=TRANG[x[1]][0];tab='cung-vi';ten=TRANG[x[1]][1]}
  else if((x=/^mau-([a-z]+)$/.exec(h))&&(TEN[x[1]]||x[1]==='tranh')){man='mau-tranh'}
@@ -160,7 +166,9 @@ function di(){
  $$('#thanh a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#dau').classList.toggle('con',!!ten);$('#ten').hidden=$('#lui').hidden=!ten;$('#ten').textContent=ten;$('#caidat').hidden=!!ten||!caiDuoc();
  document.title=ten?ten+' | Cùng Vi':'App Cùng Vi';
+ document.body.classList.toggle('dangchoi',/^tro-choi/.test(kh));
  if(kh)khung(kh);else{
+  dongChoi();
   $('#khung').hidden=true;document.body.style.overflow='';
   $$('#man>section').forEach(s=>s.hidden=s.dataset.man!==man);const g=$(`[data-man="${man}"]`);
   if(man==='tranh'){if(dangXem!==x[1])tranh(g,THEO[x[1]])}

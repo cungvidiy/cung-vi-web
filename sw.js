@@ -1,7 +1,7 @@
 /* Giữ app Cùng Vi mở được khi mất mạng.
    Có mạng thì luôn lấy bản mới nhất; mất mạng mới dùng bản đã lưu, nên sửa trang web không cần đổi gì ở đây. */
 const KHUNG='cv-khung-1',ANH='cv-anh-1',TOIDA=400;
-const SAN=['app.html','app.css','app.js','manifest.webmanifest','phoi-vai.html','phoi-vai-data.js','vai-data.js','shell.js','guard.js','site.css','thuvien.css','kinusaiga-la-gi.html','cap-do-kit.html','img/logo-ngang.svg','img/logo-ngang-toi.svg','img/anh-that/vi-chon-vai.webp','icons/icon-192.png'];
+const SAN=['app.html','app.css','app.js','manifest.webmanifest','phoi-vai.html','phoi-vai-data.js','vai-data.js','shell.js','guard.js','site.css','thuvien.css','kinusaiga-la-gi.html','cap-do-kit.html','tro-choi/index.html','tro-choi/choi.js','tro-choi/tranh.js','img/logo-ngang.svg','img/logo-ngang-toi.svg','img/anh-that/vi-chon-vai.webp','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(KHUNG).then(c=>Promise.all(SAN.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cv-')&&x!==KHUNG&&x!==ANH).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const cat=async(ten,rq,rs)=>{if(rs.status!==200)return;const c=await caches.open(ten);await c.put(rq,rs);if(ten===ANH){const k=await c.keys();for(const x of k.slice(0,Math.max(0,k.length-TOIDA)))await c.delete(x)}};

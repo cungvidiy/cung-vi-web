@@ -40,7 +40,7 @@ function trang(d, u) {
 window.CV_IOS = {rung, gui, trang, guiChu: (text, url) => Share.share({text, url}).catch(() => {})};
 
 // iOS có thể dọn localStorage khi máy đầy, nên giữ thêm một bản trong Preferences
-const GIU = /^(cv_thich$|kv_phoi_)/;
+const GIU = /^(cv_thich$|kv_phoi_|anvai_)/;
 async function cat() {
   const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (GIU.test(k)) o[k] = localStorage.getItem(k); }
   await Preferences.set({key: 'sao', value: JSON.stringify(o)});
