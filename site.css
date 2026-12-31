@@ -309,3 +309,4 @@ nav.tiles{padding:0}.tile .tp,.tile.on{border-radius:2px}.lvn{white-space:normal
 
 /* khách tự chọn vải */
 a.vtu{flex:1;max-width:110px;padding:4px;border:1px solid var(--deep);border-radius:2px;background:#fff;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;text-decoration:none;font:700 12px "Be Vietnam Pro",sans-serif;color:var(--deep)}.vtu i{width:100%;aspect-ratio:1;border-radius:2px;background:conic-gradient(#E4C08A 25%,#27406B 0 50%,#C4604A 0 75%,#93A97E 0)}.vtu:hover{background:var(--blush)}
+.vth .vb img{height:auto}

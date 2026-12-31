@@ -110,7 +110,7 @@ section,.hero,footer.band{padding:clamp(68px,9.5vw,148px) max(6vw,22px)}
 .soft img{filter:blur(3px);transform:scale(1.04)}
 .ba figcaption{margin-top:14px;font-size:15px}.ba b{display:block;font:500 18.5px/1.4 "Noto Serif",Georgia,serif}
 @media(max-width:560px){.ba{grid-template-columns:1fr 1fr;row-gap:26px}.ba figure:last-child{grid-column:1/-1}}
-.dat{margin:0 0 48px;padding-top:40px;border-top:1px solid light-dark(#B9C6D2,#33476A)}.dat h3{margin:0 0 8px;font:500 clamp(22px,2.4vw,28px)/1.35 "Noto Serif",Georgia,serif}.dat>p{margin:0 0 24px}.dat>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,44px);max-width:900px}.dat figure{margin:0}.dat figure>span{display:block;background:#fff}.dat img{display:block;width:100%;height:auto}.dat figcaption{margin-top:14px;font-size:15px}.dat b{display:block;font:500 18.5px/1.4 "Noto Serif",Georgia,serif}
+.dat{margin:0 0 48px;padding-top:40px;border-top:1px solid light-dark(#B9C6D2,#33476A)}.dat h3{margin:0 0 8px;font:500 clamp(22px,2.4vw,28px)/1.35 "Noto Serif",Georgia,serif}.dat>p{margin:0 0 24px}.dat>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}@media(max-width:860px){.dat>div{grid-template-columns:repeat(2,minmax(0,1fr))}}.dat figure{margin:0}.dat figure>a{display:block;background:#fff}.dat img{display:block;width:100%;height:auto}.dat figcaption{margin-top:14px;font-size:15px}.dat .dn{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}.dat b{display:block;font:500 18.5px/1.4 "Noto Serif",Georgia,serif}
 
 /* tranh đầu tay */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,7vw,104px);align-items:center}

@@ -202,7 +202,7 @@ dialog.pv-dlg .pv-pk small{display:block;font-weight:600;color:var(--soft);font-
 <script>
 (function(){"use strict";
 /* ====== CẤU HÌNH ====== */
-var ZALO="0976 976 804",MAXS=800,T=96,KHO=[0,20,20,20,20,20]/* cạnh ngắn của tranh thật theo cấp, cm: dùng để vải lên tranh đúng cỡ */,PPC=0,LV=["","Học việc","Thợ phụ","Thợ chính","Nghệ nhân","Tông sư"];
+var ZALO="0976 976 804",MAXS=800,T=96,KHO=[0,15,15,20,20,20]/* cạnh ngắn của tranh thật theo cấp, cm: dùng để vải lên tranh đúng cỡ */,PPC=0,LV=["","Học việc","Thợ phụ","Thợ chính","Nghệ nhân","Tông sư"];
 var NHOM=window.KV_NHOM||[],MAU=(window.KV_MAU||[]).map(function(r){return{id:r[0],name:r[1],tag:r[2],lv:r[3],src:r[4],thumb:r[5],href:r[6],n:r[7],kho:r[8]||KHO[r[3]]}});
 var nhomName=function(t){for(var i=0;i<NHOM.length;i++)if(NHOM[i][0]===t)return NHOM[i][1];return""};
 /* Vải thật của Vi nằm trong vai-data.js (cách ghi xem ở đầu tệp đó). Có vải thật thì khối vải minh hoạ bên dưới tự tắt. Ảnh lớn chỉ tải khi khách chọn tới loại vải đó. */
