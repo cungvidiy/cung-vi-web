@@ -268,7 +268,7 @@ h2{font-size:clamp(26px,2.9vw,40px);letter-spacing:0}
 .tcard:hover,.lv:hover,.step:hover,.vcard:hover,.sv:hover,.tile:hover,.ch:hover{transform:none;box-shadow:none;border-color:var(--deep)}
 .subnav{display:none}
 nav.top{backdrop-filter:none}nav.top .links{overflow:visible;flex:none}
-nav.top .links a{border-radius:0}nav.top .links a:hover{background:none}
+nav.top .links{gap:2px}nav.top .links a{padding:11px 9px;font-size:15.5px}nav.top .zalo{flex:none}nav.top .links a{border-radius:0}nav.top .links a:hover{background:none}
 nav.top .links a[aria-current]{text-decoration:underline;text-underline-offset:7px}
 .fab{border-radius:2px}
 
@@ -282,7 +282,7 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px max(6
 .links a:hover{text-decoration:underline}
 .mbtn{display:none;font:500 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 14px;border-radius:2px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
 .top .zalo{min-height:44px;padding:6px 18px;font-size:15.5px;white-space:nowrap}
-@media(max-width:1020px){
+@media(max-width:1180px){
  .logo{margin-right:auto}.logo img{height:44px}.top .in{gap:8px;position:relative}
  .mbtn{display:block;order:2}.top .zalo{padding:6px 12px}
  .links{display:none;position:absolute;top:calc(100% + 11px);left:0;right:0;background:var(--card);border:1px solid var(--line);padding:10px}
@@ -290,7 +290,7 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px max(6
 }
 @media(max-width:400px){.top .zi{display:none}}
 
-@media(max-width:1020px){nav.top .links:not(.open){display:none!important}nav.top .links.open{display:grid!important;grid-template-columns:1fr!important;width:auto}nav.top .links a{font-size:16px!important;padding:14px 16px!important;text-align:left!important;background:none!important}}
+@media(max-width:1180px){nav.top .links:not(.open){display:none!important}nav.top .links.open{display:grid!important;grid-template-columns:1fr!important;width:auto}nav.top .links a{font-size:16px!important;padding:14px 16px!important;text-align:left!important;background:none!important}}
 /* chân trang */
 footer.band{background:var(--card);border-top:1px solid var(--line);font-size:15.5px;padding-block:clamp(52px,6vw,88px)}
 footer .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:36px}
