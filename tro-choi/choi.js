@@ -22,8 +22,9 @@ function hoanTat(){[0,2,3,5,7,8].forEach((n,i)=>not(CAO[n],.17,2.2,.25+i*.13))}
 /* ---------- Mức sao theo thời gian: đổi số ở đây ----------
    TB = thời gian trung bình của một người bình thường, tính bằng giây, cho từng bức.
    Trong mức trung bình 3 sao, tới 1,5 lần mức đó 2 sao, lâu hơn 1 sao. Bấm nhầm không bị tính.
-   Vi chơi gs19 hết 5:32 (31/12/2026) và muốn tốc độ đó được 3 sao; mm05, dv11 ước lượng theo cùng tốc độ, be04 cho bé. */
-const TB={be04:120,gs19:360,mm05:400,dv11:780};
+   Vi chơi gs19 hết 5:32 (31/12/2026) và muốn tốc độ đó được 3 sao; mm05, dv11 ước lượng từ số mảng và
+   tổng chiều dài đường phải miết (ma-nguon/uoc-luong-gio.py); be04 cộng thêm giờ cho bé. */
+const TB={be04:120,gs19:360,mm05:390,dv11:690};
 const moc=(m,n)=>n===3?TB[m.id]:Math.round(TB[m.id]*1.5);
 const giay=v=>Math.floor(v.t/1000),sao=(m,v)=>giay(v)<=moc(m,3)?3:giay(v)<=moc(m,2)?2:1;
 const SAO=n=>`<span class="sao" role="img" aria-label="${n} sao">${"★".repeat(n)}<i>${"★".repeat(3-n)}</i></span>`;
