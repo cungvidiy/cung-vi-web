@@ -204,7 +204,7 @@ function cai(){
  if(loiMoi){const l=loiMoi;loiMoi=null;l.prompt();return}
  if(MAYTINH)return mo('Cài app lên máy tính',caiMayTinh());
  const m=TRONG?`<p>Bạn đang mở trong một ứng dụng khác nên chưa cài được.</p><ol><li>Bấm dấu ba chấm ở góc màn hình.</li><li>Chọn mở bằng ${IOS?'Safari':'Chrome'}.</li><li>Bấm lại nút Cài app.</li></ol>`
- :IOS?'<ol><li>Bấm nút Chia sẻ của trình duyệt (hình vuông có mũi tên lên). Nếu không thấy, bấm dấu ba chấm trước.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>'
+ :IOS?'<ol><li>Bấm nút Chia sẻ của trình duyệt (hình vuông có mũi tên lên). Nếu không thấy nút đó, bấm hình ba gạch ngang <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px"><path d="M4 7h14M4 12h16M4 17h9"/></svg> bên trái ô địa chỉ, hoặc bấm dấu ba chấm, rồi chọn <b>Chia sẻ</b>.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>'
  :'<ol><li>Bấm dấu ba chấm ở góc trên trình duyệt Chrome.</li><li>Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li><li>Bấm <b>Cài đặt</b>. Biểu tượng Cùng Vi sẽ nằm trên màn hình.</li></ol>';
  mo('Cài app lên điện thoại',m)}
 const mang=()=>{$('#matmang').hidden=!!IPHONE||navigator.onLine!==false};addEventListener('online',mang);addEventListener('offline',mang);mang();
