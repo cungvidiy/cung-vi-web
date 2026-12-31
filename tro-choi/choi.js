@@ -22,10 +22,10 @@ function hoanTat(){[0,2,3,5,7,8].forEach((n,i)=>not(CAO[n],.17,2.2,.25+i*.13))}
 /* ---------- Mức sao theo thời gian: đổi số ở đây ----------
    TB = thời gian trung bình của một người bình thường, tính bằng giây, cho từng bức.
    Trong mức trung bình 3 sao, tới 1,5 lần mức đó 2 sao, lâu hơn 1 sao. Bấm nhầm không bị tính.
-   Vi chơi gs19 hết 5:32 (31/12/2026) và muốn tốc độ đó được 3 sao; mm05: Vi chơi hết 5:07;
+   Vi chơi gs19 hết 5:32 (31/12/2026, trên máy tính, đã quen tay), mm05 hết 5:07; mốc đã nới thêm;
    dv11 ước lượng từ số mảng và
    tổng chiều dài đường phải miết (ma-nguon/uoc-luong-gio.py); be04 cộng thêm giờ cho bé. */
-const TB={be04:120,gs19:360,mm05:330,dv11:690};
+const TB={be04:150,gs19:390,mm05:360,dv11:750};
 const moc=(m,n)=>n===3?TB[m.id]:Math.round(TB[m.id]*1.5);
 const giay=v=>Math.floor(v.t/1000),sao=(m,v)=>giay(v)<=moc(m,3)?3:giay(v)<=moc(m,2)?2:1;
 const SAO=n=>`<span class="sao" role="img" aria-label="${n} sao">${"★".repeat(n)}<i>${"★".repeat(3-n)}</i></span>`;
@@ -164,7 +164,9 @@ $("hop").onpointerup=$("hop").onpointercancel=e=>{if(!kd||e.pointerId!==kd.id)re
 const mang=(x,y)=>{x|=0;y|=0;return x<0||y<0||x>=G.W||y>=G.H?0:G.L[y*G.W+x]};
 const trong=k=>k&&!G.xong.has(k)&&!G.dang.has(k);
 function tim(x,y,r){ // mảng trống hợp với vải đang cầm, gần điểm (x,y) nhất
-  if(!G.sel)return 0;for(let d=0;d<=r;d+=Math.max(2,r/6))for(let a=0;a<(d?12:1);a++){const k=mang(x+Math.cos(a*.5236)*d,y+Math.sin(a*.5236)*d);if(trong(k)&&G.F[k]===G.sel)return k}return 0}
+  if(!G.sel)return 0;
+  if(!G.be){let k=0,m=10/V.s;for(const[i,a,b,nho]of nhanSo())if(nho&&G.F[i]===G.sel){const d=Math.hypot(a-x,b-y);if(d<m){m=d;k=i}}if(k)return k} // chạm vào nhãn số thì lấy đúng mảng của nhãn
+  for(let d=0;d<=r;d+=Math.max(2,r/6))for(let a=0;a<(d?12:1);a++){const k=mang(x+Math.cos(a*.5236)*d,y+Math.sin(a*.5236)*d);if(trong(k)&&G.F[k]===G.sel)return k}return 0}
 function sauDat(){capNhatHop();nhac()}
 function sai(x,y){const k=mang(x,y);if(!k)return;not(196,.1,.25);
   if(G.dang.has(k)||G.xong.has(k)){if(!G.dang.size)noi(G.xong.has(k)?"Mảng này xong rồi.":"");return}
@@ -178,7 +180,7 @@ const tr=p=>({x:(p.x-V.x)/V.s,y:(p.y-V.y)/V.s});
 const banKinh=()=>(G.be?30:19)/V.s;
 const ganDang=(x,y)=>{const r=banKinh()*1.6;for(const o of G.dang.values()){if(o.xg)continue;if(mang(x,y)===o.k)return true;const pt=G.pts[o.k];for(let i=0;i<o.n;i++)if((pt[i*2]-x)**2+(pt[i*2+1]-y)**2<r*r)return true}return false};
 function batDau(p){const q=tr(p);clearTimeout(bam);bam=null;
-  if(ganDang(q.x,q.y)){che="miet";miet(q.x,q.y,banKinh());return}
+  if(ganDang(q.x,q.y)){che="miet";chup.gan=true;miet(q.x,q.y,banKinh());return}
   const k=tim(q.x,q.y,(G.be?20:8)/V.s);if(k){dat(k);sauDat();che="miet";miet(q.x,q.y,banKinh());return}che="keo"}
 cv.onpointerdown=e=>{if(!G||G.het)return;am();G.chay=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=toa(e);tay.set(e.pointerId,p);Object.assign(que,p,{h:true,nhan:true});ban=true;
   if(tay.size===2){clearTimeout(bam);bam=null;che="chum";const[a,b]=[...tay.values()];chup={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};return}
@@ -186,9 +188,10 @@ cv.onpointerdown=e=>{if(!G||G.het)return;am();G.chay=true;try{cv.setPointerCaptu
 cv.onpointermove=e=>{if(!G)return;const p=toa(e),c=tay.get(e.pointerId);Object.assign(que,p,{h:true});ban=true;if(!c)return;tay.set(e.pointerId,p);
   if(che==="chum"&&tay.size>=2){const[a,b]=[...tay.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;V.x+=mx-chup.mx;V.y+=my-chup.my;phong(d/chup.d,mx,my);chup={d,mx,my};return}
   if(!che&&bam&&Math.hypot(p.x-chup.x,p.y-chup.y)>5)batDau(chup);
-  if(che==="miet"){const a=tr(c),b=tr(p),r=banKinh(),s=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(r*.6)));for(let i=1;i<=s;i++)miet(a.x+(b.x-a.x)*i/s,a.y+(b.y-a.y)*i/s,r)}
+  if(che==="miet"){if(Math.hypot(p.x-chup.x,p.y-chup.y)>6)chup.xa=true;const a=tr(c),b=tr(p),r=banKinh(),s=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(r*.6)));for(let i=1;i<=s;i++)miet(a.x+(b.x-a.x)*i/s,a.y+(b.y-a.y)*i/s,r)}
   else if(che==="keo"){chup.di+=Math.hypot(p.x-c.x,p.y-c.y);if(V.s>V.s0*1.02){V.x+=p.x-c.x;V.y+=p.y-c.y;giu()}}};
 cv.onpointerup=cv.onpointercancel=e=>{if(!tay.has(e.pointerId))return;tay.delete(e.pointerId);if(!G)return;if(bam&&e.type==="pointerup")batDau(chup);clearTimeout(bam);bam=null;
+  if(che==="miet"&&chup.gan&&!chup.xa&&e.type==="pointerup"){const q=tr(chup),k=tim(q.x,q.y,0);if(k&&!G.xong.has(mang(q.x,q.y))){dat(k);sauDat()}} // chạm nhẹ sát miếng đang làm dở: vẫn đặt được miếng kế bên
   if(che==="keo"&&chup.di<8&&e.type==="pointerup"){const q=tr(chup);sai(q.x,q.y)}
   if(!tay.size)che=null;else if(che==="chum")che="nghi";que.nhan=false;if(e.pointerType!=="mouse")que.h=false;ban=true};
 cv.onpointerleave=()=>{que.h=false;ban=true};
@@ -212,7 +215,7 @@ let hen=0;
 function noi(t,giuLai){const l=$("loi");l.textContent=t;clearTimeout(hen);if(t&&!giuLai)hen=setTimeout(nhac,2600)}
 function nhac(){if(!G||G.het)return noi("",1);const x=G.xong.size;
   if([...G.dang.values()].some(o=>!o.xg))return noi(x<3?"Miết ngón tay theo các chấm trắng quanh viền.":"",1);
-  if(x>=3)return noi("",1);
+  if(x>=3)return noi(x<6&&!G.be&&cw<600&&V.s<V.s0*1.1?"Chụm hai ngón hoặc bấm + để phóng to mảng nhỏ.":"",1);
   noi(G.sel?(G.be?"Kéo miếng vải vào đúng chỗ trên tranh.":`Chạm vào mảng số ${G.sel}, rồi miết theo viền.`):"Chọn một miếng vải trong hộp.",1)}
 function demLai(){$("dem").innerHTML=`${G.xong.size} / ${G.n} mảng`+(G.dongHo?`<br>${gio(G.ti/1000)} ${SAO(sao(G.m,{t:G.ti}))}`:"")}
 
