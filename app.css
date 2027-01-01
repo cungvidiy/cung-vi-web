@@ -105,8 +105,17 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 
 /* Hình Vi cute */
 .cute{object-fit:cover;object-position:50% 20%;border:4px solid #FFFCF4}
-.mua .goc,.vi .goc{position:absolute;scale:1;width:92px;height:102px;min-height:0;aspect-ratio:auto;border-radius:16px;box-shadow:0 8px 22px rgba(15,24,42,.3);rotate:4deg}
-.mua .goc{right:16px;bottom:18px}@media(max-width:959px){.mua p{margin-right:104px}}.vi{position:relative}.vi .goc{right:16px;bottom:14px;object-position:50% 20%}
+.bang .goc,.vi .goc{position:absolute;scale:1;width:92px;height:102px;min-height:0;aspect-ratio:auto;border-radius:16px;box-shadow:0 8px 22px rgba(15,24,42,.3);rotate:4deg}
+.bang .goc{right:14px;top:14px}
+/* Tấm bìa đầu trang chủ */
+.bia{display:flex;flex-direction:column}.bia figure{order:-1;margin:0}.bia .kj{display:none}
+.bang{--x:56%;position:relative;overflow:hidden;aspect-ratio:1}.bang>img:not(.goc){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bang .ln{clip-path:inset(0 0 0 var(--x));background:#fff}
+.bang i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#27406B;pointer-events:none}
+.bang i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#27406B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E")}
+.bang input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.bang:focus-within:has(:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}.bang .goc{pointer-events:none}
+.bia figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 16px 0;font-size:14px;color:var(--soft)}.bia figcaption a{color:var(--deep);font-weight:600}
+.loi{padding:16px 16px 28px;display:grid;gap:12px}.loi h1 span{display:block}.loi p{color:var(--soft)}.loi>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.loi .nut{padding:0 8px}.vi{position:relative}.vi .goc{right:16px;bottom:14px;object-position:50% 20%}
 .trn{width:112px;height:112px;border-radius:50%;justify-self:center}
 .loivi{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.loivi .trn{width:64px;height:64px;border-width:3px}
 #to .chon button{display:flex;align-items:center;gap:12px}#to .chon img{width:44px;height:52px;object-fit:contain;flex:none}#to .chon img[src$=webp]{height:44px;object-fit:cover;object-position:50% 20%;border-radius:50%}
@@ -129,7 +138,7 @@ h2{font-size:27px}
 
 [data-man=trang-chu]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}[data-man=trang-chu]>.kho{grid-column:1/-1}
 .mua{grid-column:span 2;grid-template-columns:1fr 1fr;align-items:stretch}.mua img{height:100%;max-height:660px;min-height:380px}
-.mua div{align-content:center;padding:32px clamp(28px,3.4vw,64px);gap:14px}.mua h1{font-size:clamp(34px,3.3vw,52px)}.mua p{font-size:18px}.mua span{padding:14px 26px}
+.mua div{align-content:center;padding:32px clamp(28px,3.4vw,64px);gap:14px}.mua h2{font-size:clamp(32px,3vw,48px)}.mua p{font-size:18px}.mua span{padding:14px 26px}
 .choi{grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0;border:0;align-items:stretch}.choi img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-position:50% 52%}
 .choi{position:relative;min-height:0}.choi div{grid-row:2;position:relative;background:var(--card);padding:20px 24px 24px}.choi h2{font-size:25px}
 .cd{grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 16px}.cd a,.cd button{font-size:15px}.cd img{aspect-ratio:4/3;margin-bottom:7px}
@@ -153,7 +162,11 @@ h2{font-size:27px}
 
 #to{margin:auto;max-width:820px;border-radius:12px;padding:24px 28px 28px}#to:has(.cd){max-width:min(1100px,94vw)}#to button{cursor:pointer}#to .chon{grid-template-columns:1fr 1fr}#to>.nut{max-width:360px}
 #bao{bottom:28px}
-.mua .goc{width:clamp(80px,7.6vw,140px);height:clamp(88px,8.4vw,154px);right:22px;bottom:20px}
+.bia{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto 50%;column-gap:clamp(20px,2.6vw,48px);align-items:stretch}.bia figure{order:0;position:relative}
+.bia figure{display:grid}.bang{aspect-ratio:auto;min-height:max(440px,min(50vw,100dvh - var(--dau) - 24px))}.bang .goc{width:clamp(104px,10vw,168px);height:clamp(115px,11vw,185px);right:28px;top:26px}
+.bia figcaption{position:absolute;left:0;bottom:0;right:auto;gap:18px;padding:10px 16px;background:var(--bg);border-radius:0 4px 0 0;font-size:15px;color:var(--ink)}
+.loi{padding:32px 0 32px var(--le);align-content:center;gap:22px}.loi h1{font-size:clamp(38px,3.9vw,66px);line-height:1.15}.loi p{font-size:18px;max-width:48ch}.loi>div{display:flex;gap:14px}.loi .nut{width:auto;padding:0 26px;min-height:54px}
+.bia .kj{display:block;writing-mode:vertical-rl;font:500 clamp(30px,3.2vw,48px)/1 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.35em;color:var(--deep);padding-top:48px}
 .vi .goc{width:clamp(120px,12vw,180px);height:clamp(132px,13.2vw,198px);min-height:0;right:-18px;bottom:-22px;border-radius:16px}
 }
 @media(min-width:960px) and (max-width:1180px){#thanh a{padding:0 9px}#thanh svg{display:none}#dau b{max-width:calc(100vw - 560px)}.cd{gap:14px 10px}[data-man=cung-vi]{grid-template-columns:repeat(2,minmax(0,1fr))}.vi{grid-column:1}[data-man=cung-vi]>.chu,[data-man=cung-vi]>.lam{grid-column:2}.goi{grid-template-columns:repeat(4,minmax(0,1fr))}.goi>.the:nth-child(n+5){display:none}.moi{grid-template-columns:minmax(0,1fr) minmax(0,4fr)}.moi>.luoi{grid-template-columns:repeat(4,minmax(0,1fr))}.moi .the:nth-child(n+5){display:none}}

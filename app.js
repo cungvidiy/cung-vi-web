@@ -44,13 +44,19 @@ const MUA=nd>=1226||nd<=215?['tet','Tranh Tết tự tay làm','Dê con, hoa mai
  :nd>=1101?['gs','Giáng sinh ấm trong khung vải','Người tuyết, tuần lộc, cây thông, để treo nhà hoặc làm quà.']
  :nd>=815&&nd<=930?['tt','Trung thu trên nền vải','Chị Hằng, đèn ông sao và trăng tròn.']
  :['canh','Tự tay làm tranh vải Nhật','Không kim, không chỉ. Chỉ cần thong thả ấn từng mảnh vải vào khe.'];
+/* tấm bìa giống trang chủ web (index.html): tranh pc02 kéo qua lại với bản vẽ khe */
+const BIANET='img/phong-canh/net-lien/pc02-netlien.webp';
 function trangChu(g){
  const b=bia(MUA[0]),ngay=Math.floor((homNay-homNay.getTimezoneOffset()*6e4)/864e5),goi=[0,1,2,3,4,5].map(i=>CHUNG[(ngay*7+i*89)%CHUNG.length]);
- ve(g,`<a class="mua" href="#mau-${MUA[0]}">${anh(b.anh,'Tranh vải '+b.ten)}<div><h1>${MUA[1]}</h1><p>${MUA[2]}</p><span>Xem ${MAU.filter(m=>m.nhom===MUA[0]).length} mẫu</span>${VICUTE('goc','Hình vẽ Vi cầm bông hoa, nháy mắt')}</div></a>
+ ve(g,`<div class="bia"><div class="loi"><h1>Tự tay làm tranh vải Nhật, <span>không kim, không chỉ</span></h1><p>Mỗi bộ kit có xốp khắc sẵn, vải chọn sẵn và hướng dẫn từng bước, để bạn chỉ việc thong thả ấn từng mảnh vải vào khe.</p><div><a class="nut chinh" href="#mau-tranh">Chọn mẫu tranh</a><a class="nut" href="#xem-cach-lam">Xem cách làm</a></div></div>
+ <p class="kj" lang="ja" aria-hidden="true">絹彩画</p>
+ <figure><div class="bang">${anh(THEO.pc02.anh,'Mẫu tranh vải hồ tĩnh lặng dưới núi tuyết, chiếc thuyền gỗ bên bờ')}${anh(BIANET,'','class="ln"')}<i aria-hidden="true"></i><input type="range" min="0" max="100" value="56" aria-label="Kéo để ấn vải vào bản vẽ khe">${VICUTE('goc','Hình vẽ Vi cầm bông hoa, nháy mắt')}</div><figcaption><span>Kéo qua lại để ấn vải vào bản vẽ</span><a href="#tranh-pc02">Xem mẫu này</a></figcaption></figure></div>
+ <a class="mua" href="#mau-${MUA[0]}">${anh(b.anh,'Tranh vải '+b.ten)}<div><h2>${MUA[1]}</h2><p>${MUA[2]}</p><span>Xem ${MAU.filter(m=>m.nhom===MUA[0]).length} mẫu</span></div></a>
  <a class="choi" href="#tro-choi">${anh(THEO.gs19.anh,'')}<div><h2>Chơi ấn vải vào khe</h2><p>Kéo từng miếng vải vào tranh, miết cho phồng lên.</p><span>Chơi ngay</span></div></a>
  <div class="kho"><h2>Chọn theo điều bạn thích</h2><div class="cd">${NHOM.map(n=>oNhom(n[0])).join('')}</div></div>
  <div class="kho"><h2>Gợi ý hôm nay</h2><div class="luoi goi">${goi.map(the).join('')}</div></div>
- <div class="kho moi"><h2>Mới làm lần đầu?</h2><p>In một mẫu miễn phí ra giấy, làm thử với vải vụn ở nhà.</p><div class="luoi">${PDF.map(i=>the(THEO[i])).join('')}</div><a class="nut" href="#xem-cach-lam">Xem 7 bước làm tranh</a></div>`)}
+ <div class="kho moi"><h2>Mới làm lần đầu?</h2><p>In một mẫu miễn phí ra giấy, làm thử với vải vụn ở nhà.</p><div class="luoi">${PDF.map(i=>the(THEO[i])).join('')}</div><a class="nut" href="#xem-cach-lam">Xem 7 bước làm tranh</a></div>`);
+ const k=$('.bang input',g);k.oninput=()=>k.parentNode.style.setProperty('--x',k.value+'%')}
 
 /* ---------- Thư viện mẫu ---------- */
 let loc={q:'',nhom:'',lv:0},hien=24;
