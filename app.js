@@ -190,11 +190,13 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.prevent
 /* ---------- Cài lên màn hình chính, xem khi mất mạng ---------- */
 let loiMoi=null;const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TRONG=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(UA),MAYTINH=!IOS&&/Macintosh|Windows|CrOS|X11/.test(UA);
 const RIENG=matchMedia('(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay)'),daCai=()=>RIENG.matches||navigator.standalone===true;
-function caiDuoc(){return !IPHONE&&!daCai()}
+/* Máy đã cài thì nhớ lại, để mở bằng thẻ trình duyệt thường cũng không nhắc cài nữa. Trang chủ web (index.html) đọc cùng khóa này. */
+const KHOACAI='cungvi-da-cai',nhoCai=v=>{try{v?localStorage.setItem(KHOACAI,'1'):localStorage.removeItem(KHOACAI)}catch(e){}},coNho=()=>{try{return localStorage.getItem(KHOACAI)==='1'}catch(e){return false}};
+function caiDuoc(){if(IPHONE)return false;if(daCai()){nhoCai(1);return false}return !coNho()}
 /* Chrome chuyển thẻ đang mở sang cửa sổ app mà không tải lại trang, nên phải xem lại nút khi kiểu cửa sổ đổi */
 const nutCai=()=>{const c=caiDuoc();$('#caidat').hidden=!$('#ten').hidden||!c;$$('[data-cai]').forEach(b=>b.closest('li').hidden=!c)};RIENG.addEventListener?.('change',nutCai);addEventListener('focus',nutCai);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();loiMoi=e});
-addEventListener('appinstalled',()=>{loiMoi=null;$('#caidat').hidden=true;bao('Đã cài app Cùng Vi')});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();loiMoi=e;nhoCai(0);nutCai()});
+addEventListener('appinstalled',()=>{loiMoi=null;nhoCai(1);nutCai();bao('Đã cài app Cùng Vi')});
 function caiMayTinh(){
  const dt='<h3>Muốn có app trên điện thoại</h3><p>Mở <b>kinusaiga.vn</b> bằng điện thoại, rồi bấm nút Cài app ở đó.</p>';
  if(/Firefox/.test(UA))return '<p>Firefox không cài được app này. Bạn mở <b>kinusaiga.vn/app.html</b> bằng Chrome, rồi bấm Cài app.</p>'+dt;
