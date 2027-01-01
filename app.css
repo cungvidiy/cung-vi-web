@@ -109,8 +109,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 .bang .goc{right:14px;top:14px}
 /* Tấm bìa đầu trang chủ */
 .bia{display:flex;flex-direction:column}.bia figure{order:-1;margin:0}.bia .kj{display:none}
-.bang{--x:56%;position:relative;overflow:hidden;aspect-ratio:1}.bang>img:not(.goc){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bang .ln{clip-path:inset(0 0 0 var(--x));background:#fff}
+.bang{--x:56%;position:relative;overflow:hidden;aspect-ratio:1}.bang>img:not(.goc){position:absolute;inset:-1%;width:102%;height:102%;max-width:none;object-fit:cover}
+.bang .ln{clip-path:inset(0 0 0 calc((var(--x) + 1%)/1.02));background:#fff}
 .bang i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#27406B;pointer-events:none}
 .bang i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#27406B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E")}
 .bang input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.bang:focus-within:has(:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}.bang .goc{pointer-events:none}
