@@ -119,7 +119,7 @@ function cungVi(g){
  <div class="kho"><h2>${IPHONE?'Quyền riêng tư':'Chính sách'}</h2><ul class="ds">${(IPHONE?['rieng-tu']:['thanh-toan','doi-tra','van-chuyen','bao-mat','rieng-tu']).map(k=>dong('#xem-'+k,TRANG[k][1])).join('')}</ul></div>
  <div class="kho" id="muccai"><h2>${IPHONE?'Chia sẻ':MAYTINH?'App Cùng Vi':'App trên điện thoại'}</h2><ul class="ds">${IPHONE?'':'<li><button type="button" data-cai><span>'+(MAYTINH?'Cài app lên máy tính':'Cài app lên màn hình chính')+'<small>Mở nhanh như một app thường</small></span></button></li>'}<li><button type="button" id="chiase"><span>Gửi app cho bạn bè</span></button></li></ul></div>`;
  $('#kitanh').onclick=()=>nhanVi('Vi ơi, mình muốn đặt kit riêng từ ảnh của mình. Mình gửi ảnh ở tin nhắn sau nhé!');
- $('#chiase').onclick=()=>{const u=IPHONE?'https://kinusaiga.vn':'https://kinusaiga.vn/app.html';if(IPHONE)IPHONE.guiChu('Tự tay làm tranh vải Nhật cùng Vi',u);else if(navigator.share)navigator.share({title:'App Cùng Vi',text:'Tự tay làm tranh vải Nhật cùng Vi',url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bao('Đã chép liên kết app'),()=>bao(u))}}
+ nutCai();$('#chiase').onclick=()=>{const u=IPHONE?'https://kinusaiga.vn':'https://kinusaiga.vn/app.html';if(IPHONE)IPHONE.guiChu('Tự tay làm tranh vải Nhật cùng Vi',u);else if(navigator.share)navigator.share({title:'App Cùng Vi',text:'Tự tay làm tranh vải Nhật cùng Vi',url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bao('Đã chép liên kết app'),()=>bao(u))}}
 
 /* ---------- Trang có sẵn của web, mở trong app ---------- */
 const AN='nav:not(.toc),#chon>a.nut[href="/"],#chon>h1,footer,.fab,.vcount,.crumb,.pv-head{display:none!important}body{padding-bottom:24px}body:has(#choi){padding-bottom:0}.band{padding-block:28px!important}.pv-dinh{background:var(--bg)!important}';
@@ -189,8 +189,10 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.prevent
 
 /* ---------- Cài lên màn hình chính, xem khi mất mạng ---------- */
 let loiMoi=null;const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TRONG=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(UA),MAYTINH=!IOS&&/Macintosh|Windows|CrOS|X11/.test(UA);
-const daCai=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const RIENG=matchMedia('(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay)'),daCai=()=>RIENG.matches||navigator.standalone===true;
 function caiDuoc(){return !IPHONE&&!daCai()}
+/* Chrome chuyển thẻ đang mở sang cửa sổ app mà không tải lại trang, nên phải xem lại nút khi kiểu cửa sổ đổi */
+const nutCai=()=>{const c=caiDuoc();$('#caidat').hidden=!$('#ten').hidden||!c;$$('[data-cai]').forEach(b=>b.closest('li').hidden=!c)};RIENG.addEventListener?.('change',nutCai);addEventListener('focus',nutCai);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();loiMoi=e});
 addEventListener('appinstalled',()=>{loiMoi=null;$('#caidat').hidden=true;bao('Đã cài app Cùng Vi')});
 function caiMayTinh(){
