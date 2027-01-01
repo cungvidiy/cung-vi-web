@@ -77,6 +77,8 @@ window.KV_MAU=[
 ["lv10","Gà con đón Dậu","lv",4,"/img/linh-vat/net-lien/lv10-netlien.png","/img/linh-vat/mau/lv10-ga-con-don-dau-a.webp","/mau/lv10.html",80],
 ["lv11","Chó con đón Tuất","lv",5,"/img/linh-vat/net-lien/lv11-netlien.png","/img/linh-vat/mau/lv11-cho-con-don-tuat-a.webp","/mau/lv11.html",111],
 ["lv12","Heo con đón Hợi","lv",5,"/img/linh-vat/net-lien/lv12-netlien.png","/img/linh-vat/mau/lv12-heo-con-don-hoi-a.webp","/mau/lv12.html",144],
+["lv13","Khỉ con ăn chuối","lv",4,"/img/linh-vat/net-lien/lv13-netlien.webp","/img/linh-vat/mau/lv13-khi-con-an-chuoi-a.webp","/mau/lv13.html",75],
+["lv14","Mèo con thắt nơ","lv",4,"/img/linh-vat/net-lien/lv14-netlien.webp","/img/linh-vat/mau/lv14-meo-con-that-no-a.webp","/mau/lv14.html",78],
 ["tc03","Mèo cam ngủ bên cửa sổ","thu",3,"/img/thu-cung/net-lien/tc03-netlien.png","/img/thu-cung/mau/tc03-meo-cam-ngu-ben-cua-so.webp","/mau/tc03.html",51],
 ["tc04","Chó con trong giỏ","thu",3,"/img/thu-cung/net-lien/tc04-netlien.png","/img/thu-cung/mau/tc04-cho-con-trong-gio.webp","/mau/tc04.html",36],
 ["tc05","Mèo đen dưới trăng","thu",3,"/img/thu-cung/net-lien/tc05-netlien.png","/img/thu-cung/mau/tc05-meo-den-duoi-trang.webp","/mau/tc05.html",33],
