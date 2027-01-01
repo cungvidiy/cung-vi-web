@@ -10,3 +10,4 @@ li{margin:.3em 0}footer{text-align:center;padding:24px;background:#FFFCF4}footer
 @media(prefers-color-scheme:dark){body{background:#131C2C;color:#EFE8D8}header,footer{background:#1C283C}nav a{background:#131C2C;color:#EFE8D8}.draft{background:#2E3345;border-color:#3A4860}a,h1{color:#A9BFE4}}
 /* canh đều hai bên */
 .pg p,.pg li,main p,main li,article p,article li{text-align:left;text-wrap:pretty;hyphens:manual}
+header{position:sticky;top:0;z-index:20}@media(max-width:600px){header img{height:44px}nav a{padding:6px 9px;font-size:14.5px}}
