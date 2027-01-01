@@ -5,6 +5,7 @@
 const $=(s,g=document)=>g.querySelector(s),$$=(s,g=document)=>[...g.querySelectorAll(s)];
 const LV=['','Học việc','Thợ phụ','Thợ chính','Nghệ nhân','Tông sư','Trẻ em'];
 const LVT=['','Tối đa 10 mảng, khoảng 30 đến 60 phút','11 đến 30 mảng, khoảng 1,5 đến 3 giờ','31 đến 60 mảng, khoảng 4 đến 8 giờ','61 đến 100 mảng, 1 đến 2 ngày, tự khắc khe','Trên 100 mảng, 1 đến 3 tuần, sắp có','8 đến 23 mảng, cho bé 5–7 tuổi làm cùng người lớn'];
+const LVH=['',...['cap1-hoc-viec','cap2-tho-phu','cap3-tho-chinh','cap4-nghe-nhan','cap5-tong-su'].map(t=>'img/cap-do/'+t+'-be-gai.svg'),'img/vi-cute.webp'];
 const ZALO='https://zalo.me/0976976804';
 const PDF=['hv01','be04','be05','be21','be24']; /* mẫu tải miễn phí, khớp thư mục tai-mien-phi/ */
 const CHOI=['be04','gs19','mm05','dv11']; /* tranh có trong trò chơi, khớp tro-choi/tranh.js */
@@ -27,6 +28,8 @@ const nhin=window.CV_ANH&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isInt
 const anh=(u,alt,them='')=>`<img ${nhin?'data-a':'loading="lazy" decoding="async" src'}="${ho(u)}" alt="${ho(alt)}" width="800" height="800" ${them}>`;
 const ve=(g,h)=>{g.innerHTML=h;if(nhin)$$('img[data-a]',g).forEach(i=>nhin.observe(i))};
 
+/* hình Vi cute, cùng tệp với trang chủ web */
+const VICUTE=(lop,alt='')=>`<img class="cute ${lop}" src="img/vi-cute.webp" width="602" height="672" alt="${alt}">`;
 /* mẫu yêu thích, chỉ nằm trên máy của khách */
 let thich=kho.doc('cv_thich',[]).filter(i=>THEO[i]);
 const TIM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3.500 8.500 4.200 5 9.500 3.800 12 8c2.500-4.200 7.800-3 8.500.500.500 3-1.500 6.500-8.500 11.500z"/></svg>';
@@ -43,7 +46,7 @@ const MUA=nd>=1226||nd<=215?['tet','Tranh Tết tự tay làm','Dê con, hoa mai
  :['canh','Tự tay làm tranh vải Nhật','Không kim, không chỉ. Chỉ cần thong thả ấn từng mảnh vải vào khe.'];
 function trangChu(g){
  const b=bia(MUA[0]),ngay=Math.floor((homNay-homNay.getTimezoneOffset()*6e4)/864e5),goi=[0,1,2,3,4,5].map(i=>CHUNG[(ngay*7+i*89)%CHUNG.length]);
- ve(g,`<a class="mua" href="#mau-${MUA[0]}">${anh(b.anh,'Tranh vải '+b.ten)}<div><h1>${MUA[1]}</h1><p>${MUA[2]}</p><span>Xem ${MAU.filter(m=>m.nhom===MUA[0]).length} mẫu</span></div></a>
+ ve(g,`<a class="mua" href="#mau-${MUA[0]}">${anh(b.anh,'Tranh vải '+b.ten)}<div><h1>${MUA[1]}</h1><p>${MUA[2]}</p><span>Xem ${MAU.filter(m=>m.nhom===MUA[0]).length} mẫu</span>${VICUTE('goc','Hình vẽ Vi cầm bông hoa, nháy mắt')}</div></a>
  <a class="choi" href="#tro-choi">${anh(THEO.gs19.anh,'')}<div><h2>Chơi ấn vải vào khe</h2><p>Kéo từng miếng vải vào tranh, miết cho phồng lên.</p><span>Chơi ngay</span></div></a>
  <div class="kho"><h2>Chọn theo điều bạn thích</h2><div class="cd">${NHOM.map(n=>oNhom(n[0])).join('')}</div></div>
  <div class="kho"><h2>Gợi ý hôm nay</h2><div class="luoi goi">${goi.map(the).join('')}</div></div>
@@ -55,7 +58,7 @@ function thuVien(g){
  g.innerHTML=`<div class="loc"><input type="search" id="q" placeholder="Tìm mẫu, ví dụ: mèo, hoa sen" aria-label="Tìm mẫu tranh" autocomplete="off" enterkeyhint="search"><div><button type="button" id="lnhom"></button><button type="button" id="llv"></button></div></div><p class="dem" id="dem" role="status"></p><div class="kq" id="kq"></div><div id="cuoi" style="height:1px"></div>`;
  $('#q').oninput=e=>{loc.q=e.target.value;ketQua(1)};$('#q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
  $('#lnhom').onclick=()=>mo('Chọn chủ đề',`<button type="button" class="nut" data-nhom="">Tất cả ${CHUNG.length} mẫu</button><div class="cd">${NHOM.map(n=>oNhom(n[0],'button')).join('')}</div>`,d=>$$('[data-nhom]',d).forEach(b=>{b.setAttribute('aria-pressed',b.dataset.nhom===loc.nhom);b.onclick=()=>{dong();const h=b.dataset.nhom?'#mau-'+b.dataset.nhom:'#mau-tranh';if(location.hash===h){loc.nhom=b.dataset.nhom;ketQua(1)}else location.replace(h)}}));
- $('#llv').onclick=()=>mo('Chọn cấp độ',`<div class="chon">${[0,6,1,2,3,4,5].map(i=>`<button type="button" data-lv="${i}" aria-pressed="${loc.lv===i}">${LV[i]||'Mọi cấp độ'}${i?`<small>${LVT[i]}</small>`:''}</button>`).join('')}</div>`,d=>$$('[data-lv]',d).forEach(b=>b.onclick=()=>{loc.lv=+b.dataset.lv;dong();ketQua(1)}));
+ $('#llv').onclick=()=>mo('Chọn cấp độ',`<div class="chon">${[0,6,1,2,3,4,5].map(i=>`<button type="button" data-lv="${i}" aria-pressed="${loc.lv===i}">${i?`<img src="${LVH[i]}" alt="">`:''}<span>${LV[i]||'Mọi cấp độ'}${i?`<small>${LVT[i]}</small>`:''}</span></button>`).join('')}</div>`,d=>$$('[data-lv]',d).forEach(b=>b.onclick=()=>{loc.lv=+b.dataset.lv;dong();ketQua(1)}));
  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!g.hidden&&hien<loc_().length){hien+=24;ketQua()}},{rootMargin:'600px'}).observe($('#cuoi'))}
 function loc_(){const tu=goc(loc.q).split(/\s+/).filter(Boolean);return MAU.filter(m=>(loc.nhom?m.nhom===loc.nhom:m.nhom!=='yc'||tu.length)&&(!loc.lv||m.lv===loc.lv)&&tu.every(t=>(' '+goc(m.ten+' '+TEN[m.nhom]+' '+m.id)).includes(' '+t)))}
 let daVe=0;
@@ -65,7 +68,7 @@ function ketQua(lai){
  $('#lnhom').textContent=loc.nhom?TEN[loc.nhom]:'Mọi chủ đề';$('#lnhom').classList.toggle('co',!!loc.nhom);
  $('#llv').textContent=loc.lv?LV[loc.lv]:'Mọi cấp độ';$('#llv').classList.toggle('co',!!loc.lv);
  $('#dem').textContent=L.length?L.length+' mẫu':'';
- if(!L.length){kq.innerHTML='<div class="trong"><h2>Chưa có mẫu này</h2><p>Bạn thử từ khác, hoặc nhắn Vi để vẽ riêng cho bạn.</p><button type="button" class="nut" id="xoaloc">Xem lại tất cả mẫu</button></div>';$('#xoaloc').onclick=()=>{loc={q:'',nhom:'',lv:0};$('#q').value='';if(location.hash==='#mau-tranh')ketQua(1);else location.replace('#mau-tranh')};return}
+ if(!L.length){kq.innerHTML='<div class="trong">'+VICUTE('trn')+'<h2>Chưa có mẫu này</h2><p>Bạn thử từ khác, hoặc nhắn Vi để vẽ riêng cho bạn.</p><button type="button" class="nut" id="xoaloc">Xem lại tất cả mẫu</button></div>';$('#xoaloc').onclick=()=>{loc={q:'',nhom:'',lv:0};$('#q').value='';if(location.hash==='#mau-tranh')ketQua(1);else location.replace('#mau-tranh')};return}
  if(!daVe)kq.innerHTML='<div class="luoi"></div>';
  const d=document.createElement('div');ve(d,L.slice(daVe,hien).map(the).join(''));$('.luoi',kq).append(...d.children);daVe=Math.min(hien,L.length);
  if(lai)scrollTo(0,0)}
@@ -97,12 +100,12 @@ async function tranh(g,m){
  tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==so_){so_=i;nut.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('.ghi',g).textContent=i<mau.length?ghi[i]||'':'Bản vẽ khe, mỗi ô là một mảnh vải.'}};
  if(IPHONE){$('#guianh').onclick=()=>IPHONE.gui(tam[so_][1],m.ten);const a=$('[data-pdf]',g);if(a)a.onclick=e=>{e.preventDefault();IPHONE.gui(pdf,m.ten)}}
  $('#nhan').onclick=()=>nhanVi(m.nhom==='yc'?'Vi ơi, mình muốn đặt tranh chân dung làm theo ảnh của mình, giống mẫu "'+m.ten+'". Vi tư vấn giúp mình nhé!':`Vi ơi, mình thích mẫu "${m.ten}" (mã ${m.id.toUpperCase()})${so_<mau.length&&mau.length>1?', phương án màu '+'ABC'[so_]:''}. Vi tư vấn giúp mình nhé!`)}
-function nhanVi(t){mo('Nhắn Vi qua Zalo',`<p>Vi soạn sẵn cho bạn, sửa lại tùy ý. Bấm nút bên dưới để chép, sang Zalo rồi dán vào khung chat.</p><textarea id="tin" rows="4" aria-label="Tin nhắn cho Vi">${ho(t)}</textarea><a class="nut chinh" href="${ZALO}" target="_blank" rel="noopener" id="guiz">Chép tin và mở Zalo</a>`,()=>{$('#guiz').onclick=()=>{const v=$('#tin').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>bao('Đã chép, sang Zalo dán vào nhé'),()=>{$('#tin')?.select();bao('Giữ vào tin nhắn để chép nhé')})}})}
+function nhanVi(t){mo('Nhắn Vi qua Zalo',`<div class="loivi">${VICUTE('trn')}<p>Vi soạn sẵn cho bạn, sửa lại tùy ý. Bấm nút bên dưới để chép, sang Zalo rồi dán vào khung chat.</p></div><textarea id="tin" rows="4" aria-label="Tin nhắn cho Vi">${ho(t)}</textarea><a class="nut chinh" href="${ZALO}" target="_blank" rel="noopener" id="guiz">Chép tin và mở Zalo</a>`,()=>{$('#guiz').onclick=()=>{const v=$('#tin').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>bao('Đã chép, sang Zalo dán vào nhé'),()=>{$('#tin')?.select();bao('Giữ vào tin nhắn để chép nhé')})}})}
 
 /* ---------- Đã lưu ---------- */
 function daLuu(g){
  const phoi=[];try{for(let i=0;i<localStorage.length;i++){const x=/^kv_phoi_([a-z0-9]+)_/.exec(localStorage.key(i));if(x&&THEO[x[1]]&&Object.keys(kho.doc(localStorage.key(i),{})||{}).length&&!phoi.includes(x[1]))phoi.push(x[1])}}catch(e){}
- if(!thich.length&&!phoi.length){g.innerHTML=`<div class="trong"><h2>Chưa có gì ở đây</h2><p>Bấm hình trái tim trên bức tranh bạn thích, mẫu sẽ nằm sẵn ở mục này.</p><a class="nut chinh" href="#mau-tranh">Xem mẫu tranh</a></div>`;return}
+ if(!thich.length&&!phoi.length){g.innerHTML=`<div class="trong">${VICUTE('trn')}<h2>Chưa có gì ở đây</h2><p>Bấm hình trái tim trên bức tranh bạn thích, mẫu sẽ nằm sẵn ở mục này.</p><a class="nut chinh" href="#mau-tranh">Xem mẫu tranh</a></div>`;return}
  ve(g,(thich.length?`<div class="kho"><h2>Mẫu bạn thích</h2><div class="luoi">${thich.map(i=>the(THEO[i])).join('')}</div></div><div class="kho"><button type="button" class="nut chinh" id="guids">Gửi danh sách này cho Vi</button></div>`:'')+
  (phoi.length?`<div class="kho"><h2>Tranh bạn đã phối vải</h2><p>Mở lại để làm tiếp hoặc gửi cho Vi.</p><div class="luoi">${phoi.map(i=>`<div class="the"><a href="#phoi-${i}">${anh(THEO[i].anh,THEO[i].ten)}<b>${ho(THEO[i].ten)}</b><small>Phối tiếp</small></a></div>`).join('')}</div></div>`:'')+'<p class="dem">Những mẫu này chỉ lưu trên điện thoại của bạn.</p>');
  const n=$('#guids');if(n)n.onclick=()=>nhanVi('Vi ơi, mình thích những mẫu này:\n'+thich.map(i=>'- '+THEO[i].ten+' ('+i.toUpperCase()+')').join('\n')+'\nVi tư vấn giúp mình nhé!')}
@@ -111,7 +114,7 @@ function daLuu(g){
 const TRANG={'cach-lam':['kinusaiga-la-gi.html','Cách làm tranh'],'cap-do':['cap-do-kit.html','Các cấp độ kit'],'hinh-that':['hinh-anh-that.html','Hình ảnh thật'],'thanh-toan':['chinh-sach/thanh-toan.html','Thanh toán'],'doi-tra':['chinh-sach/doi-tra.html','Đổi trả và hoàn tiền'],'van-chuyen':['chinh-sach/van-chuyen.html','Vận chuyển'],'bao-mat':['chinh-sach/bao-mat.html','Bảo mật thông tin'],'rieng-tu':['chinh-sach/ung-dung.html','Quyền riêng tư của app']};
 function cungVi(g){
  const dong=(h,t,s,ngoai)=>`<li><a href="${h}"${ngoai?' target="_blank" rel="noopener"':''}><span>${t}${s?`<small>${s}</small>`:''}</span></a></li>`;
- g.innerHTML=`<div class="vi"><img src="img/anh-that/vi-chon-vai.webp" width="900" height="1125" alt="Vi đang chọn vải hoa và vải chấm bi để làm tranh"></div>
+ g.innerHTML=`<div class="vi"><img src="img/anh-that/vi-chon-vai.webp" width="900" height="1125" alt="Vi đang chọn vải hoa và vải chấm bi để làm tranh">${VICUTE('goc','Hình vẽ Vi cầm bông hoa, nháy mắt')}</div>
  <div class="chu"><h1>Câu chuyện của Vi</h1><p>Hai mươi năm trước, một cô sinh viên đã say mê những bức tranh ghép từ từng mảnh vải nhỏ. Rồi cuộc sống cuốn đi, niềm đam mê ấy ngủ yên thật lâu.</p><p>Đến một ngày, tình yêu ấy thức dậy. Vi tin rằng ai cũng có thể sáng tạo, chỉ cần một chút yêu thích, một chút kiên nhẫn.</p><p>Thương mến, Tường Vi</p></div>
  <div class="lam"><a class="nut chinh" href="${ZALO}" target="_blank" rel="noopener">Nhắn Zalo cho Vi: 0976 976 804</a><button type="button" class="nut" id="kitanh">Gửi ảnh để Vi vẽ thành kit riêng</button></div>
  <div class="kho"><h2>Tìm hiểu</h2><ul class="ds">${dong('#xem-cach-lam','Cách làm tranh','Kinusaiga là gì, 7 bước làm và mẹo')}${dong('#xem-cap-do','Các cấp độ kit','Chọn cấp hợp với thời gian của bạn')}${dong('#xem-hinh-that','Hình ảnh thật','Sự kiện, tranh khách làm, video của Vi')}</ul></div>
