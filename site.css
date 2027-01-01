@@ -310,3 +310,22 @@ nav.tiles{padding:0}.tile .tp,.tile.on{border-radius:2px}.lvn{white-space:normal
 /* khách tự chọn vải */
 a.vtu{flex:1;max-width:110px;padding:4px;border:1px solid var(--deep);border-radius:2px;background:#fff;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;text-decoration:none;font:700 12px "Be Vietnam Pro",sans-serif;color:var(--deep)}.vtu i{width:100%;aspect-ratio:1;border-radius:2px;background:conic-gradient(#E4C08A 25%,#27406B 0 50%,#C4604A 0 75%,#93A97E 0)}.vtu:hover{background:var(--blush)}
 .vth .vb img{height:auto}
+
+/* Thanh tiêu đề luôn nằm trên màn hình, các mục chính luôn hiện (Vi 01/01/2027) */
+@media(max-width:1180px){
+ html{scroll-padding-top:126px}
+ nav.top .in{flex-wrap:wrap;gap:4px 10px;position:static}
+ nav.top .links,nav.top .links:not(.open),nav.top .links.open{display:flex!important;position:static;order:3;flex:0 0 100%!important;width:100%;justify-content:center;background:none;border:0;padding:0;margin:0}
+ nav.top .links a{display:block!important;font-size:15.5px!important;padding:9px 11px!important;text-align:center!important;background:none!important}
+ nav.top .mbtn{display:none}
+}
+@media(max-width:760px){
+ nav.top{padding:6px max(4vw,14px) 4px}
+ nav.top .links,nav.top .links:not(.open),nav.top .links.open{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:space-between;flex:1 1 calc(100% - 76px)!important;width:auto}
+ nav.top .links a{font-size:14.5px!important;padding:11px 2px!important;white-space:nowrap}
+ nav.top .links.open{grid-template-columns:repeat(2,1fr);gap:0 16px}nav.top .links.open a{text-align:left!important}
+ nav.top .links:not(.open) a:nth-child(n+4){display:none!important}
+ nav.top .mbtn{display:block;order:4;align-self:flex-start;border:0;padding:0 2px;font-size:14.5px;font-weight:600;min-height:44px}
+}
+/* Hình Vi cute */
+.vichan{width:104px;height:116px;object-fit:cover;border-radius:12px;margin-top:18px;border:3px solid #FFFCF4;box-shadow:0 6px 18px rgba(31,47,77,.16)}
