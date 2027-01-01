@@ -42,13 +42,12 @@ const MUA=nd>=1226||nd<=215?['tet','Tranh Tết tự tay làm','Dê con, hoa mai
  :nd>=815&&nd<=930?['tt','Trung thu trên nền vải','Chị Hằng, đèn ông sao và trăng tròn.']
  :['canh','Tự tay làm tranh vải Nhật','Không kim, không chỉ. Chỉ cần thong thả ấn từng mảnh vải vào khe.'];
 function trangChu(g){
- const b=bia(MUA[0]),ngay=Math.floor((homNay-homNay.getTimezoneOffset()*6e4)/864e5),goi=[0,1,2,3].map(i=>CHUNG[(ngay*7+i*89)%CHUNG.length]);
+ const b=bia(MUA[0]),ngay=Math.floor((homNay-homNay.getTimezoneOffset()*6e4)/864e5),goi=[0,1,2,3,4,5].map(i=>CHUNG[(ngay*7+i*89)%CHUNG.length]);
  ve(g,`<a class="mua" href="#mau-${MUA[0]}">${anh(b.anh,'Tranh vải '+b.ten)}<div><h1>${MUA[1]}</h1><p>${MUA[2]}</p><span>Xem ${MAU.filter(m=>m.nhom===MUA[0]).length} mẫu</span></div></a>
  <a class="choi" href="#tro-choi">${anh(THEO.gs19.anh,'')}<div><h2>Chơi ấn vải vào khe</h2><p>Kéo từng miếng vải vào tranh, miết cho phồng lên.</p><span>Chơi ngay</span></div></a>
  <div class="kho"><h2>Chọn theo điều bạn thích</h2><div class="cd">${NHOM.map(n=>oNhom(n[0])).join('')}</div></div>
- <div class="kho"><h2>Gợi ý hôm nay</h2><div class="luoi">${goi.map(the).join('')}</div></div>
- <div class="kho"><h2>Mới làm lần đầu?</h2><p>In một mẫu miễn phí ra giấy, làm thử với vải vụn ở nhà.</p><div class="luoi">${PDF.slice(0,4).map(i=>the(THEO[i])).join('')}</div></div>
- <div class="kho"><a class="nut" href="#xem-cach-lam">Xem 7 bước làm tranh</a></div>`)}
+ <div class="kho"><h2>Gợi ý hôm nay</h2><div class="luoi goi">${goi.map(the).join('')}</div></div>
+ <div class="kho moi"><h2>Mới làm lần đầu?</h2><p>In một mẫu miễn phí ra giấy, làm thử với vải vụn ở nhà.</p><div class="luoi">${PDF.map(i=>the(THEO[i])).join('')}</div><a class="nut" href="#xem-cach-lam">Xem 7 bước làm tranh</a></div>`)}
 
 /* ---------- Thư viện mẫu ---------- */
 let loc={q:'',nhom:'',lv:0},hien=24;
@@ -85,14 +84,14 @@ async function tranh(g,m){
  const tam=[...mau.map((u,i)=>['Màu '+'ABC'[i],u,'']),...(net?[['Bản vẽ',net,'net']]:[])];
  const y=$('.art',t),doan=y?$$('p',y).map(p=>`<p>${ho(p.textContent)}</p>`).join(''):'',meo=y?$$('li',y).filter(l=>!/^Phương án [ABC]:/.test(l.textContent)).map(l=>`<li>${ho(l.textContent)}</li>`).join(''):'';
  const li=y?$$('li',y).map(l=>l.textContent):[],ghi=mau.map((u,i)=>(li.find(t=>t.startsWith('Phương án '+'ABC'[i]+':'))||'').replace(/^[^:]*:\s*/,'').replace(/^./,c=>c.toUpperCase()));
- const gan=MAU.filter(x=>x.nhom===m.nhom&&x!==m),k=MAU.indexOf(m)%Math.max(gan.length,1),cung=[...gan.slice(k),...gan.slice(0,k)].slice(0,4);
- ve(g,`<div class="truot" tabindex="0" aria-label="Các phương án màu và bản vẽ">${tam.map(x=>`<figure class="${x[2]}">${anh(x[1],m.ten+', '+x[0])}</figure>`).join('')}</div>
- <div class="pa" style="grid-template-columns:repeat(${tam.length},minmax(0,1fr))">${tam.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x[0]}</button>`).join('')}</div><p class="ghi" aria-live="polite">${ho(ghi[0]||'')}</p>
- <div class="dautranh"><h1>${ho(m.ten)}</h1>${nutTim(m)}</div>
+ const gan=MAU.filter(x=>x.nhom===m.nhom&&x!==m),k=MAU.indexOf(m)%Math.max(gan.length,1),cung=[...gan.slice(k),...gan.slice(0,k)].slice(0,6);
+ ve(g,`<div class="xem"><div><div class="truot" tabindex="0" aria-label="Các phương án màu và bản vẽ">${tam.map(x=>`<figure class="${x[2]}">${anh(x[1],m.ten+', '+x[0])}</figure>`).join('')}</div>
+ <div class="pa" style="grid-template-columns:repeat(${tam.length},minmax(0,1fr))">${tam.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x[0]}</button>`).join('')}</div><p class="ghi" aria-live="polite">${ho(ghi[0]||'')}</p></div></div>
+ <div class="tin"><div class="dautranh"><h1>${ho(m.ten)}</h1>${nutTim(m)}</div>
  <div class="so"><div><b>${LV[m.lv]}</b><small>Cấp độ</small></div><div><b>${ho(so['Khổ tranh']||'')}</b><small>Khổ tranh</small></div><div><b>${m.n||''}</b><small>Mảng vải</small></div></div>
  <div class="lam"><a class="nut chinh" href="#phoi-${m.id}">Tự chọn vải cho tranh này</a>${CHOI.includes(m.id)?`<a class="nut" href="#tro-choi-${m.id}">Chơi ấn vải với bức này</a>`:''}${pdf?`<a class="nut" href="${ho(pdf)}" target="_blank" rel="noopener" data-pdf>${IPHONE?'Lưu hoặc in mẫu miễn phí (PDF)':'Tải mẫu miễn phí (PDF)'}</a>`:''}<button type="button" class="nut" id="nhan">${m.nhom==='yc'?'Nhắn Vi đặt tranh chân dung':pdf?'Nhắn Vi về mẫu này':'Nhắn Vi để lấy mẫu này'}</button>${IPHONE?'<button type="button" class="nut" id="guianh">Gửi ảnh tranh cho bạn bè</button>':''}</div>
- <div class="chu"><h2>Ý nghĩa bức tranh</h2>${doan}</div>${meo?`<div class="chu"><h3>Gợi ý chọn vải</h3><ul>${meo}</ul></div>`:''}
- ${cung.length?`<div class="kho"><h2>Cùng chủ đề ${ho(TEN[m.nhom])}</h2><div class="luoi">${cung.map(the).join('')}</div></div>`:''}`);
+ <div class="chu"><h2>Ý nghĩa bức tranh</h2>${doan}</div>${meo?`<div class="chu"><h3>Gợi ý chọn vải</h3><ul>${meo}</ul></div>`:''}</div>
+ ${cung.length?`<div class="kho"><h2>Cùng chủ đề ${ho(TEN[m.nhom])}</h2><div class="luoi goi">${cung.map(the).join('')}</div></div>`:''}`);
  const tr=$('.truot',g),nut=$$('.pa button',g);let so_=0;
  nut.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'}));
  tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==so_){so_=i;nut.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('.ghi',g).textContent=i<mau.length?ghi[i]||'':'Bản vẽ khe, mỗi ô là một mảnh vải.'}};
